@@ -653,7 +653,7 @@ function triangleMatch(input,target,kind){
 // Match mathematical meaning, not a single textbook sentence.
 // Anchored patterns deliberately reject missing conditions, wrong quantities and unrelated words.
 function semanticCondition(s){
- const ending='(?:が|は)(?:それぞれ)?等しい';
+ const ending='(?:(?:が|は)(?:それぞれ)?|それぞれ(?:が|は)?)等しい';
  const sss=new RegExp('^3組の辺'+ending+'$');
  const sas=new RegExp('^(?:2組の辺とその間の角|その間の角と2組の辺)'+ending+'$');
  const asa=new RegExp('^(?:1組の辺とその両端の角|その両端の角と1組の辺)'+ending+'$');
@@ -672,7 +672,7 @@ function semanticFactReason(s){
 }
 function semanticConclusionReason(s){
  // The immediately preceding proof step already establishes triangle congruence.
- const m=s.match(/^(?:合同な(?:図形|三角形)の)?対応する(辺|角)(?:は|が)(?:それぞれ)?等しい(?:ので|から)?$/);
+ const m=s.match(/^(?:合同な(?:図形|三角形)の)?対応する(辺|角)(?:(?:は|が)(?:それぞれ)?|それぞれ(?:が|は)?)等しい(?:ので|から)?$/);
  return m?m[1]:null;
 }
 function sameProofMeaning(s,clean,kind){

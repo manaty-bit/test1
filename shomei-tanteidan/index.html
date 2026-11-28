@@ -559,6 +559,13 @@ body{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans
 @media(min-width:900px){.game-layout{grid-template-columns:205px minmax(0,1fr);gap:15px}.paper-heading{padding-left:18px;padding-right:18px}.diagram-wrap{padding:5px 18px 8px}.diagram-frame{min-height:155px}.diagram-frame svg{max-height:220px}.option{min-height:61px;padding:11px 13px}.options{gap:8px}}
 @media(max-width:899px){.paper-heading h2{font-size:22px}.question-box{margin:9px 12px 14px;font-size:18px}.question-label{font-size:13px}.paper-heading{padding-top:15px}.brief-bar{padding:8px 10px}.brief-left small{font-size:12px}}
 </style>
+<link rel="stylesheet" href="../mole-mvp/fonts/cmu.css">
+<style>
+.math-unit,.math-sign{font-family:ProofCM,"Cambria Math",serif;font-style:normal;font-weight:700;letter-spacing:0;font-synthesis:none}
+.math-name,#game-screen .diagram-frame svg text.lab,#zoom-scroll svg text.lab{font-family:ProofCM,"Cambria Math",serif;font-style:italic;font-weight:700;font-synthesis:none}
+.opttext .math-unit,.scenario .math-unit,#question .math-unit{font-size:1.08em}
+#proof-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -643,7 +650,7 @@ const rankAwards=[
 ];
 // 各事件は数学的に正解が1つとなるよう、条件・対応・根拠を明記している。
 const cases=[
- {rank:0,title:'三角形の合同の表し方',diagram:'pair',scenario:'△ABC と △DEF は合同である。対応する頂点は A と D、B と E、C と F である。',question:'2つの三角形の合同を、頂点の対応順に注意して正しく表した式を選びなさい。',hint:'「≡」の使い方と、文字の並びが示す対応関係を両方チェック。',options:[
+ {rank:0,title:'三角形の合同の表し方',diagram:'pair',scenario:'△ABC と △DEF は合同である。対応する頂点は A と D、B と E、C と F である。',question:'2つの三角形の合同を、頂点の対応順に注意して正しく表した式を選びなさい。',hint:'合同記号「≡」と、頂点の対応順を確認しましょう。',options:[
   ['△ABC = △DEF','「=」では三角形の合同を表さない。合同の記号は「≡」だ。'],
   ['△ABC ≡ △DFE','対応順が違う。これでは B と F、C と E が対応することになってしまう。'],
   ['△ABC ≡ △DEF','見事！頂点Aと頂点D、頂点Bと頂点E、頂点Cと頂点Fの対応が正しく、合同記号も使えている。',1],
@@ -663,12 +670,12 @@ const cases=[
   ['3組の辺がそれぞれ等しい。','完璧！3組の対応する辺の長さがそれぞれ等しいことが合同条件になる。',1],
   ['3つの辺の長さの和が等しい。','周の長さが等しくても、三角形の形はさまざまだ。'],
   ['2組の辺がそれぞれ等しい。','2組の辺だけでは合同は決まらない。もう1つ証拠が必要だ。']]},
- {rank:1,title:'2組の辺とその間の角',diagram:'sas',scenario:'△ABC と △DEF で、AB = DE、AC = DF、∠BAC = ∠EDF である。',question:'与えられた辺と角の等しさから使える合同条件を選びなさい。',hint:'∠BAC は、AB と AC のどこにある角だろう？',options:[
+ {rank:1,title:'2組の辺とその間の角',diagram:'sas',scenario:'△ABC と △DEF で、AB = DE、AC = DF、∠BAC = ∠EDF である。',question:'与えられた辺と角の等しさから使える合同条件を選びなさい。',hint:'∠BAC が辺 AB と AC の間の角であることを確認しましょう。',options:[
   ['3組の辺がそれぞれ等しい。','判明したのは2組の辺と1組の角。3組目の辺はまだ調べていない。'],
   ['1組の辺とその両端の角がそれぞれ等しい。','等しい角は1組だけ。両端の角が2組そろっているわけではない。'],
   ['2組の辺とその間の角がそれぞれ等しい。','正解！AB・AC に挟まれた角が ∠BAC、DE・DF に挟まれた角が ∠EDF だ。',1],
   ['2組の辺とその外側の角がそれぞれ等しい。','「外側の角」は合同条件ではない。間の角であることが重要だ。']]},
- {rank:1,title:'合同条件を満たすか',diagram:'ssa',scenario:'△ABC と △DEF で、AB = DE、BC = EF、∠BAC = ∠EDF だけがわかっている。その他の条件は与えられていない。',question:'与えられた条件だけで、2つの三角形が合同であるといえるか。正しい判断を選びなさい。',hint:'角 ∠BAC は、等しいとわかっている2辺 AB・BC の「間」だろうか？',options:[
+ {rank:1,title:'合同条件を満たすか',diagram:'ssa',scenario:'△ABC と △DEF で、AB = DE、BC = EF、∠BAC = ∠EDF だけがわかっている。その他の条件は与えられていない。',question:'与えられた条件だけで、2つの三角形が合同であるといえるか。正しい判断を選びなさい。',hint:'∠BAC は、辺 AB と BC の間の角か確認しましょう。',options:[
   ['2組の辺とその間の角がそれぞれ等しいから、合同。','∠BAC は AB と AC の間の角。AB・BC の間の角ではない。'],
   ['1組の辺とその両端の角がそれぞれ等しいから、合同。','等しい角は1組しかわかっていない。'],
   ['3組の辺がそれぞれ等しいから、合同。','3組目の辺 AC = DF は示されていない。'],
@@ -678,7 +685,7 @@ const cases=[
   ['∠ACO = ∠BDO（錯角だから）','AC と BD が平行という仮定はない。錯角を使う根拠が不足している。'],
   ['∠AOC = ∠BOD（対頂角だから）','正解！2直線が交わる点で向かい合う角は等しい。これで間の角の証拠がそろう。',1],
   ['∠AOC = ∠BOD（二等辺三角形だから）','角の等しさ自体は正しいが、根拠が違う。二等辺三角形とは示されていない。']]},
- {rank:2,title:'共通な辺',diagram:'shared',scenario:'△ABD と △ACD の共通な辺は AD である。それ以外の等しさは、まだ証明されていない。',question:'共通な辺について、正しい等式と根拠を選びなさい。',hint:'2つの三角形にまったく同じ線分が含まれていないかな？',options:[
+ {rank:2,title:'共通な辺',diagram:'shared',scenario:'△ABD と △ACD の共通な辺は AD である。それ以外の等しさは、まだ証明されていない。',question:'共通な辺について、正しい等式と根拠を選びなさい。',hint:'2つの三角形の共通な辺に着目しましょう。',options:[
   ['AB = AC（図が左右対称に見えるから）','左右対称という条件は与えられていない。見た目だけでは判断できない。'],
   ['AD = AD（共通な辺だから）','正解！同じ辺 AD は当然同じ長さだ。',1],
   ['∠BAD = ∠CAD（AD が共通だから）','辺が共通でも、両側の角まで必ず等しくなるわけではない。'],
@@ -698,7 +705,7 @@ const cases=[
   ['AO=BO（仮定）、CO=DO（仮定）、∠AOC=∠BOD（平行線の錯角）','角の等式は正しいが、理由が違う。これらは O を頂点とする対頂角。平行の仮定はない。'],
   ['AO=BO（仮定）、CO=DO（仮定）、∠AOC=∠BOC（対頂角）','∠AOC と ∠BOC は隣り合う角。対頂角ではない。'],
   ['AO=BO（仮定）、CO=DO（仮定）、∠ACO=∠BDO（錯角）','∠ACO と ∠BDO の等しさは、合同を示した後には導けるが、平行という仮定がないので錯角を根拠に先に使うことはできない。']]} ,
- {rank:3,title:'共通な辺の等式',diagram:'kite',scenario:'△ABD と △CBD で、AB = CB、AD = CD が仮定として与えられている。',question:'「3組の辺がそれぞれ等しい」を使うために、残りの1組の辺の等式と根拠を選びなさい。',hint:'どちらの三角形にも登場する辺が1本ある。',options:[
+ {rank:3,title:'共通な辺の等式',diagram:'kite',scenario:'△ABD と △CBD で、AB = CB、AD = CD が仮定として与えられている。',question:'「3組の辺がそれぞれ等しい」を使うために、残りの1組の辺の等式と根拠を選びなさい。',hint:'2つの三角形の共通な辺を確認しましょう。',options:[
   ['BD = BD（共通な辺だから）','正解！3組目の対応する辺 BD は共通。これで3組の辺がそれぞれ等しい。',1],
   ['AB = CD（似た長さに見えるから）','AB と CD が等しいとは示されていない。'],
   ['∠ABD = ∠CBD（合同だから）','証明したい合同を先に使うのは循環論法だ。'],
@@ -713,7 +720,7 @@ const cases=[
   ['∠CBD','正解！A-B-D の順に対応させると C-B-D となる。',1],
   ['∠CDB','∠CDB の頂点は D。B に対応する角ではない。'],
   ['∠BDC','頂点 D の角なので、∠ABD とは対応しない。']]},
- {rank:4,title:'角の等しさを示す根拠',diagram:'pair',scenario:'△ABC ≡ △DEF がすでに証明された。ここから ∠BAC = ∠EDF を結論づけたい。',question:'∠BAC=∠EDF を示すための根拠を選びなさい。',hint:'合同がわかった後、対応する何が等しいといえるかな？',options:[
+ {rank:4,title:'角の等しさを示す根拠',diagram:'pair',scenario:'△ABC ≡ △DEF がすでに証明された。ここから ∠BAC = ∠EDF を結論づけたい。',question:'∠BAC=∠EDF を示すための根拠を選びなさい。',hint:'結論で示すのは辺の長さか、角の大きさかを確認しましょう。',options:[
   ['対頂角は等しいから。','∠BAC と ∠EDF は異なる頂点の角で、対頂角ではない。'],
   ['AB ∥ DE だから。','AB と DE が平行とは示されていない。'],
   ['合同な図形の対応する角はそれぞれ等しいから。','正解！合同が証明できれば、対応する角の大きさが等しいといえる。',1],
@@ -770,7 +777,7 @@ const extraCases = [
  ['正解。対応する3組の辺がすべてそろっている。','2組目と3組目の対応が違う。','2組の辺だけでは合同は決められない。','3組の角だけでは大きさが決まらない。'],0,'53(1)'),
  makeCase(1,'合同な三角形の対応する角','pair',
  '△ABC ≡ △DEF が成立している。',
- '合同から必ずいえる、対応する角の等式を選びなさい。','対応する3つの角を1組ずつ並べてみよう。',
+ '合同から必ずいえる、対応する角の等式を選びなさい。','対応する3組の角を1組ずつ確認しましょう。',
  ['∠A=∠E、∠B=∠D、∠C=∠F','∠A=∠D、∠B=∠E、∠C=∠F','∠A=∠D だが、他の角は不明','∠A=∠B=∠C'],
  ['頂点Aと頂点D、頂点Bと頂点E、頂点Cと頂点Fの対応が正しい対応だ。','正解。合同な図形の対応する角はそれぞれ等しい。','合同なら対応する3組の角がいずれも等しい。','三角形内部の3角がすべて等しいとは限らない。'],1,'53(2)'),
  makeCase(1,'3組の角と合同','textbook:similar',
@@ -791,12 +798,12 @@ const extraCases = [
  ['合同はこれから示したい結論だ。','正解。AM=BM と PA=PB が最初に与えられている。','PM=PM は共通な辺からわかるが、仮定として与えられたわけではない。','角の等しさは仮定ではない。'],1,'54(1)'),
  makeCase(2,'仮定の確認','textbook:case55',
  'AB=CB、AD=CD ならば △ABD≡△CBD と証明したい。',
- '与えられた仮定を選びなさい。','図の印と、問題文に書かれた等しさを分けて考えよう。',
+ '与えられた仮定を選びなさい。','問題文で与えられた条件を確認しましょう。',
  ['AB=CB、AD=CD','AB=AD、CB=CD','△ABD≡△CBD','∠ABD=∠CBD、BD=BD'],
  ['正解。問題文の2つの等式が仮定だ。','等しさの組が違う。','これは結論だ。','角の等しさはまだ与えられていない。'],0,'55(1)'),
  makeCase(2,'仮定と結論：平行線','textbook:case56',
  'ℓ 上に A、B、m 上に C、D があり、AD と BC の交点は O。「AB=CD、ℓ ∥ m ならば AO=DO」を証明する。',
- '仮定と結論の正しい組み合わせを選びなさい。','最後に示したい等式を証拠として使ってはならない。',
+ '仮定と結論の正しい組み合わせを選びなさい。','結論として示す等式を、証明の根拠として先に使うことはできません。',
  ['仮定：AO=DO ／ 結論：AB=CD、ℓ∥m','仮定：AB=CD、ℓ∥m ／ 結論：AO=DO','仮定：AB∥CD、AO=DO ／ 結論：AB=CD','仮定：∠AOB=∠DOC ／ 結論：AB=CD'],
  ['証明したい AO=DO を仮定にしている。','正解。長さの等しさと平行が仮定、AO=DO が結論だ。','AO=DO は結論であり、先に使えない。','対頂角の等しさは導けるが、AB=CD は仮定だ。'],1,'56(1)'),
  makeCase(2,'辺の長さの差','textbook:case58',
@@ -822,7 +829,7 @@ const extraCases = [
  ['PM=PM は問題文の仮定として与えられていない。','正解。共通な辺であるから PM=PM と書く。','PM は辺であり、角ではない。','平行線は使っていない。'],1,'54(2)'),
  makeCase(3,'3組目の辺の等式','textbook:case55',
  '△ABD と △CBD について AB=CB、AD=CD である。',
- '3組目の辺の等式と、その根拠を選びなさい。','BD は両方の三角形の一部分だ。',
+ '3組目の辺の等式と、その根拠を選びなさい。','BD は2つの三角形の共通な辺です。',
  ['BD=BD（共通な辺）','∠ABD=∠CBD（対頂角）','AB=AD（仮定）','∠BAD=∠BCD（合同だから）'],
  ['正解。対応する辺 BD と BD は共通だ。','これらは同じ頂点の別の角であり、対頂角ではない。','AB=AD は与えられていない。','合同を示す前に、合同を理由にはできない。'],0,'55(2)'),
  makeCase(3,'対頂角の等式','textbook:case57',
@@ -858,7 +865,7 @@ const extraCases = [
  ['正解。頂点Aと頂点D、頂点Cと頂点Fが対応するので、CA と FD が対応する。','頂点Cと頂点Fが対応する、頂点Aと頂点Dが対応する。CA は FD に対応する。','頂点Aと頂点Dが対応する、頂点Bと頂点Eが対応する。AB は DE に対応する。','A に対応する頂点は D だ。'],0,'52(2)'),
  makeCase(4,'平行線と2組の錯角','textbook:case56',
  'AB ∥ CD、AD と BC は O で交わる。△ABO と △DCO で使う錯角の組を調べる。',
- '平行線から導かれる2組の錯角の等式を選びなさい。','AD を横切る直線、BC を横切る直線の順に考えよう。',
+ '平行線から導かれる2組の錯角の等式を選びなさい。','平行な AB と CD に交わる直線 AD、BC について、それぞれ錯角を確認しましょう。',
  ['∠BAO=∠CDO、∠ABO=∠DCO','∠BAO=∠DCO、∠ABO=∠CDO','∠AOB=∠DCO、∠ABO=∠DOC','∠BAO=∠ABO、∠CDO=∠DCO'],
  ['正解。両方とも平行線の錯角が等しいことから導ける。','AD に沿う A と D の角、BC に沿う B と C の角を対応させる。','対頂角と錯角の対応が混在し、示したい角の組ではない。','三角形の底角がそれぞれ等しいとは限らない。'],0,'56'),
  makeCase(4,'対応する角の等式','textbook:case58',
@@ -884,13 +891,13 @@ const extraCases = [
  // RANK 6：教科書問題を自力で仕上げる総合事件
  makeCase(5,'合同の証明：△PAM と △PBM','textbook:case54',
  'M は AB 上。AM=BM、PA=PB が仮定。△PAM≡△PBM を証明せよ。',
- '△PAM≡△PBM の証明の流れとして正しいものを選びなさい。','2組の仮定の辺に加えて、どちらにも使う辺を1組探す。',
+ '△PAM≡△PBM の証明の流れとして正しいものを選びなさい。','仮定の2組の辺に加え、共通な辺の等式を考えましょう。',
  ['PA=PB、AM=BM（仮定）、PM=PM（共通）→3組の辺がそれぞれ等しい→△PAM≡△PBM','PA=PB、AM=BM（仮定）、PM=PM（共通）→3組の辺がそれぞれ等しい→△PAM≡△PMB','PA=PB、AM=BM（仮定）、PM=PM（共通）→2組の辺とその間の角がそれぞれ等しい→△PAM≡△PBM','PA=PB、AM=BM（仮定）、∠PAM=∠PBM（仮定）→2組の辺とその間の角がそれぞれ等しい→△PAM≡△PBM'],
  ['完全な証明だ。仮定2組と共通な辺で3組の辺がそろう。','3組の辺がそろっていても、△PAM≡△PMB は対応する頂点の順が違う。正しくは △PAM≡△PBM。','等しいと示したのは3組の辺であって、間の角の等しさは示していない。合同条件の指定が違う。','∠PAM=∠PBM は仮定として与えられていない。もし角の等しさを使うなら、問題文の仮定ではないので、別の性質から先に等しいと示す必要がある。'],0,'54(2)',
  '【証明】△PAM と △PBM において\n仮定より PA=PB ……①\n仮定より AM=BM ……②\n共通な辺より PM=PM ……③\n①、②、③から、3組の辺がそれぞれ等しいから\n△PAM≡△PBM。'),
  makeCase(5,'合同の証明：△ABD と △CBD','textbook:case55',
  'AB=CB、AD=CD。△ABD≡△CBD を証明せよ。',
- '△ABD≡△CBD の証明の流れとして正しいものを選びなさい。','図形の中央にある BD が大きな証拠だ。',
+ '△ABD≡△CBD の証明の流れとして正しいものを選びなさい。','BD は2つの三角形の共通な辺です。',
  ['AB=CB、AD=CD（仮定）、BD=BD（共通）→3組の辺がそれぞれ等しい→△ABD≡△CBD','AB=CB、AD=CD（仮定）、BD=BD（共通）→3組の辺がそれぞれ等しい→△ABD≡△BCD','AB=CB、AD=CD（仮定）、BD=BD（共通）→2組の辺とその間の角がそれぞれ等しい→△ABD≡△CBD','AB=CB、AD=CD（仮定）、BD=BD（対頂角だから）→3組の辺がそれぞれ等しい→△ABD≡△CBD'],
  ['正解。対応順 頂点Aと頂点C、頂点Bと頂点B、頂点Dと頂点Dがそれぞれ対応する も正しい。','3組の辺がそろっても、△ABD≡△BCD は対応順が違う。頂点Aと頂点C、頂点Bと頂点B、頂点Dと頂点Dの対応を保とう。','使える証拠は3組の辺。間の角を示していないのに別の合同条件を使うことはできない。','BD=BD は共通な辺だからであり、対頂角は角の等しさに関する性質だ。'],0,'55(2)',
  '【証明】△ABD と △CBD において\n仮定より AB=CB ……①\n仮定より AD=CD ……②\n共通な辺より BD=BD ……③\n①、②、③から、3組の辺がそれぞれ等しいから\n△ABD≡△CBD。'),
@@ -914,13 +921,13 @@ const extraCases = [
  '【証明】AB=CD、AE=CE より\nEB=AB−AE=CD−CE=ED。\n△EAD と △ECB において\n仮定より EA=EC ……①\n上で示したことから ED=EB ……②\n対頂角は等しいから ∠AED=∠CEB ……③\n①、②、③から、2組の辺とその間の角がそれぞれ等しいから\n△EAD≡△ECB。\n合同な図形の対応する角はそれぞれ等しいので ∠EAD=∠ECB。'),
  makeCase(5,'角の二等分線と距離','textbook:case59',
  'OC は ∠AOB の二等分線。P は OC 上。PQ⊥OA、PR⊥OB のとき、PQ=PR を証明せよ。',
- '3つの三角形の合同条件のいずれかを使って PQ=PR を示す、正しい証明の流れを選びなさい。','垂線の直角、Oの二等分角、内角の和、共通な OP を順番に用いる。',
+ '三角形の3つの合同条件のうち、いずれかを使って PQ=PR を示す、正しい証明の流れを選びなさい。','垂線の直角、Oの二等分角、内角の和、共通な OP を順番に用いる。',
  ['∠OQP=∠ORP=90°、∠QOP=∠ROP、内角の和より∠OPQ=∠OPR、OP=OP → 1組の辺とその両端の角がそれぞれ等しい→△OPQ≡△OPR→PQ=PR','∠QOP=∠ROP、∠OQP=∠ORP、OP=OP → 1組の辺とその両端の角がそれぞれ等しい→△OPQ≡△OPR','∠QOP=∠ROP、∠OPQ=∠OPR、OP=OP → 2組の辺とその間の角がそれぞれ等しい→△OPQ≡△OPR','∠QOP=∠ROP、∠OPQ=∠OPR、OP=OP → 1組の辺とその両端の角がそれぞれ等しい→△OPQ≡△ORP'],
  ['正解。P の角まで求めると、共通な辺 OP の両端の角2組がそろう。','∠OQP と ∠ORP は直角で等しいが、共通な OP の両端の角ではない。もう一方の P の角を求めてから指定の合同条件を使おう。','等しいと示した辺は OP の1組。辺2組の等しさはないので、選んだ合同条件が違う。','頂点の対応順が違う。△OPQ に対応するのは △OPR であって △ORP ではない。'],0,'59',
  '【証明】△OPQ と △OPR において\nPQ⊥OA、PR⊥OB より ∠OQP=∠ORP=90° ……①\nOC は ∠AOB の二等分線で P は OC 上だから ∠QOP=∠ROP ……②\n①、②と三角形の内角の和より ∠OPQ=∠OPR ……③\n共通な辺より OP=OP ……④\n②、③、④から、1組の辺とその両端の角がそれぞれ等しいから\n△OPQ≡△OPR。\n合同な図形の対応する辺はそれぞれ等しいので PQ=PR。'),
  makeCase(5,'合同から平行を示す証明','textbook:case60',
  'E は CD の中点、F は AE と BC の延長の交点、AE=FE。AD∥BF を証明せよ。',
- 'AD と BF が平行であることを示す、正しい証明の流れを選びなさい。','合同はゴールではない。対応する角を取り出して平行へ結びつける。',
+ 'AD と BF が平行であることを示す、正しい証明の流れを選びなさい。','合同から対応する角の等しさを示し、錯角の性質を使いましょう。',
  ['AE=FE、DE=CE、∠AED=∠FEC（対頂角）→△AED≡△FEC→∠ADE=∠FCE→錯角が等しいのでAD∥CF、したがってAD∥BF','AE=FE、DE=CE、∠AED=∠FEC（対頂角）→2組の辺とその間の角がそれぞれ等しい→△AED≡△FCE','AE=FE、DE=CE、∠AED=∠FEC（錯角）→2組の辺とその間の角がそれぞれ等しい→△AED≡△FEC','△AED≡△FEC だから ∠ADE=∠FCE。これらは同位角なので AD∥BF'],
  ['正解。2組の辺と間の角→合同→対応角→錯角が等しいことの逆だ。','等しい辺・角がそろっていても、△AED≡△FCE は対応順が違う。頂点Aと頂点F、頂点Eと頂点E、頂点Dと頂点Cの対応が正しい。','∠AED と ∠FEC は E を頂点とする対頂角であり、錯角ではない。','∠ADE と ∠FCE は錯角であり、同位角ではない。等しい錯角の逆を用いて平行と示す。'],0,'60',
  '【証明】△AED と △FEC において\n仮定より AE=FE ……①\nE は CD の中点だから DE=CE ……②\n対頂角は等しいので ∠AED=∠FEC ……③\n①、②、③から、2組の辺とその間の角がそれぞれ等しいから\n△AED≡△FEC。\n合同な図形の対応する角はそれぞれ等しいので ∠ADE=∠FCE。\n錯角が等しいから AD∥CF。B、C、F は一直線上にあるので AD∥BF。'),
@@ -931,7 +938,7 @@ const extraCases = [
  ['正解。BC が平行な AB と DC を横切るため、B と C にできる錯角が等しい。AB と DC の両端の角がそろう。','対頂角の等式としては正しい。ただし O は辺 AB・DC の端点ではないので、このままでは指定した合同条件の2つ目の角にならない。','等式は正しいが、理由が違う。B と C は異なる頂点なので対頂角ではなく平行線の錯角だ。','A にある角と C にある角は、この図で AB・DC を対応する2辺の両端の角としてそろえた組ではない。'],0,'56 確認'),
  makeCase(5,'証明の結論と根拠','textbook:case60',
  'E は CD の中点、AE=FE。△AED≡△FEC を証明した後、AD∥BF まで示したい。',
- '合同を示した後、AD と BF が平行であることを示す証明の続きとして正しいものを選びなさい。','「合同だから平行」ではない。角の等しさから平行を導く。',
+ '合同を示した後、AD と BF が平行であることを示す証明の続きとして正しいものを選びなさい。','合同から対応する角の等しさを示した後、錯角が等しいことから平行を示しましょう。',
  ['合同な図形の対応する角はそれぞれ等しいので ∠ADE=∠FCE。錯角が等しいから AD∥CF、したがって AD∥BF。','合同な図形の対応する辺がそれぞれ等しいので AD=FC。したがって AD∥BF。','△AED≡△FEC だから AD∥BF。','∠ADE=∠FCE は同位角なので AB∥CD。'],
  ['正解。根拠のある2段階の推論で最終結論に到達している。','等しい長さから平行は導けない。','合同だけで異なる位置にある辺の平行は決定できない。','錯角の組を見ているうえに、最終的な平行の組も違う。'],0,'総合卒業試験')
 ,
@@ -1029,7 +1036,11 @@ const txt=(x,y,t,cl='lab')=>`<text x="${x}" y="${y}" class="${cl}">${esc(t)}</te
 function ticks(x1,y1,x2,y2,count=1){const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=-dy/len,uy=dx/len,vx=dx/len,vy=dy/len;return Array.from({length:count},(_,i)=>{let d=(i-(count-1)/2)*8;let x=mx+vx*d,y=my+vy*d;return line(x-ux*5,y-uy*5,x+ux*5,y+uy*5,'tick');}).join('');}
 function marks(pt,n1,n2,count){return ticks(...pt[n1],...pt[n2],count);}
 function mathHtml(s){
- return esc(s).replace(/(△[A-Z]{3}|∠[A-Z]{3})/g,'<span class="math-unit">$1</span>');
+ return esc(s).replace(/△[A-Z]{3}|∠[A-Z]{1,3}|[A-Z]{1,4}(?![A-Za-z])|≡|＝|=|∥|⊥/g,(v,offset,source)=>{
+  if(/^[A-Z]+$/.test(v)&&(/[A-Za-z]/.test(source[offset-1]||'')||/[A-Za-z]/.test(source[offset+v.length]||'')))return v;
+  if(v[0]==='△'||v[0]==='∠')return '<span class="math-unit"><span class="math-sign">'+v[0]+'</span><span class="math-name">'+v.slice(1)+'</span></span>';
+  return '<span class="math-unit '+(/^[A-Z]+$/.test(v)?'math-name':'math-sign')+'">'+v+'</span>';
+ });
 }
 function diagramSvg(type){
  let s='',p={};let triangle=(a,b,c)=>line(...p[a],...p[b])+line(...p[b],...p[c])+line(...p[c],...p[a]);
@@ -1238,7 +1249,7 @@ function render(){
  $('progress-fill').style.width=`${100*state.index/cases.length}%`;
  $('progress-track').setAttribute('aria-valuenow',String(state.index));
  $('case-id').textContent=`CASE ${String(state.index+1).padStart(3,'0')} · SECRET FILE`;
- $('case-title').textContent=q.title;$('scenario').innerHTML=mathHtml(q.scenario);
+ $('case-title').innerHTML=mathHtml(q.title);$('scenario').innerHTML=mathHtml(q.scenario);
  $('diagram').innerHTML=q.diagram.startsWith('textbook:')?diagramSvgNew(q.diagram.slice(9)):diagramSvg(q.diagram);
  $('question').innerHTML=mathHtml(q.question);
  $('feedback').className='feedback hidden';$('proof-panel').classList.add('hidden');$('proof-panel').open=false;$('proof-content').textContent='';
@@ -1260,7 +1271,7 @@ function updateStats(){
  $('mini-hints').textContent=`💡 ヒント ${state.hints} 回`;
  updateMemberUI();
 }
-function revealProof(){const q=cases[state.index];if(!q.proof)return;$('proof-content').textContent=q.proof;$('proof-panel').classList.remove('hidden');}
+function revealProof(){const q=cases[state.index];if(!q.proof)return;$('proof-content').innerHTML=mathHtml(q.proof);$('proof-panel').classList.remove('hidden');}
 function isChapterLast(index){return index===cases.length-1 || (cases[index] && cases[index+1] && cases[index+1].rank!==cases[index].rank);}
 // Stage statistics are calculated from the individual cases of the current attempt.
 // They work even if learners freely switch between chapters and preserve older saves.
@@ -1304,7 +1315,7 @@ function clearFeedback(s){return String(s).replace(/^(?:見事！|完璧！|正�
 function showSolved(){
  const i=state.solved[state.index],q=cases[state.index];locked=true;revealProof();$('hint-btn').disabled=true;
  const fb=$('feedback');fb.className='feedback good';$('feedback-title').textContent='✓ 正解！';
- $('feedback-text').textContent=clearFeedback(q.options[i][1]);$('feedback-actions').innerHTML='';
+ $('feedback-text').innerHTML=mathHtml(clearFeedback(q.options[i][1]));$('feedback-actions').innerHTML='';
  Array.from($('options').children).forEach((b,k)=>{b.disabled=true;if(k===i)b.classList.add('correct-choice');});solvedAction();
 }
 function answer(i){
@@ -1312,7 +1323,7 @@ function answer(i){
  const q=cases[state.index];const opt=q.options[i];const isGood=opt[2]===1;
  const fb=$('feedback');fb.className='feedback '+(isGood?'good':'bad');
  $('feedback-title').textContent=isGood?'✓ 正解！':'不正解。';
- $('feedback-text').textContent=clearFeedback(opt[1]);$('feedback-actions').innerHTML='';
+ $('feedback-text').innerHTML=mathHtml(clearFeedback(opt[1]));$('feedback-actions').innerHTML='';
  const selected=$('options').children[i];
  if(isGood){
   locked=true;revealProof();$('hint-btn').disabled=true;selected.classList.add('correct-choice');

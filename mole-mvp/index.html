@@ -590,7 +590,7 @@ function sound(f=390,t='square',len=.07,volume=.035){if(!audio||document.body.cl
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function formatMath(s){
  let str=esc(String(s));
- str=str.replace(/△[A-Z]{3}|∠[A-Z]{3}|[A-Z]{2,3}(?![A-Z])|≡|＝|=|\/\/|∥/g,(token,offset,source)=>{
+ str=str.replace(/△[A-Z]{0,3}|∠[A-Z]{0,3}|[A-Z]{1,3}(?![A-Z])|≡|＝|=|\/\/|∥/g,(token,offset,source)=>{
   if(token[0]==='△'||token[0]==='∠'){const kind=token[0]==='△'?'tri':'ang';return '<span class="'+kind+'-group"><span class="'+kind+'">'+token[0]+'</span><span class="name">'+token.slice(1)+'</span></span>'}
   if(/^[A-Z]+$/.test(token)){if(/[A-Za-z]/.test(source[offset-1]||'')||/[A-Za-z]/.test(source[offset+token.length]||''))return token;return '<span class="name">'+token+'</span>'}
   const kind=token==='≡'?'cong':token==='//'||token==='∥'?'parallel':'eq';return '<span class="'+kind+'">'+token+'</span>';
@@ -615,7 +615,7 @@ function usesBuilder(stageIndex,kind,format=answerFormat){
  if(stageIndex===2)return ['facts','factWhy','condition','cong'].includes(kind);
  return true;
 }
-const conditionTokens=['1組','2組','3組','の辺','と','その間の角','その両端の角','が','それぞれ','等しい'];
+const conditionTokens=['1組','2組','3組','3個','の辺','の角','と','その間の角','その両端の角','が','それぞれ','等しい'];
 const whyTokens=['仮定','より','共通な辺','だから','対頂角','平行線の錯角','は','等しい','から'];
 const reasonTokens=['合同な図形の','合同な三角形の','対応する','辺','角','は','それぞれ','等しい','ので','から'];
 function tokenBank(t,kind){
@@ -650,8 +650,18 @@ function triangleMatch(input,target,kind){
  }
  return false;
 }
-function matchBuilt(input,correct,kind){
- const s=String(input).replace(/\s/g,'').replace(/[。、]+$/,'');
+function matchBuilt(input,correct,kind,lang='ja'){
+ let s=String(input).replace(/\s/g,'').replace(/[。、]+$/,'');
+ // English buttons are labelled in English; accept natural English token order
+ // without allowing incorrect Japanese word order in Japanese mode.
+ if(lang==='en'&&kind==='factWhy'){
+  const englishOrder={'より仮定':'仮定より','だから共通な辺':'共通な辺だから','から対頂角は等しい':'対頂角は等しいから','から平行線の錯角は等しい':'平行線の錯角は等しいから'};
+  s=englishOrder[s]||s;
+ }
+ if(lang==='en'&&kind==='reason'){
+  const m=s.match(/^ので対応する([辺角])合同な(?:図形|三角形)のはそれぞれ等しい$/);
+  if(m)s='合同な図形の対応する'+m[1]+'はそれぞれ等しいので';
+ }
  for(const target of correct){
   const clean=String(target).replace(/\s/g,'').replace(/[。、]+$/,'');
   if(kind==='tri'||kind==='cong'){if(triangleMatch(s,clean,kind))return target}
@@ -701,7 +711,7 @@ function addBuildToken(token){
 function submitBuilt(){
  if(!builder||state.phase!=='playing'||state.chosen||!builder.parts.length)return;
  const value=builder.parts.join(''),spec=currentSpec(),kind=builder.kind;
- const matched=matchBuilt(value,spec.correct,kind);
+ const matched=matchBuilt(value,spec.correct,kind,window.__proofI18n?.language||'ja');
  if(!matched&&kind==='facts'&&matchBuilt(value,state.picked,kind)){$('feedback').textContent='既に使った等式です。別の等式を作りなさい。';return}
  submitValue(matched||value,1,null,Boolean(matched));
  if(state.chosen){updateBuilder();$('buildDraft')?.classList.add('good')}
@@ -788,7 +798,7 @@ function showStageMenu(){
  <span class="stage-icon">${st.icon}</span><span class="stage-info"><strong>STAGE ${i+1}　${st.name}</strong><small>${st.desc} ・ 3問</small></span><span class="stage-tag">${stageClears.includes(st.id)?'✓ クリア':i===rec?'おすすめ':'挑戦'}</span></button>`).join('');
  showOverlay(`<h2 class="rush-title">PROOF RUSH</h2><p class="rush-subtitle">🐍 ヘビから逃げて、証明を完成させろ！</p><p class="stage-menu-help">やさしい問題から本格的な証明へ。クリアはこのブラウザに保存されます。<br>図の印：同じ刻み＝等しい辺 ／ 同じ弧＝等しい角 ／ 同じ矢印＝平行</p><div class="stage-menu-top"><b>解答形式</b></div><div class="answer-format" role="group" aria-label="解答形式"><button type="button" data-format="choice" aria-pressed="${answerFormat==='choice'}">選択式</button><button type="button" data-format="mixed" aria-pressed="${answerFormat==='mixed'}">段階式</button><button type="button" data-format="build" aria-pressed="${answerFormat==='build'}">組み立て式</button></div><p class="stage-menu-help" id="formatHelp"></p><div class="stage-menu-top"><b>3問ずつ・全15問</b><span>${stageClears.length}/5 クリア・▼ スクロール</span></div><div class="stage-picker">${cards}</div>${reviewCandidates().length?`<button class="secondary review-launch" id="reviewLaunch" type="button">↻ 苦手な証明を復習（3問） <small>苦手問題と同じ合同条件を含む3問</small></button>`:""}<div class="stage-menu-top"><b>RUSH · タイムアタック</b><span>ライフ3つ・ヒントで＋3秒</span></div><span class="stage-menu-help">全ステージ自由に選べます。時間切れでも何度でも再挑戦できます。</span><div class="menu-utilities"><a href="https://manaty-bit.github.io/math-app-portal/terms.html" target="_blank" rel="noopener noreferrer">利用条件・著作権</a><a href="./fonts/FONT-LICENSE.txt" target="_blank" rel="noopener noreferrer">フォントライセンス</a><button type="button" class="secondary" id="clearLearning">学習記録を削除</button></div>`,true);
  $('modalContent').classList.add('stage-modal');$('overlay').classList.add('menu-overlay');
- const formatHelp={choice:'全文の選択肢から解答します。',mixed:'基本は選択式。ステージが進むにつれて組み立て式が増えます。',build:'文字・記号・語句を組み立てます。組み立て式は各設問の制限時間を22秒延長します。'};const syncFormat=()=>{for(const b of document.querySelectorAll('[data-format]'))b.setAttribute('aria-pressed',String(b.dataset.format===answerFormat));$('formatHelp').textContent=formatHelp[answerFormat]};for(const b of document.querySelectorAll('[data-format]'))b.onclick=()=>{answerFormat=b.dataset.format;try{localStorage.setItem(FORMAT_KEY,answerFormat)}catch(_){}syncFormat()};syncFormat();
+ const formatHelp={choice:'全文の選択肢から解答します。',mixed:'基本は選択式。ステージが進むにつれて組み立て式が増えます（各組み立て設問は＋22秒）。',build:'文字・記号・語句を組み立てます。組み立て式は各設問の制限時間を22秒延長します。'};const syncFormat=()=>{for(const b of document.querySelectorAll('[data-format]'))b.setAttribute('aria-pressed',String(b.dataset.format===answerFormat));$('formatHelp').textContent=formatHelp[answerFormat]};for(const b of document.querySelectorAll('[data-format]'))b.onclick=()=>{answerFormat=b.dataset.format;try{localStorage.setItem(FORMAT_KEY,answerFormat)}catch(_){}syncFormat()};syncFormat();
  if($('reviewLaunch'))$('reviewLaunch').onclick=startReview;
   $('clearLearning').onclick=()=>{const tr=s=>window.__proofI18n?window.__proofI18n.translate(s):s;if(!confirm(tr('この端末の学習記録を削除しますか？')))return;try{localStorage.removeItem(MISSES_KEY);localStorage.removeItem(SAVE_KEY)}catch(e){alert(tr('学習記録を削除できませんでした。'));return}missBook={};stageClears=[];showStageMenu()};
  for(const button of document.querySelectorAll('.stage-card'))button.onclick=()=>startStage(Number(button.dataset.stage));

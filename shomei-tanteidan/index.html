@@ -1062,6 +1062,19 @@ function balancedOptionOrders(items,seed){
  return orders;
 }
 let cachedOrderSeed=null,cachedOptionOrders=null;
+function reshuffleOptionOrders(index=state.index){
+ const previous=cases[index]?displayedOptionOrder(index).join(','):null;
+ const oldSeed=state.optionOrderSeed;
+ // Start a fresh order on each explicit entry/retry, not on each render or wrong answer.
+ for(let attempt=0;attempt<64;attempt++){
+  const next=(Math.floor(Math.random()*0x100000000)+attempt)>>>0;
+  if(next===oldSeed)continue;
+  state.optionOrderSeed=next;
+  if(previous===null||displayedOptionOrder(index).join(',')!==previous)return;
+ }
+ // A deterministic fallback ensures a different seed even in constrained random environments.
+ state.optionOrderSeed=(oldSeed+1)>>>0;
+}
 function displayedOptionOrder(index){
  if(!Number.isInteger(state.optionOrderSeed)||state.optionOrderSeed<0||state.optionOrderSeed>0xffffffff)state.optionOrderSeed=Math.floor(Math.random()*0x100000000)>>>0;
  if(cachedOptionOrders===null||cachedOrderSeed!==state.optionOrderSeed){
@@ -1397,10 +1410,10 @@ function reset(){
 }
 function enterClub(){
  if(state.finished){finish();return;}
- if(state.index>0 && state.name){render();return;}
+ if(state.index>0 && state.name){reshuffleOptionOrders();render();return;}
  const raw=$('join-name').value.trim().replace(/[\u0000-\u001f\u007f]/g,'');
  if(!raw){$('join-error').classList.remove('hidden');$('join-name').focus();return;}
- state.name=raw.slice(0,20);save();$('join-error').classList.add('hidden');render();
+ state.name=raw.slice(0,20);reshuffleOptionOrders();save();$('join-error').classList.add('hidden');render();
 }
 let displayedAwardRank=null,awardFromCheckpoint=false;
 function showDialog(id){const d=$(id);if(typeof d.showModal==='function'&&!d.open)d.showModal();else d.setAttribute('open','');}
@@ -1726,11 +1739,11 @@ drawIntro();if(state.finished)finish();
   renderStageMenu();
   if(typeof dialog.showModal==='function'&&!dialog.open)dialog.showModal();else dialog.setAttribute('open','');
  }
- function chooseStage(rank){
+ function chooseStage(rank,automatic=false){
   if(!Number.isInteger(rank)||rank<0||rank>=rankInfo.length)return;
   if(!state.name){hide();view('start');byId('join-name').focus();return;}
   const indices=stageIndices(rank),next=indices.find(i=>state.solved[i]===undefined);
-  state.index=next??indices[0];state.finished=false;save();hide();render();
+  state.index=next??indices[0];state.finished=false;if(!automatic)reshuffleOptionOrders();save();hide();render();
   if(window.matchMedia('(max-width:899px)').matches)window.scrollTo({top:0,behavior:'instant'});
  }
  function restartStage(rank){
@@ -1746,7 +1759,7 @@ drawIntro();if(state.finished)finish();
   state.miss=cases.reduce((n,_,i)=>n+(state.eliminated[i]||[]).length,0);
   state.hints=cases.reduce((n,_,i)=>n+Number(!!state.hintUsed[i]),0);
   state.score=cases.reduce((n,_,i)=>state.solved[i]===undefined?n:n+Math.max(40,100-(state.eliminated[i]||[]).length*20-(state.hintUsed[i]?15:0)),0);
-  state.finished=false;state.index=indices[0];locked=false;
+  state.finished=false;state.index=indices[0];locked=false;reshuffleOptionOrders();
   save();updateMemberUI();hide();render();
   if(window.matchMedia('(max-width:899px)').matches)window.scrollTo({top:0,behavior:'instant'});
  }
@@ -1788,7 +1801,7 @@ drawIntro();if(state.finished)finish();
   if(allSolved()){finish();return;}
   const next=uncompletedRankAfter(q.rank);
   if(next===null){openStageMenu();return;}
-  chooseStage(next);
+  chooseStage(next,true);
  };
  solvedAction=function(){
   const q=cases[state.index],last=isChapterLast(state.index);

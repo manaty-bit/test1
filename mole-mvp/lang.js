@@ -322,6 +322,7 @@ function changeLanguage(lang){
  language=lang;
  try{localStorage.setItem(KEY,lang)}catch(e){}
  localizeAll();
+ window.dispatchEvent(new Event('proof-language-change'));
  const cert=document.getElementById('certificateName');
  if(cert)cert.dispatchEvent(new Event('input'));
 }

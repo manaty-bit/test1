@@ -732,13 +732,14 @@ const termSlot=(answer,options,feedback)=>({answer,options,feedback});
 function termQuestion(t,kind,selectedFact){
  if(kind==='condition'){
   const count=['3組','2組','1組'][t.kind];
-  const countOptions=t.kind===0?['3組','3個','3本','2組']:t.kind===1?['2組','2個','2本','1組']:['1組','1個','1本','2組'];
+  const countOptions=['1組','2組','3組',count.replace('組','個'),count.replace('組','本')];
   const slots=[termSlot(count,countOptions,'対応する辺を2つの三角形で比較するので、個数ではなく組数で表します。'),termSlot('辺',['辺','角','頂点'],'辺の長さに注目します。')];
   let frame=[0,'の',1];
   if(t.kind!==0){slots.push(termSlot(t.kind===1?'その間の角':'その両端の角',['その間の角','その両端の角','1つの角','2つの角'],'角の位置まで正確に表しましょう。'));frame.push('と',2)}
   const i=slots.length;slots.push(termSlot('それぞれ',['それぞれ','すべて','省略'],'対応する組ごとの等しさを表すため、教科書の表現では「それぞれ」を入れます。'));
   frame.push('が',i,'等しい。');
-  return {title:'教科書の合同条件を完成させなさい。',frame,slots,canonical:CONDITIONS[t.kind]};
+  const frameEn=t.kind===0?[0,'of',1,'are equal',i,'.']:[0,'of',1,'and',2,'are equal',i,'.'];
+  return {title:'教科書の合同条件を完成させなさい。',frame,frameEn,slots,canonical:CONDITIONS[t.kind]};
  }
  if(kind==='factWhy'){
   const reasons={'仮定より':'仮定','共通な辺だから':'共通な辺','対頂角は等しいから':'対頂角','平行線の錯角は等しいから':'平行線の錯角'};
@@ -747,7 +748,7 @@ function termQuestion(t,kind,selectedFact){
   return {title:(selectedFact.v+' の根拠となる用語を選びなさい。'),frame:[0],slots:[termSlot(answer,options,'図と仮定を確認して、等式が成り立つ根拠を選びましょう。')],canonical};
  }
  if(kind==='reason'){
-  return {title:'結論を導く根拠を完成させなさい。',frame:['合同な図形の',0,1,'は',2,'等しいので、'],slots:[
+  return {title:'結論を導く根拠を完成させなさい。',frame:['合同な図形の',0,1,'は',2,'等しいので、'],frameEn:[0,1,'of congruent figures are equal',2,'; therefore,'],slots:[
    termSlot('対応する',['対応する','共通する','平行な'],'合同な図形では対応する部分を比較します。'),
    termSlot(t.reason,['辺','角'],'結論で示すのは辺の長さか、角の大きさかを確認しましょう。'),
    termSlot('それぞれ',['それぞれ','すべて','省略'],'対応する部分ごとの等しさを表す用語は「それぞれ」です。')],canonical:'合同な図形の対応する'+t.reason+'はそれぞれ等しいので、'};
@@ -770,7 +771,8 @@ function updateTerms(){
  if(!builder?.term||!$('termSentence'))return;
  const q=builder.term,disabled=state.phase!=='playing'||state.chosen;
  const sentence=$('termSentence'),bank=$('termBank');sentence.replaceChildren();bank.replaceChildren();
- for(const part of q.frame){
+ const frame=document.documentElement.lang==='en'&&q.frameEn?q.frameEn:q.frame;
+ for(const part of frame){
   if(typeof part==='string'){const span=document.createElement('span');span.textContent=part;sentence.appendChild(span);continue}
   const b=document.createElement('button');b.type='button';b.className='term-slot';b.disabled=disabled;b.setAttribute('aria-pressed',String(builder.active===part&&!disabled));
   const value=builder.values[part];b.textContent=value??'？';if(value!==null)b.classList.add('filled');
@@ -794,6 +796,7 @@ function submitTerms(){
  updateTerms();
 }
 
+window.addEventListener('proof-language-change',()=>{if(builder?.term&&$('termSentence'))updateTerms()});
 function renderBuilder(){
  const root=$('answers');root.replaceChildren();document.body.classList.add('build-active');
  const wrap=document.createElement('div');wrap.className='build-wrap';
@@ -929,7 +932,7 @@ function startStage(stageIndex){
 }
 function start(){startStage(state.stageIndex)}
 function loadTask(){state.taskStarted=state.elapsed;state.taskWrong=state.wrong;state.taskHints=state.hints;state.idx=0;state.lives=3;state.picked=[];state.selectedFact=null;state.notes=[];state.highlight=[];state.highlightId=-1;markDiagram();setStep()}
-function setStep(){builder=null;document.body.classList.remove('build-active');resetTimer();let spec=currentSpec();const cue={tri:'対応する頂点を確かめよう',facts:'図の印から等しい組を探そう',factWhy:'その等しさの理由を考えよう',condition:'合同条件を決めよう',cong:'三角形の合同を示そう',reason:'合同からわかることは？',result:'最後の結論を完成させよう'};const prompt=document.getElementById('molePrompt');if(prompt)prompt.textContent=cue[stepKind()]||'証明の道を掘ろう';$('modeSummary').textContent=state.reviewMode?'復習チャレンジ ・ 3問':state.idx>0?'同じ色の頂点どうしが対応':`STAGE ${state.stageIndex+1} ・ ${stage().name}`;$('question').innerHTML=formatMath(spec.title);$('stepType').textContent=spec.type;$('hintBtn').disabled=false;$('hintBtn').textContent='💡 ヒント ＋3秒';$('hintText').hidden=true;$('hintText').textContent='';$('feedback').textContent='ヘビが迫る前に、正しい答えを選ぼう！';let root=$('answers');root.replaceChildren();if(usesBuilder(state.stageIndex,stepKind())){const kind=stepKind(),term=TERM_KINDS.has(kind)?termQuestion(task(),kind,state.selectedFact):null;choiceMap=[];if(term){builder={kind,term,values:term.slots.map(()=>null),active:0,invalid:false};$('question').innerHTML=formatMath(term.title);$('feedback').textContent='空欄に入る正しい数学用語を選びなさい。';renderTerms()}else{builder={kind,bank:tokenBank(task(),kind),parts:[],max:Math.max(12,...spec.correct.map(v=>splitBuild(v,kind).length+3))};$('question').innerHTML=formatMath(builderTitle(kind));$('feedback').textContent='部品を押して解答を作り、答え合わせを押してください。';renderBuilder()}setMessage('🐍 ヘビが上から迫ってくる！');updateUI();return}choiceMap=makeChoices(spec);const kinds=choiceMap.map(answerFormulaKind);const mixedKinds=stepKind()==='facts'&&kinds.includes('辺')&&kinds.includes('角');choiceMap.forEach((word,i)=>{let b=document.createElement('button');b.type='button';b.className='answer';b.dataset.idx=String(i);let n=document.createElement('b');n.textContent=['①','②','③','④'][i];let txt=document.createElement('span');txt.innerHTML=formatMath(word);if(mixedKinds&&kinds[i]){let tag=document.createElement('span');tag.className='answer-kind';tag.textContent=kinds[i];b.append(n,tag,txt)}else{b.append(n,txt)}b.addEventListener('click',()=>answer(i));root.appendChild(b)});setMessage('🐍 ヘビが上から迫ってくる！');updateUI()}
+function setStep(){builder=null;document.body.classList.remove('build-active');resetTimer();let spec=currentSpec();const cue={tri:'対応する頂点を確かめよう',facts:'図の印から等しい組を探そう',factWhy:'その等しさの理由を考えよう',condition:'合同条件を決めよう',cong:'三角形の合同を示そう',reason:'合同からわかることは？',result:'最後の結論を完成させよう'};const prompt=document.getElementById('molePrompt');if(prompt)prompt.textContent=cue[stepKind()]||'証明の道を掘ろう';$('modeSummary').textContent=state.reviewMode?'復習チャレンジ ・ 3問':state.idx>0?'同じ色の頂点どうしが対応':`STAGE ${state.stageIndex+1} ・ ${stage().name}`;$('question').innerHTML=formatMath(spec.title);$('stepType').textContent=spec.type;$('hintBtn').disabled=false;$('hintBtn').textContent='💡 ヒント ＋3秒';$('hintText').hidden=true;$('hintText').textContent='';$('feedback').textContent='ヘビが迫る前に、正しい答えを選ぼう！';let root=$('answers');root.replaceChildren();if(usesBuilder(state.stageIndex,stepKind())){const kind=stepKind(),term=TERM_KINDS.has(kind)?termQuestion(task(),kind,state.selectedFact):null;choiceMap=[];if(term){term.slots=term.slots.map(s=>({...s,options:shuffled(s.options)}));builder={kind,term,values:term.slots.map(()=>null),active:0,invalid:false};$('question').innerHTML=formatMath(term.title);$('feedback').textContent='空欄に入る正しい数学用語を選びなさい。';renderTerms()}else{builder={kind,bank:tokenBank(task(),kind),parts:[],max:Math.max(12,...spec.correct.map(v=>splitBuild(v,kind).length+3))};$('question').innerHTML=formatMath(builderTitle(kind));$('feedback').textContent='部品を押して解答を作り、答え合わせを押してください。';renderBuilder()}setMessage('🐍 ヘビが上から迫ってくる！');updateUI();return}choiceMap=makeChoices(spec);const kinds=choiceMap.map(answerFormulaKind);const mixedKinds=stepKind()==='facts'&&kinds.includes('辺')&&kinds.includes('角');choiceMap.forEach((word,i)=>{let b=document.createElement('button');b.type='button';b.className='answer';b.dataset.idx=String(i);let n=document.createElement('b');n.textContent=['①','②','③','④'][i];let txt=document.createElement('span');txt.innerHTML=formatMath(word);if(mixedKinds&&kinds[i]){let tag=document.createElement('span');tag.className='answer-kind';tag.textContent=kinds[i];b.append(n,tag,txt)}else{b.append(n,txt)}b.addEventListener('click',()=>answer(i));root.appendChild(b)});setMessage('🐍 ヘビが上から迫ってくる！');updateUI()}
 function answer(i){if(builder||state.phase!=='playing'||state.chosen||!choiceMap[i])return;submitValue(choiceMap[i],i,document.querySelectorAll('#answers .answer')[i]);}
 function submitValue(v,i,button,validOverride){if(state.phase!=='playing'||state.chosen)return;let spec=currentSpec(),buttons=[...document.querySelectorAll('#answers .answer')];state.attempts++;if(validOverride??spec.correct.includes(v)){state.correctAnswers++;state.choice=i;state.chosen=true;state.correctFlash=1;if(button)button.classList.add('good');buttons.forEach(b=>b.disabled=true);$('hintBtn').disabled=true;$('feedback').textContent='正解！ ヘビを引き離した！';setMessage('🐍 ヘビを引き離した！');sound(650,'square',.09);let t=task();let f=t.fact.find(x=>x.v===v);state.pending={text:v,fact:f||null};const k=stepKind();const refs=k==='factWhy'?(state.selectedFact?.refs||[]):k==='facts'?(f?.refs||[]):k==='result'?task().resultRefs:k==='condition'?task().fact.flatMap(f=>f.refs):[];if(refs.length)drawFigure(refs);}
  else{state.wrong++;recordMiss(stepKind());state.hitFlash=1;state.remaining=Math.max(0,state.remaining-2);state.p=Math.max(0,1-state.remaining/state.limit);if(button){button.classList.add('wrong');button.disabled=true;}$('feedback').textContent='違う道！ '+wrongFeedback(stepKind())+'（－2秒）';setMessage('🐍 ヘビが近い！ 急いで！');sound(140,'sawtooth',.13);if(state.remaining<=0)collision();}updateUI()}

@@ -4,7 +4,16 @@
 const KEY='proof-rush-language-v1';
 let language='ja';
 try{language=localStorage.getItem(KEY)==='en'?'en':'ja'}catch(e){}
+const MODE_KEY='proof-rush-presentation-v1';
+let presentation='fun';
+try{if(localStorage.getItem(MODE_KEY)==='simple')presentation='simple'}catch(e){}
+const simpleRows=[["考える × 掘り進む · 16-BIT","三角形の合同と証明","Triangle congruence and proof"],["📜 図を見て考えよう","問題の図","Problem diagram"],["🔍 図を拡大","図を拡大","Enlarge diagram"],["合同条件の入口","三角形の合同条件","Triangle congruence conditions"],["証明の地下道","合同の証明と根拠","Proof and reasons"],["合同の宝箱","合同を利用した証明","Proof using congruence"],["最深部の証明","平行線と角の性質を利用した証明","Proof using parallel lines and angle properties"],["図を見て3つの合同条件を選ぶ","図から合同条件を選ぶ","Identify the congruence condition"],["三角形と等しい3組を見つける","対応する三角形と等しい辺・角を選ぶ","Identify corresponding triangles, sides and angles"],["仮定・共通な辺の理由も考える","等しい辺・角とその根拠を選ぶ","Identify equal sides or angles and their reasons"],["合同を使って辺や角を証明","合同を利用して辺・角の等しさを示す","Prove equal sides or angles using congruence"],["平行線・錯角・対頂角にも挑戦","平行線の錯角や対頂角の性質を利用する","Use alternate interior and vertical angles"],["🐍 ヘビから逃げて、証明を完成させろ！","三角形の合同を利用した証明の練習","Practise proofs using triangle congruence"],["やさしい問題から本格的な証明へ。クリアはこのブラウザに保存されます。","基本から応用へ進みます。学習記録はこの端末に保存します。","Progress from basics to applications. Records stay on this device."],["RUSH · タイムアタック","制限時間のある演習","Timed practice"],["ライフ3つ・ヒントで＋3秒","制限時間内に解答。時間切れ3回で終了。ヒントで＋3秒","Answer within the time limit. Three timeouts end the attempt. Hint: +3s."],["合同に使う2つの三角形を選ぼう","合同を示す2つの三角形を選びなさい。","Choose the two triangles to prove congruent."],["使える合同条件は？","成り立つ合同条件を選びなさい。","Choose the applicable congruence condition."],["合同を正しく表す式は？","合同を表す式を選びなさい。","Choose the congruence statement."],["合同から結論を導く理由は？","結論を導く根拠を選びなさい。","Choose the reason for the conclusion."],["最後に証明する式は？","結論となる式を選びなさい。","Choose the equality to be proved."],["図から合同条件を見分けよう","成り立つ合同条件を選びなさい。","Choose the applicable congruence condition."],["ヘビが迫る前に、正しい答えを選ぼう！","正しいものを選びなさい。","Choose the correct answer."],["正解！ ヘビを引き離した！","正解です。","Correct."],["掘り進め！","正解","Correct"],["つかまった！","時間切れ","Time expired"],["🐍 追跡中","解答中","Answering"],["つかまった！ 同じ関門から再挑戦","時間切れです。同じ設問に再挑戦します。","Time expired. Retry the same step."],["ライフがなくなった！","制限回数に達しました。","Attempt limit reached."],["ヘビにつかまった！","演習終了","Practice ended"],["正しい証明をもう一度つなげよう。","証明を復習し、再挑戦しましょう。","Review the proof and retry."],["証明の道、突破！","解答完了","Question completed"],["復習チャレンジ完了！","復習完了","Review completed"],["ステージクリア！","ステージ修了","Stage completed"],["🏆 パーフェクトクリア！","金の認定証","Gold certificate"],["🥈 ステージクリア！","銀の認定証","Silver certificate"],["💎 SPECIAL ACHIEVEMENT 💎","金の認定証","Gold certificate"],["✨ STAGE CLEAR ✨","銀の認定証","Silver certificate"],["パーフェクトクリア認定証","金の認定証","Gold certificate"],["クリア認定証","銀の認定証","Silver certificate"],["★  PERFECT CLEAR  ★","全問正解","All answers correct"],["★  STAGE CLEAR  ★","修了","Completed"],["ミス０回・♥３つを維持してステージを完走！","誤答・時間切れなく修了しました。","Completed without errors or timeouts."],["ステージを最後までクリア！","ステージを修了しました。","Stage completed."],["あなたは一度も間違えず、すべての証明を完成させました。","すべての設問に正解し、演習を修了しました。","All questions answered correctly."],["あなたは証明の道を最後まで進み、ステージを見事にクリアしました。","所定の演習を修了しました。","Completed the assigned practice."],["読む間はヘビが止まっています。再開すると＋3秒です。","ヒントの確認中はタイマーが停止します。制限時間は3秒延長されます。","The timer pauses while reading. Three seconds are added."],["▶ ゲームを再開","演習を再開","Resume practice"],["🗺 ステージを選ぶ","ステージ選択","Choose stage"],["📓 証明ノート","証明の記録","Proof record"],["🗺 ステージ","ステージ","Stages"],["GOAL","証明すること","Goal"],["💡 ヒント ＋3秒","ヒント（＋3秒）","Hint (+3s)"],["💡 使用済み","ヒント使用済み","Hint used"],["↻ 苦手な証明を復習（3問）","誤答した問題の復習（3問）","Review missed questions (3)"],["✓ クリア","修了","Completed"],["挑戦","開始","Start"],["同じ色の頂点どうしが対応","同じ色の頂点は対応している","Vertices of the same colour correspond"],["ステージクリア","ステージ修了","Stage completed"]];
+const simpleMap=new Map(simpleRows.map(([original,ja,en])=>[original,{ja,en}]));
+const buildTokenTranslations=new Map([["1組","one pair"],["2組","two pairs"],["3組","three pairs"],["3個","three items"],["の角","of angles"],["の辺","of sides"],["と","and"],["その間の角","the included angles"],["その両端の角","the adjacent angles"],["が","are"],["それぞれ","respectively"],["等しい","equal"],["仮定","given facts"],["より","from"],["共通な辺","they share a side"],["だから","because"],["対頂角","vertical angles"],["平行線の錯角","alternate interior angles"],["は","are"],["から","because"],["合同な図形の","of congruent figures"],["合同な三角形の","of congruent triangles"],["対応する","corresponding"],["辺","sides"],["角","angles"],["ので","since"]]);
 const dictionary=[
+...[["解答形式","Answer format"],["選択式","Multiple choice"],["段階式","Progressive"],["組み立て式","Construct"],["全文の選択肢から解答します。","Choose a complete answer."],["基本は選択式。ステージが進むにつれて組み立て式が増えます（各組み立て設問は＋22秒）。","Start with choices and construct more answers as stages progress (+22s per construction step)."],["文字・記号・語句を組み立てます。組み立て式は各設問の制限時間を22秒延長します。","Build with letters, symbols and phrases. Each construction step gets 22 extra seconds."],["部品を押して解答を作り、答え合わせを押してください。","Tap the parts to construct an answer, then check it."],["部品を押して解答を作る","Tap parts to build your answer"],["1つ戻す","Undo"],["全消去","Clear"],["答え合わせ","Check"],["既に使った等式です。別の等式を作りなさい。","That equality was already used. Construct another."],["合同を示す2つの三角形を表しなさい。","Name the two triangles in corresponding order."],["合同を示すための等式を作りなさい。","Construct an equality used to prove congruence."],["等式が成り立つ根拠を作りなさい。","Construct the reason for the equality."],[" の根拠を作りなさい。"," — construct the reason."],["成り立つ合同条件を作りなさい。","Construct the applicable congruence condition."],["合同を表す式を作りなさい。","Construct the congruence statement."],["結論を導く根拠を作りなさい。","Construct the reason for the conclusion."],["結論となる式を作りなさい。","Construct the concluding equality."]],
+['フォントライセンス','Font license'],
+...[["名前は任意です。認定証を画像で保存できます。","Name is optional. Save the certificate as an image."],["名前は任意です。銀の認定証を画像で保存できます。","Name is optional. Save the silver certificate as an image."],["認定証に記載する名前（任意）","Name on certificate (optional)"],["氏名なし","Anonymous"],["名前は認定証の画像生成だけに使用し、学習記録への保存や外部送信はしません。氏名なしでも保存できます。","Your name is used only to generate this image. It is not saved in learning records or sent elsewhere. You can save anonymously."],["利用条件・著作権","Terms and copyright"],["学習記録を削除","Delete learning records"],["この端末の学習記録を削除しますか？","Delete learning records on this device?"],["学習記録を削除できませんでした。","Unable to delete learning records."]],
 ['2組の辺とその間の角がそれぞれ等しい。','Two pairs of corresponding sides and their included angles are equal.'],
 ['1組の辺とその両端の角がそれぞれ等しい。','One pair of corresponding sides and their adjacent angles are equal.'],
 ['3組の辺がそれぞれ等しい。','Three pairs of corresponding sides are equal.'],
@@ -206,6 +215,7 @@ const dictionary=[
 dictionary.sort((a,b)=>b[0].length-a[0].length);
 function translateJapanese(source){
  let s=String(source);
+ if(buildTokenTranslations.has(s))return buildTokenTranslations.get(s);
  if(!/[\u3040-\u30ff\u3400-\u9fff]/.test(s))return s;
  s=s.replace(/^(△[A-Z]{3})と(△[A-Z]{3})において、$/,(_m,a,b)=>'In '+a+' and '+b+',');
  s=s.replace(/^(.+?) を証明しよう$/,'Prove $1');
@@ -226,31 +236,53 @@ function translateJapanese(source){
  for(const [ja,en] of dictionary)if(s.includes(ja))s=s.split(ja).join(en);
  return s;
 }
+function simpleCopy(source){
+ const value=String(source), key=value.trim();
+ const item=simpleMap.get(key);
+ if(item)return value.replace(key,language==='en'?item.en:item.ja);
+ let m;
+ if(m=key.match(/^等しい辺・角を選ぼう（(\d+)\/3）$/))return language==='en'?('Choose an equality of sides or angles ('+m[1]+'/3).'):('等しい辺または角を選びなさい。（'+m[1]+'/3）');
+ if(m=key.match(/^なぜ (.+) といえる？$/))return language==='en'?('Choose the reason why '+m[1]+'.'):m[1]+' が成り立つ根拠を選びなさい。';
+ if(m=key.match(/^(.+?) を証明しよう$/))return language==='en'?('Prove '+m[1]+'.'):m[1]+' を証明しなさい。';
+ if(m=key.match(/^GATE (\d+) \/ (\d+)$/))return (language==='en'?'Step ':'設問 ')+m[1]+' / '+m[2];
+ if(m=key.match(/^STAGE (\d+)\s*[・　 ]\s*(.+)$/)){
+   const st=simpleMap.get(m[2]),label=st?(language==='en'?st.en:st.ja):language==='en'?translateJapanese(m[2]):m[2];
+   return (language==='en'?'Stage ':'ステージ ')+m[1]+'　'+label;
+ }
+ if(m=key.match(/^ST(\d+) (\d+)\/(\d+)$/))return (language==='en'?'Stage ':'ステージ ')+m[1]+'　'+m[2]+'/'+m[3];
+ if(m=key.match(/^(\d+)\/5 クリア・▼ スクロール$/))return m[1]+'/5 '+(language==='en'?'completed':'修了');
+ if(m=key.match(/^(\d+)問目の関門で失敗。$/))return language==='en'?('Time limit reached on question '+m[1]+'.'):m[1]+'問目で制限回数に達しました。';
+ if(key.startsWith('違う道！ '))return language==='en'?'Incorrect. '+translateJapanese(key.slice(5)):'不正解です。'+key.slice(5);
+ return language==='en'?translateJapanese(value):value;
+}
+function presentationCopy(source){return presentation==='simple'?simpleCopy(source):language==='en'?translateJapanese(source):String(source)}
 const translatedText=new WeakMap(), translatedAttrs=new WeakMap();
 function applyText(n){
- if(!n||n.nodeType!==3||!n.parentElement||n.parentElement.closest('script,style,svg,.lang-toggle'))return;
+ if(!n||n.nodeType!==3||!n.parentElement||n.parentElement.closest('script,style,svg,.lang-toggle,.presentation-switch,.math'))return;
  let rec=translatedText.get(n),v=n.nodeValue;
  if(!rec||v!==rec.display){rec={original:v,display:v};translatedText.set(n,rec)}
- const target=language==='en'?translateJapanese(rec.original):rec.original;
+ const target=presentationCopy(rec.original);
  if(v!==target){rec.display=target;n.nodeValue=target}else rec.display=v;
 }
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function mathHTML(s){
  let str=escapeHTML(s);
- str=str.replace(/△([A-Z]{3})/g,'<span class="tri-group"><span class="tri">△</span><span class="name">$1</span></span>');
- str=str.replace(/∠([A-Z]{3})/g,'<span class="ang-group"><span class="ang">∠</span><span class="name">$1</span></span>');
- str=str.replace(/≡/g,'<span class="cong">≡</span>');
- str=str.replace(/＝/g,'<span class="eq">＝</span>');
+ str=str.replace(/△[A-Z]{0,3}|∠[A-Z]{0,3}|[A-Z]{1,3}(?![A-Z])|≡|＝|=|\/\/|∥/g,(token,offset,source)=>{
+  if(token[0]==='△'||token[0]==='∠'){const kind=token[0]==='△'?'tri':'ang';return '<span class="'+kind+'-group"><span class="'+kind+'">'+token[0]+'</span><span class="name">'+token.slice(1)+'</span></span>'}
+  if(/^[A-Z]+$/.test(token)){if(/[A-Za-z]/.test(source[offset-1]||'')||/[A-Za-z]/.test(source[offset+token.length]||''))return token;return '<span class="name">'+token+'</span>'}
+  const kind=token==='≡'?'cong':token==='//'||token==='∥'?'parallel':'eq';return '<span class="'+kind+'">'+token+'</span>';
+ });
  return str;
 }
 function applyMath(el){
  const source=el.getAttribute('data-i18n-source');
  if(source===null)return;
- if(el.dataset.renderLanguage===language)return;
+ const renderKey=language+'-'+presentation;
+ if(el.dataset.renderLanguage===renderKey)return;
  let raw;
  try{raw=decodeURIComponent(source)}catch(e){raw=source}
- el.dataset.renderLanguage=language;
- el.innerHTML=mathHTML(language==='en'?translateJapanese(raw):raw);
+ el.dataset.renderLanguage=renderKey;
+ el.innerHTML=mathHTML(presentationCopy(raw));
 }
 function applyAttrs(el){
  let records=translatedAttrs.get(el);
@@ -259,7 +291,7 @@ function applyAttrs(el){
   if(!el.hasAttribute(name))continue;
   const actual=el.getAttribute(name),prev=records[name];
   if(!prev||actual!==prev.display)records[name]={original:actual,display:actual};
-  const entry=records[name],dest=language==='en'?translateJapanese(entry.original):entry.original;
+  const entry=records[name],dest=presentationCopy(entry.original);
   if(actual!==dest){entry.display=dest;el.setAttribute(name,dest)}else entry.display=actual;
  }
 }
@@ -278,6 +310,8 @@ function syncButtons(){
   const active=b.dataset.lang===language;
   b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
  });
+ document.body.classList.toggle('proof-simple',presentation==='simple');
+ document.querySelectorAll('[data-presentation-toggle]').forEach(b=>{const label=presentation==='simple'?'SIMPLE':'FUN',pressed=String(presentation==='simple'),aria=label+' / '+(presentation==='simple'?'FUN':'SIMPLE');if(b.textContent!==label)b.textContent=label;if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);if(b.getAttribute('aria-label')!==aria)b.setAttribute('aria-label',aria);});
  document.documentElement.lang=language;
  document.title=language==='en'?'PROOF RUSH | Triangle Congruence & Proof':'PROOF RUSH｜三角形の合同・証明ゲーム';
 }
@@ -290,7 +324,15 @@ function changeLanguage(lang){
  const cert=document.getElementById('certificateName');
  if(cert)cert.dispatchEvent(new Event('input'));
 }
+function changePresentation(value){
+ if(value!=='fun'&&value!=='simple')return;
+ presentation=value;try{localStorage.setItem(MODE_KEY,presentation)}catch(e){}
+ localizeAll();
+ const cert=document.getElementById('certificateName');if(cert)cert.dispatchEvent(new Event('input'));
+}
 document.addEventListener('click',event=>{
+ const modeButton=event.target.closest&&event.target.closest('[data-presentation-toggle]');
+ if(modeButton){changePresentation(presentation==='simple'?'fun':'simple');return}
  const button=event.target.closest&&event.target.closest('.lang-toggle [data-lang]');
  if(button)changeLanguage(button.dataset.lang);
 });
@@ -305,6 +347,6 @@ const observer=new MutationObserver(records=>{
  syncButtons();
 });
 observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','placeholder','title','data-i18n-source']});
-window.__proofI18n={get language(){return language},translate:s=>language==='en'?translateJapanese(s):String(s),setLanguage:changeLanguage};
+window.__proofI18n={get language(){return language},translate:presentationCopy,setLanguage:changeLanguage,get presentation(){return presentation},setPresentation:changePresentation};
 localizeAll();
 })();

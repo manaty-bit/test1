@@ -615,9 +615,9 @@ function usesBuilder(stageIndex,kind,format=answerFormat){
  if(stageIndex===2)return ['facts','factWhy','condition','cong'].includes(kind);
  return true;
 }
-const conditionTokens=['1組','2組','3組','3個','の辺','の角','と','その間の角','その両端の角','が','それぞれ','等しい'];
-const whyTokens=['仮定','より','共通な辺','だから','対頂角','平行線の錯角','は','等しい','から'];
-const reasonTokens=['合同な図形の','合同な三角形の','対応する','辺','角','は','それぞれ','等しい','ので','から'];
+const conditionTokens=['1組','2組','3組','3個','の辺','の角','と','その間の角','その両端の角','が','は','それぞれ','等しい'];
+const whyTokens=['仮定','より','共通な辺','だから','対頂角','平行線の錯角','は','が','等しい','から','ので','なので'];
+const reasonTokens=['合同な図形の','合同な三角形の','対応する','辺','角','は','が','それぞれ','等しい','ので','から'];
 function tokenBank(t,kind){
  const vertices=[...new Set(t.tri.match(/[A-Z]/g))].sort();
  if(kind==='condition')return [...conditionTokens];
@@ -650,6 +650,38 @@ function triangleMatch(input,target,kind){
  }
  return false;
 }
+// Match mathematical meaning, not a single textbook sentence.
+// Anchored patterns deliberately reject missing conditions, wrong quantities and unrelated words.
+function semanticCondition(s){
+ const ending='(?:が|は)(?:それぞれ)?等しい';
+ const sss=new RegExp('^3組の辺'+ending+'$');
+ const sas=new RegExp('^(?:2組の辺とその間の角|その間の角と2組の辺)'+ending+'$');
+ const asa=new RegExp('^(?:1組の辺とその両端の角|その両端の角と1組の辺)'+ending+'$');
+ if(sss.test(s))return 'SSS';
+ if(sas.test(s))return 'SAS';
+ if(asa.test(s))return 'ASA';
+ return null;
+}
+function semanticFactReason(s){
+ if(/^(?:仮定|仮定より|仮定から|仮定だから|仮定なので)$/.test(s))return 'given';
+ if(/^共通な辺(?:だから|より|から|なので)?$/.test(s))return 'shared';
+ // A named property alone is a sufficient short answer to the explicit "reason" question.
+ if(/^対頂角(?:(?:は|が)(?:それぞれ)?等しい(?:から|ので)?|だから|なので|より|から)?$/.test(s))return 'vertical';
+ if(/^平行線の錯角(?:(?:は|が)(?:それぞれ)?等しい(?:から|ので)?|だから|なので|より|から)?$/.test(s))return 'alternate';
+ return null;
+}
+function semanticConclusionReason(s){
+ // The immediately preceding proof step already establishes triangle congruence.
+ const m=s.match(/^(?:合同な(?:図形|三角形)の)?対応する(辺|角)(?:は|が)(?:それぞれ)?等しい(?:ので|から)?$/);
+ return m?m[1]:null;
+}
+function sameProofMeaning(s,clean,kind){
+ const parser=kind==='condition'?semanticCondition:kind==='factWhy'?semanticFactReason:kind==='reason'?semanticConclusionReason:null;
+ if(!parser)return false;
+ const key=parser(s);
+ return key!==null&&key===parser(clean);
+}
+
 function matchBuilt(input,correct,kind,lang='ja'){
  let s=String(input).replace(/\s/g,'').replace(/[。、]+$/,'');
  // English buttons are labelled in English; accept natural English token order
@@ -666,8 +698,7 @@ function matchBuilt(input,correct,kind,lang='ja'){
   const clean=String(target).replace(/\s/g,'').replace(/[。、]+$/,'');
   if(kind==='tri'||kind==='cong'){if(triangleMatch(s,clean,kind))return target}
   else if(kind==='facts'||kind==='result'){const n=normalizeEquality(s);if(n&&n===normalizeEquality(clean))return target}
-  else if(kind==='reason'){if(s.replace(/^合同な三角形の/,'合同な図形の')===clean)return target}
-  else if(s===clean)return target;
+  else if(s===clean||sameProofMeaning(s,clean,kind))return target;
  }
  return null;
 }

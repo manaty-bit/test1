@@ -1025,10 +1025,51 @@ cases.forEach((q,i)=>{
 
 const $=id=>document.getElementById(id);
 const storageKey='shomei_detective_club_2026_v1';
-const blank=()=>({index:0,score:0,miss:0,hints:0,hintUsed:{},eliminated:{},solved:{},drafts:{},finished:false,name:'',awards:{}});
+const blank=()=>({index:0,score:0,miss:0,hints:0,hintUsed:{},eliminated:{},solved:{},drafts:{},finished:false,name:'',awards:{},optionOrderSeed:Math.floor(Math.random()*0x100000000)>>>0});
 let state=blank(),locked=false;
 try{const previous=JSON.parse(localStorage.getItem(storageKey));if(previous && Number.isInteger(previous.index)&&previous.index>=0&&previous.index<=cases.length && typeof previous.score==='number'){state={...blank(),...previous};}}catch(e){}
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){}}
+
+/* Display order is balanced across each chapter and the whole set.
+   Preserve original option indices in saved solved/eliminated records. */
+function balancedOptionOrders(items,seed){
+ let rng=seed>>>0;
+ const random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/0x100000000};
+ const shuffle=xs=>{const out=[...xs];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
+ const totals=[0,0,0,0],orders=[],history=[];
+ const ranks=[...new Set(items.map(q=>q.rank))];
+ for(const rank of ranks){
+  const ids=items.map((q,i)=>q.rank===rank?i:-1).filter(i=>i>=0);
+  const base=Math.floor(ids.length/4),counts=[base,base,base,base];
+  const extras=shuffle([0,1,2,3]).sort((a,b)=>totals[a]-totals[b]).slice(0,ids.length%4);
+  for(const p of extras)counts[p]++;
+  counts.forEach((n,p)=>totals[p]+=n);
+  const positions=counts.flatMap((n,p)=>Array(n).fill(p));
+  let sequence=shuffle(positions);
+  // Avoid runs of three identical correct-answer positions, including chapter boundaries.
+  for(let attempt=0;attempt<100;attempt++){
+   const merged=[...history.slice(-2),...sequence];
+   if(!merged.some((p,i)=>i>=2&&p===merged[i-1]&&p===merged[i-2]))break;
+   sequence=shuffle(positions);
+  }
+  history.push(...sequence);
+  ids.forEach((id,j)=>{
+   const correct=items[id].options.findIndex(o=>o[2]===1);
+   const order=shuffle([0,1,2,3].filter(p=>p!==correct));
+   order.splice(sequence[j],0,correct);orders[id]=order;
+  });
+ }
+ return orders;
+}
+let cachedOrderSeed=null,cachedOptionOrders=null;
+function displayedOptionOrder(index){
+ if(!Number.isInteger(state.optionOrderSeed)||state.optionOrderSeed<0||state.optionOrderSeed>0xffffffff)state.optionOrderSeed=Math.floor(Math.random()*0x100000000)>>>0;
+ if(cachedOptionOrders===null||cachedOrderSeed!==state.optionOrderSeed){
+  cachedOrderSeed=state.optionOrderSeed;cachedOptionOrders=balancedOptionOrders(cases,cachedOrderSeed);
+ }
+ return cachedOptionOrders[index];
+}
+
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 // SVG: lines and labels are calculated from fixed, mathematically consistent coordinates.
 const line=(x1,y1,x2,y2,cl='main')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cl}"/>`;
@@ -1258,10 +1299,10 @@ function render(){
  $('hint-note').textContent=state.hintUsed[state.index]?`ヒント：${q.hint}`:'';
  $('hint-btn').textContent=state.hintUsed[state.index]?'💡 ヒント確認済み':'💡 ヒントを見る';
  $('options').innerHTML='';$('options').classList.toggle('reading-mode',q.options.some(opt=>opt[0].length>76));
- q.options.forEach((opt,i)=>{const b=document.createElement('button');b.className='option';b.setAttribute('aria-label',`${i+1}番 ${opt[0]}`);
+ displayedOptionOrder(state.index).forEach((originalIndex,i)=>{const opt=q.options[originalIndex];const b=document.createElement('button');b.className='option';b.dataset.optionIndex=String(originalIndex);b.setAttribute('aria-label',`${i+1}番 ${opt[0]}`);
  b.innerHTML=`<span class="num">${i+1}</span><span class="opttext">${mathHtml(opt[0])}</span>`;
- b.addEventListener('click',()=>answer(i));
- if((state.eliminated[state.index]||[]).includes(i)){b.classList.add('eliminated');b.disabled=true;}
+ b.addEventListener('click',()=>answer(originalIndex));
+ if((state.eliminated[state.index]||[]).includes(originalIndex)){b.classList.add('eliminated');b.disabled=true;}
  $('options').appendChild(b);});
  updateStats();drawRail();save();if(state.solved[state.index]!==undefined){showSolved();}
 }
@@ -1316,7 +1357,7 @@ function showSolved(){
  const i=state.solved[state.index],q=cases[state.index];locked=true;revealProof();$('hint-btn').disabled=true;
  const fb=$('feedback');fb.className='feedback good';$('feedback-title').textContent='✓ 正解！';
  $('feedback-text').innerHTML=mathHtml(clearFeedback(q.options[i][1]));$('feedback-actions').innerHTML='';
- Array.from($('options').children).forEach((b,k)=>{b.disabled=true;if(k===i)b.classList.add('correct-choice');});solvedAction();
+ Array.from($('options').children).forEach(b=>{b.disabled=true;if(Number(b.dataset.optionIndex)===i)b.classList.add('correct-choice');});solvedAction();
 }
 function answer(i){
  if(locked||state.solved[state.index]!==undefined)return;
@@ -1324,7 +1365,7 @@ function answer(i){
  const fb=$('feedback');fb.className='feedback '+(isGood?'good':'bad');
  $('feedback-title').textContent=isGood?'✓ 正解！':'不正解。';
  $('feedback-text').innerHTML=mathHtml(clearFeedback(opt[1]));$('feedback-actions').innerHTML='';
- const selected=$('options').children[i];
+ const selected=Array.from($('options').children).find(b=>Number(b.dataset.optionIndex)===i);if(!selected)return;
  if(isGood){
   locked=true;revealProof();$('hint-btn').disabled=true;selected.classList.add('correct-choice');
   Array.from($('options').children).forEach(b=>b.disabled=true);

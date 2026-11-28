@@ -392,6 +392,66 @@ body.proof-simple{--bg:#f2f5f3;--ink:#203a40;background:#f2f5f3;color:#203a40}
 @media(max-width:759px){html:has(body.proof-simple){height:auto;overflow:auto}.proof-simple .app{height:auto;min-height:100dvh;overflow:visible}.proof-simple{height:auto;min-height:100dvh;overflow:auto}.proof-simple .diagram .figure{height:clamp(145px,28dvh,240px)}.proof-simple .quiz{padding:12px}.proof-simple .footer{margin-top:8px;flex-wrap:wrap;height:auto;min-height:27px}.proof-simple .footer small{white-space:normal}}
 @media(max-width:480px){.top .brand-mark,.top .brand-txt small{display:none}.top{gap:4px}.top .brand-txt b{font-size:13px;letter-spacing:.025em}.top .lang-toggle button{min-width:26px;padding:3px 4px}.top .presentation-switch{font-size:9px;padding:4px}.top .tiny{font-size:10px;padding:4px}}
 </style>
+<link rel="stylesheet" href="./fonts/cmu.css">
+<style>
+/* Reading-first layout in both modes; game artwork keeps its own 16-bit styling. */
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+.question h2,.answer,.diagram-note,.feedback,.hint,.proofrow,.stage-info,.modal p{letter-spacing:0}
+.diagram,.quiz{background:#fffdf8;color:#213c42;border:1px solid #c2bba8;border-radius:10px;box-shadow:none}
+.diagram-note{background:#f8f5e9;border-top:1px solid #d2c7a9;color:#213c42}
+.diagram-top strong,.question h2{color:#213c42;font-weight:800}
+.question small{color:#48615e;font-size:12px;white-space:normal;text-align:right;max-width:34%}
+.answer{background:#fff;color:#20383d;border:1.5px solid #a1b6b1;border-radius:8px;box-shadow:none;font-weight:700;line-height:1.45;min-width:0}
+.answer>span{min-width:0;overflow-wrap:anywhere}
+.answer.good{background:#d8f3e4;color:#184b36;border:2px solid #3e8769}
+.answer.wrong{background:#ffe4df;color:#812d2d;border:2px solid #b75d54}
+.answer.good b{background:#226c50;color:#fff}.answer.wrong b{background:#9c3b34;color:#fff}
+.answer:focus-visible,.zoom-btn:focus-visible,.hint:focus-visible{outline:3px solid #176eae;outline-offset:2px}
+.answer b{border-radius:5px}
+.feedback{color:#314e4c;font-weight:650;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.minirow{align-items:center}.hint{min-height:36px;flex:none}
+.math{font-weight:700;letter-spacing:0}
+.math .name,.proof-simple .math .name,.figure text,.zoom-panel svg text{font-family:ProofCM,"Cambria Math",serif;font-style:italic;font-weight:700;letter-spacing:0;font-synthesis:none}
+.math .tri,.math .ang,.math .eq,.math .cong,.math .parallel{font-family:ProofCM,"Cambria Math","STIX Two Math",serif;font-style:normal;font-weight:700;color:inherit;text-shadow:none}
+.math .cong{padding:0 .13em}.math .name{white-space:nowrap}.math .tri-group,.math .ang-group{white-space:nowrap}
+.answer span.math{font-size:1.12em}.goal-content .math{font-size:1.12em}
+.figure text,.zoom-panel svg text{paint-order:stroke;stroke:#fffdf8;stroke-width:2.5px;stroke-linejoin:round}
+.stage-info{min-width:0}.stage-info strong{font-size:16px;line-height:1.35;overflow-wrap:anywhere}.stage-info small{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.stage-tag{font-size:12px}.stage-card{min-height:62px}
+.menu-utilities{font-size:13px}
+.top .presentation-switch,.top .lang-toggle button{min-height:28px}
+@media(min-width:760px){
+ .app{grid-template-columns:minmax(0,1.55fr) minmax(240px,1fr);grid-template-rows:42px 52px 25px minmax(0,.86fr) minmax(0,1.14fr) 34px;gap:8px}
+ .diagram{grid-template-rows:34px minmax(0,1fr) auto}
+ .diagram-note{min-height:48px;padding:6px 9px}
+ .goal-content{font-size:clamp(20px,1.9vw,28px)}
+ .quiz{padding:12px 15px;gap:8px;overflow:auto}
+ .question h2{font-size:clamp(18px,1.6vw,23px);line-height:1.35}
+ .answers{flex:1 0 auto;min-height:auto;align-content:center;padding-top:0!important;gap:7px}
+ .quiz .answer{min-height:48px;padding:7px 10px;font-size:clamp(16px,1.32vw,19px)}
+ .feedback{font-size:13px}.hint{font-size:13px}
+ .mole-guide{min-height:42px}.mole-guide strong{font-size:14px}
+ .footer button{font-size:12px;min-height:30px}
+ .proof-simple .app{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .proof-simple .quiz .answer{min-height:57px}
+}
+@media(max-width:759px){
+ html:has(body){height:auto;min-height:100%;overflow:auto}
+ body{height:auto;min-height:100dvh;overflow:visible}
+ .app{height:auto;min-height:100dvh;overflow:visible;padding:6px;gap:7px}
+ .top{min-height:36px;height:auto;flex:0 0 auto;flex-wrap:wrap}
+ .status{flex:0 0 auto;min-height:45px}.diagram .figure{height:clamp(125px,19dvh,170px)}
+ .diagram-note{min-height:40px;padding:6px}.goal-content{font-size:18px}
+ .quiz{padding:10px;gap:8px}.question h2{font-size:17px}.question small{font-size:11px}
+ .answer{min-height:48px;font-size:15px;padding:7px 8px;gap:7px}
+ .feedback{font-size:12px}.hint{font-size:12px;min-height:40px}
+ .race-row{flex:0 0 clamp(145px,22dvh,190px);min-height:145px;max-height:190px}
+ .footer{height:auto;min-height:32px;flex:0 0 auto;flex-wrap:wrap}.footer small{white-space:normal}.footer button{min-height:32px}
+ .stage-info strong{font-size:15px}.stage-info small{font-size:12px}
+ .proof-simple .diagram .figure{height:clamp(150px,25dvh,225px)}
+}
+@media(prefers-reduced-motion:reduce){.answer,.timer,.diagram .hilite{animation:none!important;transition:none!important}}
+</style>
 </head><body>
 <div class="app" id="app">
 <header class="top"><div class="brand"><img class="ml-brand-symbol" src="../assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"><div class="brand-mark">⛏</div><div class="brand-txt"><b>PROOF RUSH</b><small>考える × 掘り進む · 16-BIT</small></div></div><div class="lang-toggle lang-toggle-header" role="group" aria-label="Language"><button type="button" data-lang="ja">JPN</button><button type="button" data-lang="en">ENG</button></div><button type="button" class="presentation-switch" data-presentation-toggle aria-pressed="false">SIMPLE</button><button id="pauseBtn" class="tiny" type="button" disabled>Ⅱ 一時停止</button></header>
@@ -502,10 +562,11 @@ function sound(f=390,t='square',len=.07,volume=.035){if(!audio||document.body.cl
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function formatMath(s){
  let str=esc(String(s));
- str=str.replace(/△([A-Z]{3})/g,'<span class="tri-group"><span class="tri">△</span><span class="name">$1</span></span>');
- str=str.replace(/∠([A-Z]{3})/g,'<span class="ang-group"><span class="ang">∠</span><span class="name">$1</span></span>');
- str=str.replace(/≡/g,'<span class="cong">≡</span>');
- str=str.replace(/＝/g,'<span class="eq">＝</span>');
+ str=str.replace(/△[A-Z]{3}|∠[A-Z]{3}|[A-Z]{2,3}(?![A-Z])|≡|＝|=|\/\/|∥/g,(token,offset,source)=>{
+  if(token[0]==='△'||token[0]==='∠'){const kind=token[0]==='△'?'tri':'ang';return '<span class="'+kind+'-group"><span class="'+kind+'">'+token[0]+'</span><span class="name">'+token.slice(1)+'</span></span>'}
+  if(/^[A-Z]+$/.test(token)){if(/[A-Za-z]/.test(source[offset-1]||'')||/[A-Za-z]/.test(source[offset+token.length]||''))return token;return '<span class="name">'+token+'</span>'}
+  const kind=token==='≡'?'cong':token==='//'||token==='∥'?'parallel':'eq';return '<span class="'+kind+'">'+token+'</span>';
+ });
  return '<span class="math" data-i18n-source="'+encodeURIComponent(String(s))+'">'+str+'</span>';
 }
 function shuffled(a){let b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
@@ -591,7 +652,7 @@ function showStageMenu(){
  const previewIndex=rec<0?0:rec;state.stageIndex=previewIndex;state.stageId=STAGES[previewIndex].id;state.taskIds=[STAGES[previewIndex].tasks[0]];state.taskIndex=0;state.idx=0;state.steps=[...STAGES[previewIndex].steps];state.totalSteps=state.steps.length;state.notes=[];state.highlight=[];markDiagram();
  const cards=STAGES.map((st,i)=>`<button type="button" class="stage-card ${stageClears.includes(st.id)?'done':''} ${i===rec?'recommended':''}" data-stage="${i}">
  <span class="stage-icon">${st.icon}</span><span class="stage-info"><strong>STAGE ${i+1}　${st.name}</strong><small>${st.desc} ・ 3問</small></span><span class="stage-tag">${stageClears.includes(st.id)?'✓ クリア':i===rec?'おすすめ':'挑戦'}</span></button>`).join('');
- showOverlay(`<h2 class="rush-title">PROOF RUSH</h2><p class="rush-subtitle">🐍 ヘビから逃げて、証明を完成させろ！</p><p class="stage-menu-help">やさしい問題から本格的な証明へ。クリアはこのブラウザに保存されます。<br>図の印：同じ刻み＝等しい辺 ／ 同じ弧＝等しい角 ／ 同じ矢印＝平行</p><div class="stage-menu-top"><b>3問ずつ・全15問</b><span>${stageClears.length}/5 クリア・▼ スクロール</span></div><div class="stage-picker">${cards}</div>${reviewCandidates().length?`<button class="secondary review-launch" id="reviewLaunch" type="button">↻ 苦手な証明を復習（3問） <small>苦手問題と同じ合同条件を含む3問</small></button>`:""}<div class="stage-menu-top"><b>RUSH · タイムアタック</b><span>ライフ3つ・ヒントで＋3秒</span></div><span class="stage-menu-help">全ステージ自由に選べます。時間切れでも何度でも再挑戦できます。</span><div class="menu-utilities"><a href="https://manaty-bit.github.io/math-app-portal/terms.html" target="_blank" rel="noopener noreferrer">利用条件・著作権</a><button type="button" class="secondary" id="clearLearning">学習記録を削除</button></div>`,true);
+ showOverlay(`<h2 class="rush-title">PROOF RUSH</h2><p class="rush-subtitle">🐍 ヘビから逃げて、証明を完成させろ！</p><p class="stage-menu-help">やさしい問題から本格的な証明へ。クリアはこのブラウザに保存されます。<br>図の印：同じ刻み＝等しい辺 ／ 同じ弧＝等しい角 ／ 同じ矢印＝平行</p><div class="stage-menu-top"><b>3問ずつ・全15問</b><span>${stageClears.length}/5 クリア・▼ スクロール</span></div><div class="stage-picker">${cards}</div>${reviewCandidates().length?`<button class="secondary review-launch" id="reviewLaunch" type="button">↻ 苦手な証明を復習（3問） <small>苦手問題と同じ合同条件を含む3問</small></button>`:""}<div class="stage-menu-top"><b>RUSH · タイムアタック</b><span>ライフ3つ・ヒントで＋3秒</span></div><span class="stage-menu-help">全ステージ自由に選べます。時間切れでも何度でも再挑戦できます。</span><div class="menu-utilities"><a href="https://manaty-bit.github.io/math-app-portal/terms.html" target="_blank" rel="noopener noreferrer">利用条件・著作権</a><a href="./fonts/FONT-LICENSE.txt" target="_blank" rel="noopener noreferrer">フォントライセンス</a><button type="button" class="secondary" id="clearLearning">学習記録を削除</button></div>`,true);
  $('modalContent').classList.add('stage-modal');$('overlay').classList.add('menu-overlay');
  if($('reviewLaunch'))$('reviewLaunch').onclick=startReview;
   $('clearLearning').onclick=()=>{const tr=s=>window.__proofI18n?window.__proofI18n.translate(s):s;if(!confirm(tr('この端末の学習記録を削除しますか？')))return;try{localStorage.removeItem(MISSES_KEY);localStorage.removeItem(SAVE_KEY)}catch(e){alert(tr('学習記録を削除できませんでした。'));return}missBook={};stageClears=[];showStageMenu()};
@@ -857,7 +918,7 @@ function drawFigure(highlight=[]){
  for(const [name,xy] of Object.entries(pts)){
   const lab=labels[name];
   svg+=`<circle cx="${xy[0]}" cy="${xy[1]}" r="2.3" fill="#213d56"/>`;
-  svg+=`<text x="${lab[0]}" y="${lab[1]}" text-anchor="middle" font-size="16" font-weight="800" stroke="#f7f0db" stroke-width="4" paint-order="stroke" stroke-linejoin="round" fill="${vertexColors[name]||'#253a50'}">${name}</text>`;
+  svg+=`<text x="${lab[0]}" y="${lab[1]}" text-anchor="middle" font-size="18" font-weight="700" stroke="#fffdf8" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" fill="${vertexColors[name]||'#253a50'}">${name}</text>`;
  }
  $('figure').innerHTML=svg;
  $('figure').setAttribute('aria-label',`図形：${t.given}。証明すること：${t.goal}。頂点は各三角形の対応順に記す。`);

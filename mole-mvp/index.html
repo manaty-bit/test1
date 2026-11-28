@@ -480,6 +480,21 @@ body{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans
 @media(min-width:760px){.build-active .diagram{grid-row:4;grid-column:1}.build-active .quiz{grid-row:5;grid-column:1;overflow:auto}.proof-simple.build-active .diagram{grid-row:4/6;grid-column:1}.proof-simple.build-active .quiz{grid-row:4/6;grid-column:2}.build-active .app{grid-template-rows:42px 52px 25px minmax(0,.68fr) minmax(0,1.32fr) 34px}}
 @media(max-width:759px){.build-token{min-height:44px;min-width:44px}.build-controls button{min-height:44px}.build-draft{min-height:54px}}
 </style>
+<style>
+/* Fixed sentence frames: test mathematical terms, not arbitrary Japanese word order. */
+.term-wrap{display:grid;gap:8px;min-width:0}
+.term-sentence{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-height:66px;padding:10px;background:#f5f8f5;border:1.5px solid #93b6a9;border-radius:8px;color:#203a40;font-weight:750;font-size:clamp(15px,1.5vw,20px);line-height:1.65}
+.term-slot{min-height:38px;min-width:52px;padding:3px 9px;background:#fff;border:1.5px dashed #779a92;border-radius:6px;color:#203a40;font-size:inherit;font-weight:800}
+.term-slot[aria-pressed=true]{border:2px solid #176eae;background:#e7f2f9}
+.term-slot.filled{border-style:solid}.term-slot.wrong{border:2px solid #b75d54;background:#ffe4df;color:#812d2d}
+.term-slot.good{border:2px solid #3e8769;background:#d8f3e4;color:#184b36}
+.term-bank{display:flex;flex-wrap:wrap;gap:6px}
+.term-option{min-height:42px;padding:6px 12px;background:#fff;border:1.5px solid #9bb8ae;border-radius:7px;color:#203a40;font-size:15px;font-weight:750}
+.term-option[aria-pressed=true]{background:#e1eee8;border-color:#397f6c}
+.term-option:focus-visible,.term-slot:focus-visible{outline:3px solid #176eae;outline-offset:2px}
+.term-wrap .build-controls{grid-template-columns:1fr 1.5fr}.term-message{font-size:13px;line-height:1.4;color:#314e4c}
+@media(max-width:759px){.term-slot,.term-option{min-height:44px}.term-sentence{font-size:16px}}
+</style>
 </head><body>
 <div class="app" id="app">
 <header class="top"><div class="brand"><img class="ml-brand-symbol" src="../assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"><div class="brand-mark">⛏</div><div class="brand-txt"><b>PROOF RUSH</b><small>考える × 掘り進む · 16-BIT</small></div></div><div class="lang-toggle lang-toggle-header" role="group" aria-label="Language"><button type="button" data-lang="ja">JPN</button><button type="button" data-lang="en">ENG</button></div><button type="button" class="presentation-switch" data-presentation-toggle aria-pressed="false">SIMPLE</button><button id="pauseBtn" class="tiny" type="button" disabled>Ⅱ 一時停止</button></header>
@@ -610,8 +625,8 @@ try{const saved=localStorage.getItem(FORMAT_KEY);if(['choice','mixed','build'].i
 function usesBuilder(stageIndex,kind,format=answerFormat){
  if(format==='choice')return false;
  if(format==='build')return true;
- if(stageIndex===0)return false;
- if(stageIndex===1)return kind==='cong';
+ if(stageIndex===0)return kind==='condition';
+ if(stageIndex===1)return kind==='cong'||kind==='condition';
  if(stageIndex===2)return ['facts','factWhy','condition','cong'].includes(kind);
  return true;
 }
@@ -709,6 +724,79 @@ function buildTokenHTML(token){
  if(token==='△'||token==='∠')return '<span class="math"><span class="'+(token==='△'?'tri':'ang')+'">'+token+'</span></span>';
  return formatMath(token);
 }
+
+// Structured term questions; correct answers have exactly one intended choice per slot.
+// Keep fixed grammar outside blanks. Do not treat "合同な三角形" as an error.
+const TERM_KINDS=new Set(['condition','factWhy','reason']);
+const termSlot=(answer,options,feedback)=>({answer,options,feedback});
+function termQuestion(t,kind,selectedFact){
+ if(kind==='condition'){
+  const count=['3組','2組','1組'][t.kind];
+  const countOptions=['1組','2組','3組',count.replace('組','個'),count.replace('組','本')];
+  const slots=[termSlot(count,countOptions,'対応する辺を2つの三角形で比較するので、個数ではなく組数で表します。'),termSlot('辺',['辺','角','頂点'],'辺の長さに注目します。')];
+  let frame=[0,'の',1];
+  if(t.kind!==0){slots.push(termSlot(t.kind===1?'その間の角':'その両端の角',['その間の角','その両端の角','1つの角','2つの角'],'角の位置まで正確に表しましょう。'));frame.push('と',2)}
+  const i=slots.length;slots.push(termSlot('それぞれ',['それぞれ','すべて','省略'],'対応する組ごとの等しさを表すため、教科書の表現では「それぞれ」を入れます。'));
+  frame.push('が',i,'等しい。');
+  const frameEn=t.kind===0?[0,'of',1,'are equal',i,'.']:[0,'of',1,'and',2,'are equal',i,'.'];
+  return {title:'教科書の合同条件を完成させなさい。',frame,frameEn,slots,canonical:CONDITIONS[t.kind]};
+ }
+ if(kind==='factWhy'){
+  const reasons={'仮定より':'仮定','共通な辺だから':'共通な辺','対頂角は等しいから':'対頂角','平行線の錯角は等しいから':'平行線の錯角'};
+  const canonical=selectedFact?.why||'',answer=reasons[canonical];if(!answer)return null;
+  const options=['仮定','共通な辺','対頂角','平行線の錯角','同位角','結論'];
+  return {title:(selectedFact.v+' の根拠となる用語を選びなさい。'),frame:[0],slots:[termSlot(answer,options,'図と仮定を確認して、等式が成り立つ根拠を選びましょう。')],canonical};
+ }
+ if(kind==='reason'){
+  return {title:'結論を導く根拠を完成させなさい。',frame:['合同な図形の',0,1,'は',2,'等しいので、'],frameEn:[0,1,'of congruent figures are equal',2,'; therefore,'],slots:[
+   termSlot('対応する',['対応する','共通する','平行な'],'合同な図形では対応する部分を比較します。'),
+   termSlot(t.reason,['辺','角'],'結論で示すのは辺の長さか、角の大きさかを確認しましょう。'),
+   termSlot('それぞれ',['それぞれ','すべて','省略'],'対応する部分ごとの等しさを表す用語は「それぞれ」です。')],canonical:'合同な図形の対応する'+t.reason+'はそれぞれ等しいので、'};
+ }
+ return null;
+}
+function termComplete(q,values){return q.slots.every((s,i)=>values[i]===s.answer)}
+function renderTerms(){
+ const root=$('answers');root.replaceChildren();document.body.classList.add('build-active');
+ const q=builder.term,wrap=document.createElement('div');wrap.className='term-wrap';
+ const sentence=document.createElement('div');sentence.id='termSentence';sentence.className='term-sentence';
+ const bank=document.createElement('div');bank.id='termBank';bank.className='term-bank';bank.setAttribute('role','group');bank.setAttribute('aria-label','用語の候補');
+ const controls=document.createElement('div');controls.className='build-controls';
+ for(const [id,label,action] of [['termClear','全消去',()=>{if(state.phase!=='playing'||state.chosen)return;builder.values=q.slots.map(()=>null);builder.active=0;builder.invalid=false;updateTerms()}],['buildSubmit','答え合わせ',submitTerms]]){
+  const b=document.createElement('button');b.id=id;b.type='button';b.textContent=label;b.onclick=action;controls.appendChild(b);
+ }
+ wrap.append(sentence,bank,controls);root.appendChild(wrap);updateTerms();
+}
+function updateTerms(){
+ if(!builder?.term||!$('termSentence'))return;
+ const q=builder.term,disabled=state.phase!=='playing'||state.chosen;
+ const sentence=$('termSentence'),bank=$('termBank');sentence.replaceChildren();bank.replaceChildren();
+ const frame=document.documentElement.lang==='en'&&q.frameEn?q.frameEn:q.frame;
+ for(const part of frame){
+  if(typeof part==='string'){const span=document.createElement('span');span.textContent=part;sentence.appendChild(span);continue}
+  const b=document.createElement('button');b.type='button';b.className='term-slot';b.disabled=disabled;b.setAttribute('aria-pressed',String(builder.active===part&&!disabled));
+  const value=builder.values[part];b.textContent=value??'？';if(value!==null)b.classList.add('filled');
+  if(state.chosen)b.classList.add('good');else if(builder.invalid&&value!==null&&value!==q.slots[part].answer)b.classList.add('wrong');
+  b.onclick=()=>{if(state.phase!=='playing'||state.chosen)return;builder.active=part;updateTerms()};sentence.appendChild(b);
+ }
+ const i=builder.active;
+ for(const value of q.slots[i].options){
+  const b=document.createElement('button');b.type='button';b.className='term-option';b.textContent=value;b.disabled=disabled;b.setAttribute('aria-pressed',String(builder.values[i]===value));
+  b.onclick=()=>{if(state.phase!=='playing'||state.chosen)return;builder.values[i]=value;builder.invalid=false;const next=builder.values.findIndex((v,j)=>v===null&&j>i),first=builder.values.indexOf(null);builder.active=next>=0?next:first>=0?first:i;updateTerms()};bank.appendChild(b);
+ }
+ $('termClear').disabled=disabled||builder.values.every(v=>v===null);
+ $('buildSubmit').disabled=disabled||builder.values.some(v=>v===null);
+}
+function submitTerms(){
+ if(!builder?.term||state.phase!=='playing'||state.chosen||builder.values.some(v=>v===null))return;
+ const q=builder.term,valid=termComplete(q,builder.values);
+ const incorrect=q.slots.findIndex((s,i)=>s.answer!==builder.values[i]);
+ submitValue(valid?q.canonical:builder.values.join(''),1,null,valid);
+ if(!valid&&state.phase==='playing'){builder.active=incorrect;builder.invalid=true;$('feedback').textContent=q.slots[incorrect].feedback+'（－2秒）'}
+ updateTerms();
+}
+
+window.addEventListener('proof-language-change',()=>{if(builder?.term&&$('termSentence'))updateTerms()});
 function renderBuilder(){
  const root=$('answers');root.replaceChildren();document.body.classList.add('build-active');
  const wrap=document.createElement('div');wrap.className='build-wrap';
@@ -750,7 +838,7 @@ function submitBuilt(){
 }
 
 function timeCategory(){const k=stepKind();return k==='facts'||k==='factWhy'?2:k==='tri'||k==='cong'||k==='result'?1:0}
-function resetTimer(){const build=usesBuilder(state.stageIndex,stepKind());state.limit=+(MODES.rush[timeCategory()]*stage().timeFactor+(build?22:0)).toFixed(1);state.remaining=state.limit;state.p=0;state.chosen=false;state.choice=1;state.hintUsed=false;state.hitFlash=0;state.correctFlash=0;state.penaltyFlash=0}
+function resetTimer(){const build=usesBuilder(state.stageIndex,stepKind());state.limit=+(MODES.rush[timeCategory()]*stage().timeFactor+(build?(TERM_KINDS.has(stepKind())?10:22):0)).toFixed(1);state.remaining=state.limit;state.p=0;state.chosen=false;state.choice=1;state.hintUsed=false;state.hitFlash=0;state.correctFlash=0;state.penaltyFlash=0}
 function currentSpec(){let t=task(),k=stepKind();if(k==='tri')return {title:'合同に使う2つの三角形を選ぼう',type:'三角形',choices:[t.tri,...t.triWrong],correct:[t.tri],hint:'図の印を見ながら、対応する頂点の順序を考えよう。'};
  if(k==='facts') {let good=t.fact.filter(f=>!state.picked.includes(f.v)).map(f=>f.v);return {title:`等しい辺・角を選ぼう（${state.picked.length}/3）`,type:'等しい式を選ぶ',choices:[...good,...t.wrong].slice(0,5),correct:good,hint:t.shape==='parallel'?'平行線からわかる錯角と、2つの三角形の共通な辺に注目。':t.kind===2?'与えられた角と、その両端を結ぶ辺に注目。':t.kind===1?'2組の辺と、その間の角に注目しよう。':'3組の辺の等しさを集めよう。'};}
  if(k==='factWhy'){
@@ -829,7 +917,7 @@ function showStageMenu(){
  <span class="stage-icon">${st.icon}</span><span class="stage-info"><strong>STAGE ${i+1}　${st.name}</strong><small>${st.desc} ・ 3問</small></span><span class="stage-tag">${stageClears.includes(st.id)?'✓ クリア':i===rec?'おすすめ':'挑戦'}</span></button>`).join('');
  showOverlay(`<h2 class="rush-title">PROOF RUSH</h2><p class="rush-subtitle">🐍 ヘビから逃げて、証明を完成させろ！</p><p class="stage-menu-help">やさしい問題から本格的な証明へ。クリアはこのブラウザに保存されます。<br>図の印：同じ刻み＝等しい辺 ／ 同じ弧＝等しい角 ／ 同じ矢印＝平行</p><div class="stage-menu-top"><b>解答形式</b></div><div class="answer-format" role="group" aria-label="解答形式"><button type="button" data-format="choice" aria-pressed="${answerFormat==='choice'}">選択式</button><button type="button" data-format="mixed" aria-pressed="${answerFormat==='mixed'}">段階式</button><button type="button" data-format="build" aria-pressed="${answerFormat==='build'}">組み立て式</button></div><p class="stage-menu-help" id="formatHelp"></p><div class="stage-menu-top"><b>3問ずつ・全15問</b><span>${stageClears.length}/5 クリア・▼ スクロール</span></div><div class="stage-picker">${cards}</div>${reviewCandidates().length?`<button class="secondary review-launch" id="reviewLaunch" type="button">↻ 苦手な証明を復習（3問） <small>苦手問題と同じ合同条件を含む3問</small></button>`:""}<div class="stage-menu-top"><b>RUSH · タイムアタック</b><span>ライフ3つ・ヒントで＋3秒</span></div><span class="stage-menu-help">全ステージ自由に選べます。時間切れでも何度でも再挑戦できます。</span><div class="menu-utilities"><a href="https://manaty-bit.github.io/math-app-portal/terms.html" target="_blank" rel="noopener noreferrer">利用条件・著作権</a><a href="./fonts/FONT-LICENSE.txt" target="_blank" rel="noopener noreferrer">フォントライセンス</a><button type="button" class="secondary" id="clearLearning">学習記録を削除</button></div>`,true);
  $('modalContent').classList.add('stage-modal');$('overlay').classList.add('menu-overlay');
- const formatHelp={choice:'全文の選択肢から解答します。',mixed:'基本は選択式。ステージが進むにつれて組み立て式が増えます（各組み立て設問は＋22秒）。',build:'文字・記号・語句を組み立てます。組み立て式は各設問の制限時間を22秒延長します。'};const syncFormat=()=>{for(const b of document.querySelectorAll('[data-format]'))b.setAttribute('aria-pressed',String(b.dataset.format===answerFormat));$('formatHelp').textContent=formatHelp[answerFormat]};for(const b of document.querySelectorAll('[data-format]'))b.onclick=()=>{answerFormat=b.dataset.format;try{localStorage.setItem(FORMAT_KEY,answerFormat)}catch(_){}syncFormat()};syncFormat();
+ const formatHelp={choice:'全文の選択肢から解答します。',mixed:'合同条件は用語穴埋め。進むにつれて数式の組み立てが増えます。',build:'数式は文字・記号で組み立て、文章は重要用語を穴埋めします。'};const syncFormat=()=>{for(const b of document.querySelectorAll('[data-format]'))b.setAttribute('aria-pressed',String(b.dataset.format===answerFormat));$('formatHelp').textContent=formatHelp[answerFormat]};for(const b of document.querySelectorAll('[data-format]'))b.onclick=()=>{answerFormat=b.dataset.format;try{localStorage.setItem(FORMAT_KEY,answerFormat)}catch(_){}syncFormat()};syncFormat();
  if($('reviewLaunch'))$('reviewLaunch').onclick=startReview;
   $('clearLearning').onclick=()=>{const tr=s=>window.__proofI18n?window.__proofI18n.translate(s):s;if(!confirm(tr('この端末の学習記録を削除しますか？')))return;try{localStorage.removeItem(MISSES_KEY);localStorage.removeItem(SAVE_KEY)}catch(e){alert(tr('学習記録を削除できませんでした。'));return}missBook={};stageClears=[];showStageMenu()};
  for(const button of document.querySelectorAll('.stage-card'))button.onclick=()=>startStage(Number(button.dataset.stage));
@@ -844,7 +932,7 @@ function startStage(stageIndex){
 }
 function start(){startStage(state.stageIndex)}
 function loadTask(){state.taskStarted=state.elapsed;state.taskWrong=state.wrong;state.taskHints=state.hints;state.idx=0;state.lives=3;state.picked=[];state.selectedFact=null;state.notes=[];state.highlight=[];state.highlightId=-1;markDiagram();setStep()}
-function setStep(){builder=null;document.body.classList.remove('build-active');resetTimer();let spec=currentSpec();const cue={tri:'対応する頂点を確かめよう',facts:'図の印から等しい組を探そう',factWhy:'その等しさの理由を考えよう',condition:'合同条件を決めよう',cong:'三角形の合同を示そう',reason:'合同からわかることは？',result:'最後の結論を完成させよう'};const prompt=document.getElementById('molePrompt');if(prompt)prompt.textContent=cue[stepKind()]||'証明の道を掘ろう';$('modeSummary').textContent=state.reviewMode?'復習チャレンジ ・ 3問':state.idx>0?'同じ色の頂点どうしが対応':`STAGE ${state.stageIndex+1} ・ ${stage().name}`;$('question').innerHTML=formatMath(spec.title);$('stepType').textContent=spec.type;$('hintBtn').disabled=false;$('hintBtn').textContent='💡 ヒント ＋3秒';$('hintText').hidden=true;$('hintText').textContent='';$('feedback').textContent='ヘビが迫る前に、正しい答えを選ぼう！';let root=$('answers');root.replaceChildren();if(usesBuilder(state.stageIndex,stepKind())){const kind=stepKind();builder={kind,bank:tokenBank(task(),kind),parts:[],max:Math.max(12,...spec.correct.map(v=>splitBuild(v,kind).length+3))};choiceMap=[];$('question').innerHTML=formatMath(builderTitle(kind));$('feedback').textContent='部品を押して解答を作り、答え合わせを押してください。';renderBuilder();setMessage('🐍 ヘビが上から迫ってくる！');updateUI();return}choiceMap=makeChoices(spec);const kinds=choiceMap.map(answerFormulaKind);const mixedKinds=stepKind()==='facts'&&kinds.includes('辺')&&kinds.includes('角');choiceMap.forEach((word,i)=>{let b=document.createElement('button');b.type='button';b.className='answer';b.dataset.idx=String(i);let n=document.createElement('b');n.textContent=['①','②','③','④'][i];let txt=document.createElement('span');txt.innerHTML=formatMath(word);if(mixedKinds&&kinds[i]){let tag=document.createElement('span');tag.className='answer-kind';tag.textContent=kinds[i];b.append(n,tag,txt)}else{b.append(n,txt)}b.addEventListener('click',()=>answer(i));root.appendChild(b)});setMessage('🐍 ヘビが上から迫ってくる！');updateUI()}
+function setStep(){builder=null;document.body.classList.remove('build-active');resetTimer();let spec=currentSpec();const cue={tri:'対応する頂点を確かめよう',facts:'図の印から等しい組を探そう',factWhy:'その等しさの理由を考えよう',condition:'合同条件を決めよう',cong:'三角形の合同を示そう',reason:'合同からわかることは？',result:'最後の結論を完成させよう'};const prompt=document.getElementById('molePrompt');if(prompt)prompt.textContent=cue[stepKind()]||'証明の道を掘ろう';$('modeSummary').textContent=state.reviewMode?'復習チャレンジ ・ 3問':state.idx>0?'同じ色の頂点どうしが対応':`STAGE ${state.stageIndex+1} ・ ${stage().name}`;$('question').innerHTML=formatMath(spec.title);$('stepType').textContent=spec.type;$('hintBtn').disabled=false;$('hintBtn').textContent='💡 ヒント ＋3秒';$('hintText').hidden=true;$('hintText').textContent='';$('feedback').textContent='ヘビが迫る前に、正しい答えを選ぼう！';let root=$('answers');root.replaceChildren();if(usesBuilder(state.stageIndex,stepKind())){const kind=stepKind(),term=TERM_KINDS.has(kind)?termQuestion(task(),kind,state.selectedFact):null;choiceMap=[];if(term){term.slots=term.slots.map(s=>({...s,options:shuffled(s.options)}));builder={kind,term,values:term.slots.map(()=>null),active:0,invalid:false};$('question').innerHTML=formatMath(term.title);$('feedback').textContent='空欄に入る正しい数学用語を選びなさい。';renderTerms()}else{builder={kind,bank:tokenBank(task(),kind),parts:[],max:Math.max(12,...spec.correct.map(v=>splitBuild(v,kind).length+3))};$('question').innerHTML=formatMath(builderTitle(kind));$('feedback').textContent='部品を押して解答を作り、答え合わせを押してください。';renderBuilder()}setMessage('🐍 ヘビが上から迫ってくる！');updateUI();return}choiceMap=makeChoices(spec);const kinds=choiceMap.map(answerFormulaKind);const mixedKinds=stepKind()==='facts'&&kinds.includes('辺')&&kinds.includes('角');choiceMap.forEach((word,i)=>{let b=document.createElement('button');b.type='button';b.className='answer';b.dataset.idx=String(i);let n=document.createElement('b');n.textContent=['①','②','③','④'][i];let txt=document.createElement('span');txt.innerHTML=formatMath(word);if(mixedKinds&&kinds[i]){let tag=document.createElement('span');tag.className='answer-kind';tag.textContent=kinds[i];b.append(n,tag,txt)}else{b.append(n,txt)}b.addEventListener('click',()=>answer(i));root.appendChild(b)});setMessage('🐍 ヘビが上から迫ってくる！');updateUI()}
 function answer(i){if(builder||state.phase!=='playing'||state.chosen||!choiceMap[i])return;submitValue(choiceMap[i],i,document.querySelectorAll('#answers .answer')[i]);}
 function submitValue(v,i,button,validOverride){if(state.phase!=='playing'||state.chosen)return;let spec=currentSpec(),buttons=[...document.querySelectorAll('#answers .answer')];state.attempts++;if(validOverride??spec.correct.includes(v)){state.correctAnswers++;state.choice=i;state.chosen=true;state.correctFlash=1;if(button)button.classList.add('good');buttons.forEach(b=>b.disabled=true);$('hintBtn').disabled=true;$('feedback').textContent='正解！ ヘビを引き離した！';setMessage('🐍 ヘビを引き離した！');sound(650,'square',.09);let t=task();let f=t.fact.find(x=>x.v===v);state.pending={text:v,fact:f||null};const k=stepKind();const refs=k==='factWhy'?(state.selectedFact?.refs||[]):k==='facts'?(f?.refs||[]):k==='result'?task().resultRefs:k==='condition'?task().fact.flatMap(f=>f.refs):[];if(refs.length)drawFigure(refs);}
  else{state.wrong++;recordMiss(stepKind());state.hitFlash=1;state.remaining=Math.max(0,state.remaining-2);state.p=Math.max(0,1-state.remaining/state.limit);if(button){button.classList.add('wrong');button.disabled=true;}$('feedback').textContent='違う道！ '+wrongFeedback(stepKind())+'（－2秒）';setMessage('🐍 ヘビが近い！ 急いで！');sound(140,'sawtooth',.13);if(state.remaining<=0)collision();}updateUI()}
@@ -1260,5 +1348,5 @@ function setup(){$('startBtn').onclick=()=>startStage(0);$('pauseBtn').onclick=t
  if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>resizeWorld()).observe($('mine'))}
  window.addEventListener('resize',resizeWorld);
  requestAnimationFrame(frame)}
-window.__moleRush2={get state(){return{...state,notes:[...state.notes],picked:[...state.picked]}},get task(){return task().id},get options(){return[...choiceMap]},get builder(){return builder?{...builder,parts:[...builder.parts]}:null},get answerFormat(){return answerFormat},buildTools:{usesBuilder,tokenBank,splitBuild,matchBuilt},get spec(){return currentSpec()},start,startStage,showStageMenu,get stages(){return STAGES},get stage(){return stage().id},get points(){return POINTS},answer,hint,forceTimeout:()=>{if(state.phase==='playing'){state.remaining=0;collision()}},showNotes,chooseTaskIds:ids=>{if(ids.every(id=>TASKS.some(t=>t.id===id))&&ids.length===3){state.taskIds=ids;state.taskIndex=0;state.phase='playing';$('overlay').hidden=true;loadTask()}},tasks:TASKS};setup();
+window.__moleRush2={get state(){return{...state,notes:[...state.notes],picked:[...state.picked]}},get task(){return task().id},get options(){return[...choiceMap]},get builder(){return builder?{...builder,parts:builder.parts?[...builder.parts]:[],values:builder.values?[...builder.values]:[]}:null},get answerFormat(){return answerFormat},buildTools:{usesBuilder,tokenBank,splitBuild,matchBuilt,termQuestion,termComplete},get spec(){return currentSpec()},start,startStage,showStageMenu,get stages(){return STAGES},get stage(){return stage().id},get points(){return POINTS},answer,hint,forceTimeout:()=>{if(state.phase==='playing'){state.remaining=0;collision()}},showNotes,chooseTaskIds:ids=>{if(ids.every(id=>TASKS.some(t=>t.id===id))&&ids.length===3){state.taskIds=ids;state.taskIndex=0;state.phase='playing';$('overlay').hidden=true;loadTask()}},tasks:TASKS};setup();
 })();</script><script src="./lang.js"></script></body></html>

@@ -577,7 +577,20 @@ body{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans
 .ml-kids-title{border:0!important;background:transparent!important;box-shadow:none!important;color:inherit;padding:4px!important;line-height:1.2;font-size:14px;font-weight:800;letter-spacing:0}
 .ml-portal-link .ml-brand-inline{margin-right:0}
 @media(max-width:600px){.ml-portal-link{min-width:44px;min-height:40px}.ml-kids-title{font-size:12px}.ml-title-group{gap:4px}.ml-kids-nav{flex-wrap:wrap;gap:4px}}
-</style></head>
+</style>
+<style id="ml-header-balance-v1">
+/* App-specific header balance, without altering learning or navigation logic. */
+header.topbar .brand{gap:11px;min-width:0;align-items:center}
+header.topbar .ml-portal-link{min-width:50px;min-height:36px}
+header.topbar .ml-brand-symbol{width:48px;height:30px;object-fit:contain}
+header.topbar .brand-icon{width:34px;height:34px;font-size:21px;flex-shrink:0}
+header.topbar .brand-small{line-height:1.35}
+header.topbar .brand-text{line-height:1.2;margin-top:3px}
+.shell:has(#start-screen:not(.hidden))>.topbar{min-height:56px;margin-bottom:14px;align-items:center}
+.shell:has(#start-screen:not(.hidden)) #start-screen{margin-top:0}
+@media(max-width:600px){header.topbar .brand{gap:7px;flex:0 1 auto}header.topbar .ml-portal-link{min-width:36px;min-height:32px}header.topbar .ml-brand-symbol{width:34px;height:22px}header.topbar .brand-icon{display:none}.shell:has(#start-screen:not(.hidden))>.topbar{margin-bottom:10px;min-height:0}}
+</style>
+</head>
 <body>
 <div class="shell">
 <header class="topbar">

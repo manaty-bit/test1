@@ -495,9 +495,20 @@ body{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans
 .term-wrap .build-controls{grid-template-columns:1fr 1.5fr}.term-message{font-size:13px;line-height:1.4;color:#314e4c}
 @media(max-width:759px){.term-slot,.term-option{min-height:44px}.term-sentence{font-size:16px}}
 </style>
-</head><body>
+<style id="ml-brand-nav-css">
+.ml-portal-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:44px;min-height:32px;color:inherit;text-decoration:none;border-radius:7px;vertical-align:middle;cursor:pointer}
+.ml-portal-link:hover{background:rgba(125,155,164,.15);outline:1px solid currentColor;outline-offset:1px}
+.ml-portal-link:focus-visible,[data-ml-app-home]:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+[data-ml-app-home]{cursor:pointer;border-radius:4px}
+[data-ml-app-home]:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.ml-title-group{display:flex;align-items:center;gap:6px;min-width:0}
+.ml-title-group #homeBtn{min-width:0}
+.ml-kids-title{border:0!important;background:transparent!important;box-shadow:none!important;color:inherit;padding:4px!important;line-height:1.2;font-size:14px;font-weight:800;letter-spacing:0}
+.ml-portal-link .ml-brand-inline{margin-right:0}
+@media(max-width:600px){.ml-portal-link{min-width:44px;min-height:40px}.ml-kids-title{font-size:12px}.ml-title-group{gap:4px}.ml-kids-nav{flex-wrap:wrap;gap:4px}}
+</style></head><body>
 <div class="app" id="app">
-<header class="top"><div class="brand"><img class="ml-brand-symbol" src="../assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"><div class="brand-mark">⛏</div><div class="brand-txt"><b>PROOF RUSH</b><small>考える × 掘り進む · 16-BIT</small></div></div><div class="lang-toggle lang-toggle-header" role="group" aria-label="Language"><button type="button" data-lang="ja">JPN</button><button type="button" data-lang="en">ENG</button></div><button type="button" class="presentation-switch" data-presentation-toggle aria-pressed="false">SIMPLE</button><button id="pauseBtn" class="tiny" type="button" disabled>Ⅱ 一時停止</button></header>
+<header class="top"><div class="brand"><a class="ml-portal-link" href="https://manaty-bit.github.io/math-app-portal/" target="_blank" rel="noopener noreferrer" aria-label="MANATY LAB ポータルサイトを別タブで開く / Open MANATY LAB portal in a new tab" title="MANATY LAB ポータルサイト（別タブ）"><img class="ml-brand-symbol" src="../assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"></a><div class="brand-mark">⛏</div><div class="brand-txt" role="button" tabindex="0" data-ml-app-home aria-label="アプリのホーム画面へ / App home" title="アプリのホーム画面へ"><b>PROOF RUSH</b><small>考える × 掘り進む · 16-BIT</small></div></div><div class="lang-toggle lang-toggle-header" role="group" aria-label="Language"><button type="button" data-lang="ja">JPN</button><button type="button" data-lang="en">ENG</button></div><button type="button" class="presentation-switch" data-presentation-toggle aria-pressed="false">SIMPLE</button><button id="pauseBtn" class="tiny" type="button" disabled>Ⅱ 一時停止</button></header>
 <section class="diagram" aria-label="証明に使う図形"><div class="diagram-top"><strong>📜 図を見て考えよう</strong><button type="button" id="zoomBtn" class="zoom-btn" aria-label="図を拡大して見る（制限時間は停止）">🔍 図を拡大</button><span id="given" aria-hidden="true"></span></div><svg id="figure" class="figure" viewBox="0 0 360 145" role="img" aria-label="問題の図形"></svg><div class="diagram-note" id="goal">正しい証明の道を掘り進もう！</div></section>
 <div class="status" aria-label="ヘビに追いつかれるまでの残り時間とライフ"><div class="task-num" id="taskNum">Q 1/3<span id="hearts">♥♥♥</span></div><div><div class="progress-text"><span id="gateCount">GATE 1 / 8</span><span id="statusTag">ヘビ接近中</span></div><div id="bar" class="timebar"><i id="barFill"></i></div></div><strong id="timer" class="timer">12.0</strong></div>
 <div class="act-track" id="actTrack" aria-label="証明の進行"><span>1 三角形</span><span>2 根拠</span><span>3 証明</span></div>
@@ -1349,4 +1360,4 @@ function setup(){$('startBtn').onclick=()=>startStage(0);$('pauseBtn').onclick=t
  window.addEventListener('resize',resizeWorld);
  requestAnimationFrame(frame)}
 window.__moleRush2={get state(){return{...state,notes:[...state.notes],picked:[...state.picked]}},get task(){return task().id},get options(){return[...choiceMap]},get builder(){return builder?{...builder,parts:builder.parts?[...builder.parts]:[],values:builder.values?[...builder.values]:[]}:null},get answerFormat(){return answerFormat},buildTools:{usesBuilder,tokenBank,splitBuild,matchBuilt,termQuestion,termComplete},get spec(){return currentSpec()},start,startStage,showStageMenu,get stages(){return STAGES},get stage(){return stage().id},get points(){return POINTS},answer,hint,forceTimeout:()=>{if(state.phase==='playing'){state.remaining=0;collision()}},showNotes,chooseTaskIds:ids=>{if(ids.every(id=>TASKS.some(t=>t.id===id))&&ids.length===3){state.taskIds=ids;state.taskIndex=0;state.phase='playing';$('overlay').hidden=true;loadTask()}},tasks:TASKS};setup();
-})();</script><script src="./lang.js"></script></body></html>
+})();</script><script src="./lang.js"></script><script id="ml-brand-nav-js">(()=>{const el=document.querySelector('[data-ml-app-home]');if(!el)return;el.addEventListener('click',()=>{document.getElementById('stageMenuBtn').click()});if(el.tagName!=='BUTTON')el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}});})();</script></body></html>

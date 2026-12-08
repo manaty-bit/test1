@@ -256,7 +256,11 @@ function simpleCopy(source){
  if(key.startsWith('違う道！ '))return language==='en'?'Incorrect. '+translateJapanese(key.slice(5)):'不正解です。'+key.slice(5);
  return language==='en'?translateJapanese(value):value;
 }
-function presentationCopy(source){return presentation==='simple'?simpleCopy(source):language==='en'?translateJapanese(source):String(source)}
+function presentationCopy(source){
+ const value=presentation==='simple'?simpleCopy(source):language==='en'?translateJapanese(source):String(source);
+ // This proof app uses ≡ only for triangle congruence. Do not mutate question data.
+ return language==='en'?value.replace(/≡/g,'≅').replace(/([A-Z]{2})\s*\/\/\s*([A-Z]{2})/g,'$1 ∥ $2'):value.replace(/∥/g,'//');
+}
 const translatedText=new WeakMap(), translatedAttrs=new WeakMap();
 function applyText(n){
  if(!n||n.nodeType!==3||!n.parentElement||n.parentElement.closest('script,style,svg,.lang-toggle,.presentation-switch,.math'))return;
@@ -268,10 +272,10 @@ function applyText(n){
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function mathHTML(s){
  let str=escapeHTML(s);
- str=str.replace(/△[A-Z]{0,3}|∠[A-Z]{0,3}|[A-Z]{1,3}(?![A-Z])|≡|＝|=|\/\/|∥/g,(token,offset,source)=>{
+ str=str.replace(/△[A-Z]{0,3}|∠[A-Z]{0,3}|[A-Z]{1,3}(?![A-Z])|≡|≅|＝|=|\/\/|∥/g,(token,offset,source)=>{
   if(token[0]==='△'||token[0]==='∠'){const kind=token[0]==='△'?'tri':'ang';return '<span class="'+kind+'-group"><span class="'+kind+'">'+token[0]+'</span><span class="name">'+token.slice(1)+'</span></span>'}
   if(/^[A-Z]+$/.test(token)){if(/[A-Za-z]/.test(source[offset-1]||'')||/[A-Za-z]/.test(source[offset+token.length]||''))return token;return '<span class="name">'+token+'</span>'}
-  const kind=token==='≡'?'cong':token==='//'||token==='∥'?'parallel':'eq';return '<span class="'+kind+'">'+token+'</span>';
+  const kind=token==='≡'||token==='≅'?'cong':token==='//'||token==='∥'?'parallel':'eq';const shown=kind==='cong'?(language==='en'?'≅':'≡'):kind==='parallel'?(language==='en'?'∥':'//'):token;return '<span class="'+kind+'">'+shown+'</span>';
  });
  return str;
 }

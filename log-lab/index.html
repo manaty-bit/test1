@@ -1024,7 +1024,7 @@ function installLogLabMath(){
     .replace(/(-?[0-9]+|[a-zA-Z])\/([0-9]+|[a-zA-Z])/g,(_,a,b)=>fraction(a,b))
     .replace(/log(?=[\s_{(0-9A-Za-z]|$)/g,'\\log ')
     .replace(/×/g,'\\times ').replace(/÷/g,'\\div ').replace(/⇔/g,'\\Longleftrightarrow ').replace(/⇅/g,'\\Longleftrightarrow ').replace(/[・·]/g,'\\quad ')
-    .replace(/≦|≤/g,'\\leq ').replace(/≧|≥/g,'\\geq ');
+    .replace(/≦|≤/g,document.documentElement.lang==='en'?'\\leq ':'\\leqq ').replace(/≧|≥/g,document.documentElement.lang==='en'?'\\geq ':'\\geqq ');
  }
  function fraction(a,b){return a.startsWith('-')?'-\\frac{'+a.slice(1)+'}{'+b+'}':'\\frac{'+a+'}{'+b+'}'}
  function nodesToTex(nodes){return Array.from(nodes).map(nodeToTex).join('')}

@@ -52,7 +52,7 @@ window.installLogAwards=function({problems,shuffle,frac,eq,distractors,practiceW
  
  
  // MANATY LAB certificate v1. Render only from the captured record and the optional display name.
- function paintCertificate(c,logo,r,name){
+ function paintCertificate(c,logo,r){
  const id=r.challengeId,isGold=r.tier==='GOLD',english=document.documentElement.lang==='en';
  const g=c.getContext('2d'),app='LOG LAB',N='#563312',G=isGold?'#90601d':'#435d76',P=isGold?'#fcf6e9':'#f6f9fc';
  const S=document.documentElement.lang==='zh-CN'?'"Noto Serif CJK SC","Songti SC",serif':'"Noto Serif CJK JP","Yu Mincho",serif',E='"Cormorant Garamond","Times New Roman",serif',J=document.documentElement.lang==='zh-CN'?'"Noto Sans CJK SC","PingFang SC",sans-serif':'"Noto Sans CJK JP","Hiragino Sans",sans-serif',T=2*Math.PI;
@@ -125,22 +125,7 @@ g.restore()}
 emblem(-1);emblem(1)
 star(1200,880,19,G)
 
- // Keep all name-dependent pixels in a fixed band, including on reissue.
- if(name){
-  g.save();g.beginPath();g.rect(700,660,1000,204);g.clip();
-  g.font='700 60px '+S;
-  if(g.measureText(name).width>946){
-   const chars=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(name),x=>x.segment):Array.from(name);
-   const mid=Math.ceil(chars.length/2);
-   txt(chars.slice(0,mid).join(''),1200,745,78,N,S,0,700,940);
-   txt(chars.slice(mid).join(''),1200,834,78,N,S,0,700,940);
-  }else txt(name,1200,810,116,N,S,5,700,940);
-  g.restore();
- }else{
-  for(const d of [-1,1])line(1200+d*50,764,1200+d*224,764,G,2);
-  star(1200,764,24,G);
- }
- const n=r.scores.problems, clock=api.formatTime(r.elapsedMs), stamp=api.formatJst(r.achievedAt);
+  const n=r.scores.problems, clock=api.formatTime(r.elapsedMs), stamp=api.formatJst(r.achievedAt);
  const scope=id==='final'?tr('総合','Comprehensive','综合'):tr('単元','Topic','单元');
  const topic=id==='final'?tr('対数の計算','Logarithm calculations','对数计算'):title(id);
  txt(scope+tr('｜',' · ','｜')+topic,1200,984,57,G,S,2,700,1080);
@@ -165,8 +150,26 @@ star(1200,880,19,G)
  for(const x of [710,1200,1690])line(x,1334,x,1440,G,3);
  rect(180,1502,2040,72,N);
  txt(tr('認定番号','Certificate ID','证书编号')+'  '+r.number+'   ◆   '+tr('照合コード','Verification code','核对码')+'  '+r.code+'   ◆   '+stamp.slice(11)+'  ·  '+r.ruleVersion,1200,1548,26,'#fffaf2',J,0,400,1990);
+ return function updateName(name){
+ rect(700,660,1000,204,P);
+ // Keep all name-dependent pixels in a fixed band, including on reissue.
+ if(name){
+  g.save();try{g.beginPath();g.rect(700,660,1000,204);g.clip();
+  g.font='700 60px '+S;
+  if(g.measureText(name).width>946){
+   const chars=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(name),x=>x.segment):Array.from(name);
+   const mid=Math.ceil(chars.length/2);
+   txt(chars.slice(0,mid).join(''),1200,745,78,N,S,0,700,940);
+   txt(chars.slice(mid).join(''),1200,834,78,N,S,0,700,940);
+  }else txt(name,1200,810,116,N,S,5,700,940);
+  }finally{g.restore()}
+ }else{
+  for(const d of [-1,1])line(1200+d*50,764,1200+d*224,764,G,2);
+  star(1200,764,24,G);
  }
 
+ };
+ }
  function preview(r){
   
   const id=r.challengeId;
@@ -181,16 +184,18 @@ star(1200,880,19,G)
   button(dialog,tr('同じ範囲でもう一度','Try this set again','再次挑战本范围'),()=>start(id),'awardAgain');
   button(dialog,tr('別の範囲を選ぶ','Choose another topic','选择其他范围'),()=>entry.onclick(),'awardChoose');
   button(dialog,tr('ホームへ','Home','返回首页'),()=>{dialog.close();document.querySelector('[data-page="p0"]').click()},'awardHome');
-  let version=0;
+  const c=document.createElement('canvas');c.width=2400;c.height=1600;
+  const logo=new Image();logo.src=document.querySelector('link[rel="icon"]').href;
+  const ready=Promise.all([document.fonts.ready,logo.decode()]);
+  let version=0,updateName;
   async function draw(){
    const current=++version;link.hidden=img.hidden=true;link.removeAttribute('href');img.removeAttribute('src');status.textContent='';
    try{
-    const logo=new Image();logo.src=document.querySelector('link[rel="icon"]').href;
-    await Promise.all([document.fonts.ready,logo.decode()]);
+    await ready;
     if(!dialog.open||!input.isConnected||version!==current)return;
-    const c=document.createElement('canvas');c.width=2400;c.height=1600;
     const name=input.value.trim().replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'');
-    paintCertificate(c,logo,r,name);
+    if(!updateName)updateName=paintCertificate(c,logo,r);
+    updateName(name);
     img.src=link.href=c.toDataURL('image/png');img.hidden=link.hidden=false;
    }catch(err){status.textContent=err.message==='width'?tr('名前を短くしてください。','Please shorten the name.','请缩短姓名。'):tr('画像を作成できませんでした。','Could not create image.','无法生成图片。')}
   }

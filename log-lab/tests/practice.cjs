@@ -74,7 +74,9 @@ window.logQA={powers,formulaBank,problems,R,curveValue,practiceRuns,speed,practi
   await page.locator('#practiceResultStart').click();
   await page.waitForFunction(()=>window.logQA.practiceRuns["3"].session.snapshot().problems===0);
   assert.equal((await state()).problems,0);
+  await page.locator('#logSettingsLabel').click();
   await page.locator('[data-lang=en]').click();
+  await page.locator('#logSettingsLabel').click();
   assert.equal(await page.locator('[data-practice-end="3"]').textContent(),'Finish practice');
   await page.locator('[data-page=graph]').click();
   assert.ok(await page.locator('#graph svg').count()>0);

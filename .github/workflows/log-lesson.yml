@@ -2,7 +2,7 @@ name: LOG LAB lesson
 on:
   pull_request:
     paths:
-      - 'apps/log-lab/**'
+      - 'log-lab/**'
       - 'scripts/log-lesson.cjs'
       - '.github/workflows/log-lesson.yml'
 permissions:

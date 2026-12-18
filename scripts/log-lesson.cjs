@@ -35,12 +35,13 @@ async function test(engine){
    return [formulaBank.length,problems.length,[...misses].slice(0,20)]
   });
   console.log('bank audit',JSON.stringify(checks));
+  assert.deepEqual(checks[2],[]);
   for(const width of [320,1366]){
    await p.setViewportSize({width,height:768});
    for(const id of ['p0','p1','p2','p3','p4','library','graph','g2f','f2g']){
     await p.tap('[data-page='+id+']');
     const issues=await p.evaluate(()=>[document.documentElement.scrollWidth>innerWidth+1,document.body.innerText.split('\\n').filter(x=>/[ぁ-んァ-ヶ]/.test(x)).slice(0,5)]);
-    if(issues[0]||issues[1].length)console.log('screen audit',width,id,JSON.stringify(issues));
+    assert.deepEqual(issues,[false,[]],JSON.stringify([width,id,issues]));
     if(engine===chromium)await p.screenshot({path:'log-zh-'+width+'-'+id+'.png',fullPage:true});
    }
   }

@@ -968,7 +968,18 @@ const logZh={
  "2の何乗が8？": "2的多少次幂等于8？",
  "1/2を負の何乗？": "1/2的多少次负幂等于8？",
  "乗": "次幂",
- "問": "题"
+ "問": "题",
+ "12を3で割ろう。": "用12除以3。",
+ "a を logₐM 乗すれば真数 M に戻ります。": "a 的 logₐM 次幂等于真数 M。",
+ "底を10に": "换底为10",
+ "底を2に": "换底为2",
+ "4は2の2乗。": "4是2的平方。",
+ "学習レベル": "学习级别",
+ "探究メニュー": "探索菜单",
+ "指数関数と対数関数のグラフ": "指数函数与对数函数图像",
+ "式を当てるグラフ": "看图选函数式",
+ "アプリのホーム画面へ": "返回应用首页",
+ "MANATY LAB ポータルサイトを別タブで開く": "在新标签页打开 MANATY LAB 主页"
 };
 const logTerms=new RegExp(Object.keys(logZh).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 function chinese(s){
@@ -989,7 +1000,18 @@ function paintTone(){
 }
 let locale='ja';
 const T=(ja,en)=>locale==='en'?en:locale==='zh'?chinese(ja):ja;
+function graphOptionLabel(i){
+ const letter='ABCD'[i];
+ return locale==='zh'?'选项'+letter+'的图像':T('候補'+letter+'のグラフ','Graph '+letter);
+}
 function updateStatic(){
+ for(const [selector,ja,en] of [
+  ['.levels','学習レベル','Learning levels'],['.extras','探究メニュー','Explore'],
+  ['#explorerSvg','指数関数と対数関数のグラフ','Exponential and logarithmic graphs'],
+  ['#g2fsvg','式を当てるグラフ','Match the graph to its equation'],
+  ['.brand','アプリのホーム画面へ','App home'],['.ml-portal-link','MANATY LAB ポータルサイトを別タブで開く','Open MANATY LAB portal in a new tab']
+ ])$(selector)?.setAttribute('aria-label',T(ja,en));
+ $('.graphchoice svg').forEach((svg,i)=>svg.setAttribute('aria-label',graphOptionLabel(i)));
   document.documentElement.lang=locale==='zh'?'zh-CN':locale;
   $$("[data-ja][data-en]").forEach(e=>{e.textContent=T(e.dataset.ja,e.dataset.en)});
   $$('.language-switch button').forEach(b=>{const active=b.dataset.lang===locale;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false')});
@@ -1383,7 +1405,7 @@ if(key==='g2f'){
  drawAxes($('#g2fsvg'),[ob.answer],{width:420,height:420,low:-2,high:6,margin:28,mark:true});$('#g2fpoint').innerHTML=pointCaption(ob.answer);$('#g2fopts').innerHTML=ob.opts.map((s,i)=>`<button class="graphopt" data-i="${i}"><span class="optionMath">${curveLabel(s)}</span></button>`).join('');
  $$('#g2fopts button').forEach(b=>b.onclick=()=>chooseGraph('g2f',Number(b.dataset.i),b));
 }else{
- $('#f2geq').innerHTML=curveLabel(ob.answer);$('#f2gopts').innerHTML=ob.opts.map((s,i)=>`<button class="graphchoice" data-i="${i}"><span>${'ABCD'[i]}</span><svg id="f2gsvg${i}" viewBox="0 0 240 240" aria-label="候補${'ABCD'[i]}のグラフ"></svg></button>`).join('');ob.opts.forEach((s,i)=>drawAxes($('#f2gsvg'+i),[s],{width:240,height:240,low:-2,high:6,margin:19,tiny:true,mark:false,readableChoice:true}));$$('#f2gopts button').forEach(b=>b.onclick=()=>chooseGraph('f2g',Number(b.dataset.i),b));
+ $('#f2geq').innerHTML=curveLabel(ob.answer);$('#f2gopts').innerHTML=ob.opts.map((s,i)=>`<button class="graphchoice" data-i="${i}"><span>${'ABCD'[i]}</span><svg id="f2gsvg${i}" viewBox="0 0 240 240" aria-label="${graphOptionLabel(i)}"></svg></button>`).join('');ob.opts.forEach((s,i)=>drawAxes($('#f2gsvg'+i),[s],{width:240,height:240,low:-2,high:6,margin:19,tiny:true,mark:false,readableChoice:true}));$$('#f2gopts button').forEach(b=>b.onclick=()=>chooseGraph('f2g',Number(b.dataset.i),b));
 }
 message('#'+key+'msg',key==='g2f'?T('式を選ぼう。','Choose the formula.'):T('グラフを選ぼう。','Choose the graph.'))}
 function chooseGraph(key,i,b){let ob=qGraph[key];if(ob.locked||b.disabled)return;const correct=keySpec(ob.opts[i])===keySpec(ob.answer);if(correct){ob.locked=true;ob.score++;comboHit(key);$$('#'+key+'opts button').forEach((x,j)=>{x.disabled=true;if(keySpec(ob.opts[j])===keySpec(ob.answer))x.classList.add('good')});$('#'+key+'score').textContent=scoreText(ob.score,ob.turn);message('#'+key+'msg',T('✓ 正解！ なぜこのグラフになるか確認しよう。','✓ Correct! Check why this graph matches.'),'good');renderSteps('#'+key+'exp',[`${T("式：","Equation: ")}<span class="inline-equation">${curveLabel(ob.answer)}</span>`,explainCurve(ob.answer)]);$('#'+key+'next').hidden=false}else{comboMiss(key);b.classList.add('bad');b.disabled=true;message('#'+key+'msg',T('違います。増加・減少、漸近線、通る点を観察しよう。','Not quite. Check the slope direction, asymptote, and points.'),'bad')}}

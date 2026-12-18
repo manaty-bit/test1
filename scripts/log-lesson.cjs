@@ -19,6 +19,10 @@ async function test(engine){
    const hook='Object.assign(window,{speed,practiceRuns,combos,finishSpeed,startSpeed,resetPractice,frac,formulaBank,problems,chinese});Object.defineProperties(window,{practice:{get:()=>practice},locale:{get:()=>locale}});';
    await r.fulfill({response,body:html.replace('setupLogLesson();',()=>hook+'setupLogLesson();')});
   });
+  await c.route('**/log-lab/awards.js',async route=>{
+   const response=await route.fetch();
+   await route.fulfill({response,body:(await response.text()).replace('b.innerHTML=opt.v;', 'b.innerHTML=opt.v;b.dataset.right=String(opt.right);')});
+  });
   const p=await c.newPage();
   await p.goto('http://127.0.0.1:8767/log-lab/');
   await p.evaluate(()=>localStorage.setItem('loglab_v3_best','37'));
@@ -60,6 +64,7 @@ async function test(engine){
   const [t]=await Promise.all([c.waitForEvent('page'),p.tap('#logOpen')]);
   t.on('dialog',d=>d.accept());
   await t.waitForSelector('#logEnd');
+  assert.equal(await t.locator('#awardStart,#awardDialog').count(),0);
   const initial=()=>t.evaluate(()=>[locale,speed.best,speed.good,document.querySelector('.page.active').id,practiceRuns['3'].session.snapshot().problems,combos['3'].current,touched]);
   assert.deepEqual(await initial(),['ja',0,0,'p0',0,0,[]]);
   assert.equal(await t.getAttribute('html','data-tone'),'light');
@@ -101,7 +106,35 @@ async function test(engine){
   await p.evaluate(()=>localStorage.removeItem('loglab_v3_best'));await p.reload();
   await p.tap('[data-page=p4]');assert.deepEqual(await play(p),[1,1]);await p.reload();
   assert.equal(await p.evaluate(()=>speed.best),1);assert.deepEqual(errors,[]);
-  console.log('PASS',engine.name());
+  const rows=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('manaty.log.awards.v1')||'[]'));
+  const close=async()=>{await p.keyboard.press('Escape');await p.waitForSelector('#awardDialog',{state:'hidden'})};
+  await p.tap('[data-page=p3]');await p.tap('#awardStart');await p.tap('.graphCheck');await p.tap('[data-right=true]');await close();
+  await p.tap('#awardStart');await p.tap('.plan.values');await p.tap('[data-right=true]');await close();
+  assert.deepEqual(await rows(),[]);
+  for(const [id,n,lang,tier] of [['values',6,'ja','GOLD'],['rules',8,'en','SILVER'],['final',12,'zh','GOLD'],['final',12,'en','SILVER']]){
+   await p.tap('[data-lang='+lang+']');await p.tap('#awardStart');await p.tap('.plan.'+id);
+   if(id==='rules')await p.tap('.awardHint');
+   if(id==='final'&&tier==='SILVER')await p.tap('[data-right=false]');
+   if(engine===chromium)await p.screenshot({path:'log-award-'+id+lang+'.png'});
+   await p.evaluate(count=>{
+    for(let i=0;i<count;i++){
+     const buttons=document.querySelectorAll('[data-right=true]');if(buttons.length!==1)throw Error('answer count');
+     buttons[0].click();if(i+1<count)document.querySelector('.awardNext').click();
+    }
+   },n);
+   await p.waitForSelector('#awardName');
+   const r=(await rows())[0];assert.deepEqual([r.tier,r.challengeId,r.scores.problems],[tier,id,n]);
+   await p.fill('#awardName','Example XYZ');await p.waitForSelector('#awardDialog img:not([hidden])');
+   assert.deepEqual(await p.locator('#awardDialog img').evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight,img.src===document.querySelector('#awardDialog a').href]}),[2400,1600,true]);
+   assert.ok(!(await p.evaluate(()=>JSON.stringify(localStorage))).includes('Example XYZ'));
+   if(engine===chromium)await p.screenshot({path:'log-issued-'+id+lang+'.png'});
+   await close();
+  }
+  const saved=await rows();await p.reload();await p.tap('[data-page=p3]');await p.tap('#awardStart');await p.tap('.history');
+  await p.locator('.award-list button').first().click();assert.equal(await p.inputValue('#awardName'),'');
+  await p.fill('#awardName','New Name');await p.waitForSelector('#awardDialog img:not([hidden])');
+  assert.deepEqual(await rows(),saved);await close();
+  assert.deepEqual(errors,[]);console.log('PASS',engine.name());
  }finally{await b.close()}
 }
 test(chromium).then(()=>test(webkit)).catch(e=>{console.error(e);process.exitCode=1});

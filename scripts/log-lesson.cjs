@@ -16,7 +16,7 @@ async function test(engine){
   await c.route('**/log-lab/**',async r=>{
    if(r.request().resourceType()!=='document')return r.continue();
    const response=await r.fetch(),html=await response.text();
-   const hook='Object.assign(window,{speed,practiceRuns,combos,finishSpeed,startSpeed,resetPractice,frac,$,$});Object.defineProperties(window,{practice:{get:()=>practice},locale:{get:()=>locale}});';
+   const hook='Object.assign(window,{speed,practiceRuns,combos,finishSpeed,startSpeed,resetPractice,frac});Object.defineProperties(window,{practice:{get:()=>practice},locale:{get:()=>locale}});';
    await r.fulfill({response,body:html.replace('setupLogLesson();',()=>hook+'setupLogLesson();')});
   });
   const p=await c.newPage();
@@ -24,7 +24,7 @@ async function test(engine){
   await p.evaluate(()=>localStorage.setItem('loglab_v3_best','37'));
   await p.reload();await p.tap('[data-lang=en]');
   await p.tap('[data-page=p3]');
-  await p.evaluate(()=>{window.original=practice.q;$('#hint3').click()});
+  await p.evaluate(()=>{window.original=practice.q;document.querySelector('#hint3').click()});
   const snapshot=()=>p.evaluate(()=>[speed.best,locale,original===practice.q,JSON.stringify(localStorage),practiceRuns['3'].session.snapshot().hintsUsed]);
   const before=await snapshot();assert.equal(before[0],37);assert.equal(before[4],1);
   const [t]=await Promise.all([c.waitForEvent('page'),p.tap('#logOpen')]);
@@ -45,7 +45,7 @@ async function test(engine){
   assert.deepEqual(await t.evaluate(()=>{
    resetPractice();
    const tmp=document.createElement('div');tmp.innerHTML=frac(practice.q.ans);
-   const choices=$$('#opts3 button');
+   const choices=Array.from(document.querySelectorAll('#opts3 button'));
    const correct=choices.find(n=>n.innerHTML===tmp.innerHTML);
    choices.find(n=>n!==correct).click();correct.click();
    const s=practiceRuns['3'].session.snapshot();
@@ -55,7 +55,7 @@ async function test(engine){
   const play=page=>page.evaluate(()=>{
    startSpeed();
    const tmp=document.createElement('div');tmp.innerHTML=frac(speed.q.ans);
-   $$('#opts4 button').find(n=>n.innerHTML===tmp.innerHTML).click();
+   Array.from(document.querySelectorAll('#opts4 button')).find(n=>n.innerHTML===tmp.innerHTML).click();
    finishSpeed();return [speed.good,speed.best];
   });
   assert.deepEqual(await play(t),[1,1]);

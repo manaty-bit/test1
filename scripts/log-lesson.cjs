@@ -16,15 +16,44 @@ async function test(engine){
   await c.route('**/log-lab/**',async r=>{
    if(r.request().resourceType()!=='document')return r.continue();
    const response=await r.fetch(),html=await response.text();
-   const hook='Object.assign(window,{speed,practiceRuns,combos,finishSpeed,startSpeed,resetPractice,frac});Object.defineProperties(window,{practice:{get:()=>practice},locale:{get:()=>locale}});';
+   const hook='Object.assign(window,{speed,practiceRuns,combos,finishSpeed,startSpeed,resetPractice,frac,formulaBank,problems,chinese});Object.defineProperties(window,{practice:{get:()=>practice},locale:{get:()=>locale}});';
    await r.fulfill({response,body:html.replace('setupLogLesson();',()=>hook+'setupLogLesson();')});
   });
   const p=await c.newPage();
   await p.goto('http://127.0.0.1:8767/log-lab/');
   await p.evaluate(()=>localStorage.setItem('loglab_v3_best','37'));
   await p.reload();await p.tap('[data-lang=en]');
+  await p.tap('button[data-tone=dark]');await p.tap('[data-lang=zh]');
+  await p.reload();
+  assert.equal(await p.getAttribute('html','lang'),'zh-CN');
+  assert.equal(await p.getAttribute('html','data-tone'),'dark');
+  const checks=await p.evaluate(()=>{
+   const misses=new Set();
+   for(const q of [...formulaBank,...problems])for(const raw of [q.hint,q.why,...(q.steps||[]),q.q]){
+    if(raw&&/[ぁ-んァ-ヶ]/.test(chinese(raw)))misses.add(chinese(raw))
+   }
+   return [formulaBank.length,problems.length,[...misses].slice(0,20)]
+  });
+  console.log('bank audit',JSON.stringify(checks));
+  for(const width of [320,1366]){
+   await p.setViewportSize({width,height:768});
+   for(const id of ['p0','p1','p2','p3','p4','library','graph','g2f','f2g']){
+    await p.tap('[data-page='+id+']');
+    const issues=await p.evaluate(()=>[document.documentElement.scrollWidth>innerWidth+1,document.body.innerText.split('\\n').filter(x=>/[ぁ-んァ-ヶ]/.test(x)).slice(0,5)]);
+    if(issues[0]||issues[1].length)console.log('screen audit',width,id,JSON.stringify(issues));
+    if(engine===chromium)await p.screenshot({path:'log-zh-'+width+'-'+id+'.png',fullPage:true});
+   }
+  }
+  await p.tap('[data-page=p4]');await p.tap('#start4');
+  await p.evaluate(()=>{window.endTime=speed.timeEnd;window.item=speed.q});
+  await p.tap('[data-lang=en]');await p.tap('button[data-tone=light]');
+  assert.ok(await p.evaluate(()=>speed.playing&&item===speed.q&&speed.timeEnd===endTime));
+  await p.evaluate(()=>finishSpeed());await p.tap('[data-lang=zh]');
+  assert.equal(await p.textContent('#qtag4'),'TIME UP!');
   await p.tap('[data-page=p3]');
   await p.evaluate(()=>{window.original=practice.q;document.querySelector('#hint3').click()});
+  await p.tap('[data-lang=en]');await p.tap('button[data-tone=dark]');
+  assert.ok((await p.textContent('#msg3')).includes('💡'));
   const snapshot=()=>p.evaluate(()=>[speed.best,locale,original===practice.q,JSON.stringify(localStorage),practiceRuns['3'].session.snapshot().hintsUsed]);
   const before=await snapshot();assert.equal(before[0],37);assert.equal(before[4],1);
   const [t]=await Promise.all([c.waitForEvent('page'),p.tap('#logOpen')]);
@@ -32,6 +61,9 @@ async function test(engine){
   await t.waitForSelector('#logEnd');
   const initial=()=>t.evaluate(()=>[locale,speed.best,speed.good,document.querySelector('.page.active').id,practiceRuns['3'].session.snapshot().problems,combos['3'].current,touched]);
   assert.deepEqual(await initial(),['ja',0,0,'p0',0,0,[]]);
+  assert.equal(await t.getAttribute('html','data-tone'),'light');
+  await t.tap('[data-lang=zh]');await t.tap('button[data-tone=dark]');
+  assert.equal(await t.textContent('#logEnd'),'结束授课');
   for(const width of [320,390,1366]){
    await t.setViewportSize({width,height:768});
    for(const lang of ['ja','en']){

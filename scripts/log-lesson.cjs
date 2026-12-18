@@ -111,11 +111,11 @@ async function test(engine){
   await p.tap('[data-page=p3]');await p.tap('#awardStart');await p.tap('.graphCheck');await p.tap('[data-right=true]');await close();
   await p.tap('#awardStart');await p.tap('.plan.values');await p.tap('[data-right=true]');await close();
   assert.deepEqual(await rows(),[]);
-  for(const [id,n,lang,tier] of [['values',6,'ja','GOLD'],['rules',8,'en','SILVER'],['final',12,'zh','GOLD'],['final',12,'en','SILVER']]){
+  for(const [id,n,lang,tier] of [['values',6,'ja','GOLD'],['rules',8,'en','SILVER'],['final',12,'ja','GOLD'],['values',6,'zh','SILVER'],['final',12,'zh','GOLD'],['values',6,'en','GOLD'],['final',12,'ja','SILVER'],['final',12,'en','SILVER']]){
    await p.setViewportSize({width:id==='values'?320:id==='rules'?390:1366,height:768});
    await p.tap('[data-lang='+lang+']');await p.tap('#awardStart');await p.tap('.plan.'+id);
    if(id==='rules')await p.tap('.awardHint');
-   if(id==='final'&&tier==='SILVER')await p.tap('[data-right=false]');
+   if(id!=='rules'&&tier==='SILVER')await p.tap('[data-right=false]');
    if(engine===chromium)await p.screenshot({path:'log-award-'+id+lang+'.png'});
    await p.evaluate(count=>{
     for(let i=0;i<count;i++){
@@ -125,17 +125,32 @@ async function test(engine){
    },n);
    await p.waitForSelector('#awardName');
    const r=(await rows())[0];assert.deepEqual([r.tier,r.challengeId,r.scores.problems],[tier,id,n]);
-   await p.fill('#awardName','Example XYZ');await p.waitForSelector('#awardDialog img:not([hidden])');
+   const heading={ja:'認定証',zh:'成就证书',en:'Certificate of Achievement'}[lang];
+   assert.ok((await p.textContent('#awardDialog h2')).includes(heading));
+   await p.waitForSelector('#awardDialog img:not([hidden])');
+   const outside=()=>p.locator('#awardDialog img').evaluate(async img=>{
+    await img.decode();const c=document.createElement('canvas');c.width=2400;c.height=1600;
+    const ctx=c.getContext('2d');ctx.drawImage(img,0,0);ctx.clearRect(700,660,1000,204);
+    return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',ctx.getImageData(0,0,2400,1600).data)));
+   });
+   const beforeName=await outside();
+   await p.fill('#awardName',lang==='ja'?'認定証の長い氏名と記号・折り返し確認テスト'.repeat(2).slice(0,40):'Example XYZ');await p.waitForSelector('#awardDialog img:not([hidden])');
    assert.deepEqual(await p.locator('#awardDialog img').evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight,img.src===document.querySelector('#awardDialog a').href]}),[2400,1600,true]);
    assert.ok(!(await p.evaluate(()=>JSON.stringify(localStorage))).includes('Example XYZ'));
    assert.ok(await p.locator('#awardDialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1&&d.getBoundingClientRect().right<=innerWidth));
-   if(engine===chromium)await p.screenshot({path:'log-issued-'+id+lang+'.png'});
+   assert.deepEqual(await outside(),beforeName);
+   if(engine===chromium){
+    await p.screenshot({path:'log-issued-'+id+lang+'.png'});
+    require('fs').writeFileSync('log-card-'+lang+tier+'.png',Buffer.from((await p.getAttribute('#awardDialog img','src')).split(',')[1],'base64'));
+   }
+   await p.tap('.awardAgain');assert.equal(await p.locator('.awardOpts button').count(),4);
+   assert.deepEqual((await rows())[0],r);
    await close();
   }
   const saved=await rows();await p.reload();await p.tap('[data-page=p3]');await p.tap('#awardStart');await p.tap('.history');
   await p.locator('.award-list button').first().click();assert.equal(await p.inputValue('#awardName'),'');
   await p.fill('#awardName','New Name');await p.waitForSelector('#awardDialog img:not([hidden])');
-  assert.deepEqual(await rows(),saved);await close();
+  assert.deepEqual(await rows(),saved);await p.tap('.awardChoose');await p.waitForSelector('.plan.final');await close();
   await p.evaluate(()=>{const k='manaty.log.awards.v1',a=JSON.parse(localStorage[k]);a[0].elapsedMs++;localStorage[k]=JSON.stringify(a)});
   await p.tap('#awardStart');await p.tap('.history');await p.waitForSelector('.award-list button');
   assert.equal(await p.locator('.award-list button').count(),saved.length-1);await close();

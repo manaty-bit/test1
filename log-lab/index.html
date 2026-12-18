@@ -1139,6 +1139,7 @@ for(const key of ['0','1','2','3']){
  $('#reset'+key).after(button);
 }
 $$('.language-switch button').forEach(b=>b.onclick=()=>switchLanguage(b.dataset.lang));
+setupLogLesson();
 updateStatic();
 
 })();
@@ -1342,4 +1343,4 @@ function installLogLabMath(){
  observer.observe(app,{subtree:true,childList:true});
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',installLogLabMath,{once:true})}else{installLogLabMath()}
-</script><script id="log-lesson-init">setupLogLesson()</script><script id="ml-brand-nav-js">(()=>{const el=document.querySelector('[data-ml-app-home]');if(!el)return;el.addEventListener('click',()=>{document.querySelector('[data-page="p0"]').click();window.scrollTo(0,0)});if(el.tagName!=='BUTTON')el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}});})();</script></body></html>
+</script><script id="ml-brand-nav-js">(()=>{const el=document.querySelector('[data-ml-app-home]');if(!el)return;el.addEventListener('click',()=>{document.querySelector('[data-page="p0"]').click();window.scrollTo(0,0)});if(el.tagName!=='BUTTON')el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}});})();</script></body></html>

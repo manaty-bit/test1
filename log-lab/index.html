@@ -1011,7 +1011,7 @@ function updateStatic(){
   ['#g2fsvg','式を当てるグラフ','Match the graph to its equation'],
   ['.brand','アプリのホーム画面へ','App home'],['.ml-portal-link','MANATY LAB ポータルサイトを別タブで開く','Open MANATY LAB portal in a new tab']
  ])$(selector)?.setAttribute('aria-label',T(ja,en));
- $('.graphchoice svg').forEach((svg,i)=>svg.setAttribute('aria-label',graphOptionLabel(i)));
+ $$('.graphchoice svg').forEach((svg,i)=>svg.setAttribute('aria-label',graphOptionLabel(i)));
   document.documentElement.lang=locale==='zh'?'zh-CN':locale;
   $$("[data-ja][data-en]").forEach(e=>{e.textContent=T(e.dataset.ja,e.dataset.en)});
   $$('.language-switch button').forEach(b=>{const active=b.dataset.lang===locale;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false')});

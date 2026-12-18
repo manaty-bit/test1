@@ -112,6 +112,7 @@ async function test(engine){
   await p.tap('#awardStart');await p.tap('.plan.values');await p.tap('[data-right=true]');await close();
   assert.deepEqual(await rows(),[]);
   for(const [id,n,lang,tier] of [['values',6,'ja','GOLD'],['rules',8,'en','SILVER'],['final',12,'zh','GOLD'],['final',12,'en','SILVER']]){
+   await p.setViewportSize({width:id==='values'?320:id==='rules'?390:1366,height:768});
    await p.tap('[data-lang='+lang+']');await p.tap('#awardStart');await p.tap('.plan.'+id);
    if(id==='rules')await p.tap('.awardHint');
    if(id==='final'&&tier==='SILVER')await p.tap('[data-right=false]');
@@ -127,6 +128,7 @@ async function test(engine){
    await p.fill('#awardName','Example XYZ');await p.waitForSelector('#awardDialog img:not([hidden])');
    assert.deepEqual(await p.locator('#awardDialog img').evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight,img.src===document.querySelector('#awardDialog a').href]}),[2400,1600,true]);
    assert.ok(!(await p.evaluate(()=>JSON.stringify(localStorage))).includes('Example XYZ'));
+   assert.ok(await p.locator('#awardDialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1&&d.getBoundingClientRect().right<=innerWidth));
    if(engine===chromium)await p.screenshot({path:'log-issued-'+id+lang+'.png'});
    await close();
   }
@@ -134,6 +136,17 @@ async function test(engine){
   await p.locator('.award-list button').first().click();assert.equal(await p.inputValue('#awardName'),'');
   await p.fill('#awardName','New Name');await p.waitForSelector('#awardDialog img:not([hidden])');
   assert.deepEqual(await rows(),saved);await close();
+  await p.evaluate(()=>{const k='manaty.log.awards.v1',a=JSON.parse(localStorage[k]);a[0].elapsedMs++;localStorage[k]=JSON.stringify(a)});
+  await p.tap('#awardStart');await p.tap('.history');await p.waitForSelector('.award-list button');
+  assert.equal(await p.locator('.award-list button').count(),saved.length-1);await close();
+  await p.setViewportSize({width:320,height:640});
+  await p.evaluate(()=>{const put=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='manaty.log.awards.v1')throw Error('quota');return put.call(this,k,v)}});
+  await p.tap('#awardStart');await p.tap('.plan.final');
+  await p.evaluate(()=>{for(let i=0;i<12;i++){document.querySelector('[data-right=true]').click();if(i<11)document.querySelector('.awardNext').click()}});
+  await p.waitForSelector('#awardDialog img:not([hidden])');assert.equal((await rows()).length,saved.length);
+  assert.ok((await p.innerText('#awardDialog')).includes('temporary'));
+  await p.locator('#awardDialog a').scrollIntoViewIfNeeded();assert.ok(await p.locator('#awardDialog a').evaluate(a=>a.getBoundingClientRect().right<=innerWidth));
+  if(engine===chromium)await p.screenshot({path:'log-issued-offline.png'});
   assert.deepEqual(errors,[]);console.log('PASS',engine.name());
  }finally{await b.close()}
 }

@@ -1,0 +1,28 @@
+name: LOG LAB lesson
+on:
+  pull_request:
+    paths:
+      - 'apps/log-lab/**'
+      - 'scripts/log-lesson.cjs'
+      - '.github/workflows/log-lesson.yml'
+permissions:
+  contents: read
+jobs:
+  lesson:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 &
+          sleep 1
+          node scripts/log-lesson.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-lesson
+          path: log-*.png

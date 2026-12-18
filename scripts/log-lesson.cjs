@@ -17,7 +17,7 @@ async function test(engine){
    if(r.request().resourceType()!=='document')return r.continue();
    const response=await r.fetch(),html=await response.text();
    const hook='Object.assign(window,{speed,practiceRuns,combos,finishSpeed,startSpeed,resetPractice,frac,$,$});Object.defineProperties(window,{practice:{get:()=>practice},locale:{get:()=>locale}});';
-   await r.fulfill({response,body:html.replace('setupLogLesson();',hook+'setupLogLesson();')});
+   await r.fulfill({response,body:html.replace('setupLogLesson();',()=>hook+'setupLogLesson();')});
   });
   const p=await c.newPage();
   await p.goto('http://127.0.0.1:8767/log-lab/');

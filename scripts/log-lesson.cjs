@@ -1,3 +1,4 @@
+async function setting(p,fn){await p.locator('#logSettingsLabel').click();try{return await fn()}finally{await p.locator('#logSettingsLabel').click()}}
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 async function test(engine){
@@ -26,8 +27,8 @@ async function test(engine){
   const p=await c.newPage();
   await p.goto('http://127.0.0.1:8767/log-lab/');
   await p.evaluate(()=>localStorage.setItem('loglab_v3_best','37'));
-  await p.reload();await p.tap('[data-lang=en]');
-  await p.tap('button[data-tone=dark]');await p.tap('[data-lang=zh]');
+  await p.reload();await setting(p,()=>p.tap('[data-lang=en]'));
+  await setting(p,()=>p.tap('button[data-tone=dark]'));await setting(p,()=>p.tap('[data-lang=zh]'));
   await p.reload();
   assert.equal(await p.getAttribute('html','lang'),'zh-CN');
   assert.equal(await p.getAttribute('html','data-tone'),'dark');
@@ -51,29 +52,29 @@ async function test(engine){
   }
   await p.tap('[data-page=p4]');await p.tap('#start4');
   await p.evaluate(()=>{window.endTime=speed.timeEnd;window.item=speed.q});
-  await p.tap('[data-lang=en]');await p.tap('button[data-tone=light]');
+  await setting(p,()=>p.tap('[data-lang=en]'));await setting(p,()=>p.tap('button[data-tone=light]'));
   assert.ok(await p.evaluate(()=>speed.playing&&item===speed.q&&speed.timeEnd===endTime));
-  await p.evaluate(()=>finishSpeed());await p.tap('[data-lang=zh]');
+  await p.evaluate(()=>finishSpeed());await setting(p,()=>p.tap('[data-lang=zh]'));
   assert.equal(await p.textContent('#qtag4'),'TIME UP!');
   await p.tap('[data-page=p3]');
   await p.evaluate(()=>{window.original=practice.q;document.querySelector('#hint3').click()});
-  await p.tap('[data-lang=en]');await p.tap('button[data-tone=dark]');
+  await setting(p,()=>p.tap('[data-lang=en]'));await setting(p,()=>p.tap('button[data-tone=dark]'));
   assert.ok((await p.textContent('#msg3')).includes('💡'));
   const snapshot=()=>p.evaluate(()=>[speed.best,locale,original===practice.q,JSON.stringify(localStorage),practiceRuns['3'].session.snapshot().hintsUsed]);
   const before=await snapshot();assert.equal(before[0],37);assert.equal(before[4],1);
-  const [t]=await Promise.all([c.waitForEvent('page'),p.tap('#logOpen')]);
+  const [t]=await Promise.all([c.waitForEvent('page'),setting(p,()=>p.tap('#logOpen'))]);
   t.on('dialog',d=>d.accept());
   await t.waitForSelector('#logEnd');
   assert.equal(await t.locator('#awardStart,#awardDialog').count(),0);
   const initial=()=>t.evaluate(()=>[locale,speed.best,speed.good,document.querySelector('.page.active').id,practiceRuns['3'].session.snapshot().problems,combos['3'].current,touched]);
   assert.deepEqual(await initial(),['ja',0,0,'p0',0,0,[]]);
   assert.equal(await t.getAttribute('html','data-tone'),'light');
-  await t.tap('[data-lang=zh]');await t.tap('button[data-tone=dark]');
+  await setting(t,()=>t.tap('[data-lang=zh]'));await setting(t,()=>t.tap('button[data-tone=dark]'));
   assert.equal(await t.textContent('#logEnd'),'结束授课');
   for(const width of [320,390,1366]){
    await t.setViewportSize({width,height:768});
    for(const lang of ['ja','en']){
-    await t.tap('[data-lang='+lang+']');
+    await setting(t,()=>t.tap('[data-lang='+lang+']'));
     assert.equal(await t.textContent('#logEnd'),lang==='ja'?'授業を終了':'End lesson');
     assert.ok(await t.locator('#logLesson button').evaluateAll(ns=>ns.length===2&&ns.every(n=>n.offsetHeight>=44&&n.getBoundingClientRect().right<=innerWidth+1)));
     if(width===320||width===1366)await t.screenshot({path:'log-'+engine.name()+width+lang+'.png'});
@@ -113,7 +114,7 @@ async function test(engine){
   assert.deepEqual(await rows(),[]);
   for(const [id,n,lang,tier] of [['values',6,'ja','GOLD'],['rules',8,'en','SILVER'],['final',12,'ja','GOLD'],['values',6,'zh','SILVER'],['final',12,'zh','GOLD'],['values',6,'en','GOLD'],['final',12,'ja','SILVER'],['final',12,'en','SILVER']]){
    await p.setViewportSize({width:id==='values'?320:id==='rules'?390:1366,height:768});
-   await p.tap('[data-lang='+lang+']');await p.tap('#awardStart');await p.tap('.plan.'+id);
+   await setting(p,()=>p.tap('[data-lang='+lang+']'));await p.tap('#awardStart');await p.tap('.plan.'+id);
    if(id==='rules')await p.tap('.awardHint');
    if(id!=='rules'&&tier==='SILVER')await p.tap('[data-right=false]');
    if(engine===chromium)await p.screenshot({path:'log-award-'+id+lang+'.png'});

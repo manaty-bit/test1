@@ -581,6 +581,13 @@ header.head{align-items:center;padding-bottom:10px}
 #logLesson button:focus-visible{outline:3px solid #db8e12;outline-offset:2px}
 #logLesson.active{background:#183d53;color:white;border-radius:14px;padding:6px 10px}
 #logLesson strong{margin-right:auto;font-size:14px}
+@media(max-width:480px){
+ header.head .sub{display:none}
+ #logLesson.active{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #logLesson.active strong{grid-column:1/-1}
+ #logLesson.active button{width:100%}
+}
+@media(max-width:480px){html:lang(ja) #logLesson.active{display:flex}html:lang(ja) #logLesson.active button{width:auto}}
 #logLesson button:last-child:not(:first-child){background:#dcf7ee;color:#124535}
 @media(min-width:901px){header.head{grid-template-columns:minmax(0,1fr) auto auto}}
 @media(max-width:900px){#logLesson{grid-column:1/-1;justify-content:flex-end;gap:5px}#logLesson button{padding:6px 9px;font-size:13px}}

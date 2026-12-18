@@ -50,11 +50,12 @@ window.installLogAwards=function({problems,shuffle,frac,eq,distractors,practiceW
   for(const r of rows)button(list,grade(r)+' · '+title(r.challengeId)+' · '+api.formatJst(r.achievedAt),()=>preview(r));
  }
  
+ 
  // MANATY LAB certificate v1. Render only from the captured record and the optional display name.
  function paintCertificate(c,logo,r,name){
  const id=r.challengeId,isGold=r.tier==='GOLD',english=document.documentElement.lang==='en';
  const g=c.getContext('2d'),app='LOG LAB',N='#563312',G=isGold?'#90601d':'#435d76',P=isGold?'#fcf6e9':'#f6f9fc';
- const S='"Noto Serif CJK JP","Yu Mincho",serif',E='"Cormorant Garamond","Times New Roman",serif',J='sans-serif',T=2*Math.PI;
+ const S=document.documentElement.lang==='zh-CN'?'"Noto Serif CJK SC","Songti SC",serif':'"Noto Serif CJK JP","Yu Mincho",serif',E='"Cormorant Garamond","Times New Roman",serif',J=document.documentElement.lang==='zh-CN'?'"Noto Sans CJK SC","PingFang SC",sans-serif':'"Noto Sans CJK JP","Hiragino Sans",sans-serif',T=2*Math.PI;
  function gradient(x,y,u,v,...cs){let b=g.createLinearGradient(x,y,u,v);cs.forEach((s,i)=>b.addColorStop(i/(cs.length-1),s));return b}
 const gold=gradient(0,0,2400,650,(isGold?'#ad7e35':'#778596'),(isGold?'#ffe4a1':'#d7e5f6'),(isGold?'#b88430':'#7d8b9c'),(isGold?'#ffdfa1':'#d4e2f3'),(isGold?'#b57c28':'#778596'))
 function rect(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}

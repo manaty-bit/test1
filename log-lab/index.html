@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#1d3468" name="theme-color"/><title>LOG LAB v6 | JPN / ENG</title>
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#1d3468" name="theme-color"/><title>LOG LAB v6 | JPN / ENG / 中文</title>
 <style>
 :root{--bg:#edf2fb;--paper:#fff;--navy:#1e356a;--blue:#3967df;--blue2:#eff4ff;--ink:#253859;--muted:#7182a2;--line:#dce5f4;--green:#167c5e;--red:#b73c4d;--orange:#e18a4b}
 *{box-sizing:border-box}body{margin:0;background:#e5ecf8;color:var(--ink);font-family:system-ui,-apple-system,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default;opacity:.6}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9abaff;outline-offset:2px}.app{max-width:1130px;margin:20px auto;background:var(--bg);padding:19px;border-radius:26px;box-shadow:0 14px 45px #2941651b}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 6px 15px}.kicker{font-size:10px;font-weight:900;letter-spacing:.17em;color:#768bb4}.brand{font-size:32px;font-weight:1000;letter-spacing:-1.5px;color:#203b7a;line-height:1.1;margin:2px 0}.brand span{color:var(--blue)}.sub{font-size:12px;color:var(--muted)}.headchip{font-size:11px;font-weight:900;color:#627aaa;border:1px solid #cad7ed;border-radius:100px;padding:9px 12px;white-space:nowrap}.navtitle{font-size:10px;letter-spacing:.12em;color:#8a9bbc;font-weight:950;margin:5px 4px 6px}.tabs{display:grid;gap:7px;margin-bottom:12px}.tabs.levels{grid-template-columns:repeat(5,minmax(0,1fr))}.tabs.extras{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.tabs button{border:1px solid #d6e0f0;border-radius:12px;background:white;color:#687fa5;padding:11px 4px;font-size:12px;min-width:0;font-weight:900}.tabs button b{display:block;font-size:15px}.tabs button small{display:block;font-size:11px;font-weight:850}.tabs button.active{background:var(--navy);color:white;border-color:var(--navy)}.tabs.extras button.active{background:#23736c;border-color:#23736c}
@@ -591,9 +591,35 @@ header.head{align-items:center;padding-bottom:10px}
 #logLesson button:last-child:not(:first-child){background:#dcf7ee;color:#124535}
 @media(min-width:901px){header.head{grid-template-columns:minmax(0,1fr) auto auto}}
 @media(max-width:900px){#logLesson{grid-column:1/-1;justify-content:flex-end;gap:5px}#logLesson button{padding:6px 9px;font-size:13px}}
+</style><style>
+.logView,.logTone{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.logTone{background:#dbe5f6;border-radius:24px;padding:4px;gap:4px}
+.logTone button,.logView .language-switch button{font:700 13px system-ui;min-height:40px;border:0;border-radius:22px;background:transparent;color:#304d79;padding:6px 11px}
+.logTone button[aria-pressed=true],.logView .language-switch button.active{color:white;background:#21457c}
+@media(max-width:700px){
+ header.head .logView{grid-column:1/-1;justify-content:space-between;gap:4px}
+ header.head .language-switch{margin:0}
+ .logView .language-switch button,.logTone button{min-height:44px;padding:5px 8px;font-size:12px}
+ .logView .logTone,.logView .language-switch{gap:1px;padding:2px}
+ header.head .sub{display:none}
+ header.head #logLesson:not(.active){grid-column:2;grid-row:1}
+}
+html[data-tone=dark]{color-scheme:dark;--bg:#131e30;--paper:#1b2a41;--navy:#f2f6ff;--blue:#98c5ff;--blue2:#243952;--ink:#edf4ff;--muted:#bfd0e6;--line:#526a87;--green:#7ce5c1;--red:#ffa7ad;--orange:#ffcb92}
+html[data-tone=dark] body{background:#0e1726;color:var(--ink)}
+html[data-tone=dark] #loglab :is(.panel,.workright,.workleft,.theory,.ctrlbox,.stat,.ptop,.graphctrl,.explain,.library,.graphdesc,dialog){background:#1b2a41;color:var(--ink);border-color:#526a87}
+html[data-tone=dark] #loglab :is(button,select,.language-switch,.logTone,.message,.pill,.questionbox,.front,.rulebox,.combo-meter,.example,.quizformula,.graphopt,.tierline,.fml,.best,.step){background:#263b56;color:#edf4ff;border-color:#6784a7}
+html[data-tone=dark] #loglab :is(.kicker,.brand,.brand span,.sub,.navtitle,h2,h3,.ptop p,.ptop small,.selectlabel,.questionbox small,.math,.fml,.loglab-tex,.step,.optionMath,.tierhint,.combo-best,.combo-main,.stat b,.stat span,.footnote,.appfooter,.ctrlrow,.legend,.theory p,.explain p,.graphquestionlabel,.tabs button small,.message,.barline,.graphdesc,.front small,.graphctrl label,dialog dt,dialog dd){color:#e1ebfa}
+html[data-tone=dark] #loglab :is(button.active,button[aria-pressed=true],button.primary,button.on,.tierdots span.now,.back,.combo-meter.hot){background:#255e96;color:white;border-color:#83c8ff}
+html[data-tone=dark] #loglab :is(button.good,.message.good,.tierdots span.past){background:#16473d;color:#a3ffde;border-color:#5bdbb2;opacity:1}
+html[data-tone=dark] #loglab :is(button.bad,.message.bad){background:#5f2d3b;color:#ffe1e8;border-color:#ff95a6;opacity:1}
+html[data-tone=dark] #loglab .warn{background:#483622;color:#ffe6b5}
+html[data-tone=dark] #loglab :is(.graphsurface,.graphchoice,.graphchoice:disabled){background:#f7faff;color:#193452}
+html[data-tone=dark] #loglab .graphchoice.good{outline:3px solid #60edbc;outline-offset:-3px}
+html[data-tone=dark] #loglab .graphchoice.bad{outline:3px solid #ff738b;outline-offset:-3px}
+html[data-tone=dark] #loglab button:focus-visible{outline-color:#ffd078}
 </style></head><body>
 <main class="app" id="loglab">
-<header class="head"><div><div class="kicker"><a class="ml-portal-link" href="https://manaty-bit.github.io/math-app-portal/" target="_blank" rel="noopener noreferrer" aria-label="MANATY LAB ポータルサイトを別タブで開く / Open MANATY LAB portal in a new tab" title="MANATY LAB ポータルサイト（別タブ）"><img class="ml-brand-symbol ml-brand-inline" src="../assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"></a>EXPONENTS × LOGARITHMS · MATH Ⅱ</div><h1 class="brand" role="button" tabindex="0" data-ml-app-home aria-label="アプリのホーム画面へ / App home" title="アプリのホーム画面へ">LOG <span>LAB</span><small style="font-size:.39em;vertical-align:middle;letter-spacing:0">v6</small></h1><div class="sub" data-en="From powers to logarithms, rules, quick answers, and graphs." data-ja="指数から対数へ、公式、瞬答、グラフまで。">指数から対数へ、公式、瞬答、グラフまで。</div></div><div aria-label="Language / 言語" class="language-switch" role="group"><button aria-pressed="true" class="active" data-lang="ja" type="button">JPN</button><button aria-pressed="false" class="" data-lang="en" type="button">ENG</button></div><div id="logLesson"></div></header>
+<header class="head"><div><div class="kicker"><a class="ml-portal-link" href="https://manaty-bit.github.io/math-app-portal/" target="_blank" rel="noopener noreferrer" aria-label="MANATY LAB ポータルサイトを別タブで開く / Open MANATY LAB portal in a new tab" title="MANATY LAB ポータルサイト（別タブ）"><img class="ml-brand-symbol ml-brand-inline" src="../assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"></a>EXPONENTS × LOGARITHMS · MATH Ⅱ</div><h1 class="brand" role="button" tabindex="0" data-ml-app-home aria-label="アプリのホーム画面へ / App home" title="アプリのホーム画面へ">LOG <span>LAB</span><small style="font-size:.39em;vertical-align:middle;letter-spacing:0">v6</small></h1><div class="sub" data-en="From powers to logarithms, rules, quick answers, and graphs." data-ja="指数から対数へ、公式、瞬答、グラフまで。">指数から対数へ、公式、瞬答、グラフまで。</div></div><div class="logView"><div aria-label="Language / 言語 / 语言" class="language-switch" role="group"><button aria-pressed="true" class="active" data-lang="ja" type="button">JPN</button><button aria-pressed="false" class="" data-lang="en" type="button">ENG</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div><div class="logTone" role="group" aria-label="表示 / Theme / 主题"><button type="button" data-tone="light" data-ja="ライト" data-en="Light">ライト</button><button type="button" data-tone="dark" data-ja="ダーク" data-en="Dark">ダーク</button></div></div><div id="logLesson"></div></header>
 <div class="navgroups"><div><div class="navtitle" data-en="01 | LEARN STEP BY STEP (LEVELS 0–4)" data-ja="01｜順番に学ぶ（LEVEL 0〜4）">01｜順番に学ぶ（LEVEL 0〜4）</div>
 <nav aria-label="学習レベル" class="tabs levels"><button class="active" data-page="p0"><b>0</b><small data-en="Powers" data-ja="累乗の値">累乗の値</small></button><button data-page="p1"><b>1</b><small data-en="Log values" data-ja="対数の値">対数の値</small></button><button data-page="p2"><b>2</b><small data-en="Rules" data-ja="公式確認">公式確認</small></button><button data-page="p3"><b>3</b><small data-en="Mixed practice" data-ja="総合計算">総合計算</small></button><button data-page="p4"><b>4</b><small data-en="60-sec sprint" data-ja="60秒勝負">60秒勝負</small></button></nav></div><div><div class="navtitle" data-en="02 | EXPLORE · DISCOVER · CHALLENGE" data-ja="02｜調べる・発見する・挑戦する">02｜調べる・発見する・挑戦する</div>
 <nav aria-label="探究メニュー" class="tabs extras"><button data-page="library">📖<small data-en="Formula guide" data-ja="公式・性質集">公式・性質集</small></button><button data-page="graph">📈<small data-en="Graph lab" data-ja="グラフ実験">グラフ実験</small></button><button data-page="g2f">🔍<small data-en="Graph → formula" data-ja="グラフ→式">グラフ→式</small></button><button data-page="f2g">🧩<small data-en="Formula → graph" data-ja="式→グラフ">式→グラフ</small></button></nav></div></div>
@@ -648,13 +674,326 @@ function setupLogLesson(){
  note.dataset.en='Teaching mode · Your 60-second best lasts only for this lesson. Reloading or exiting clears it.';
  note.textContent=T(note.dataset.ja,note.dataset.en);
 }
+const logZh={
+ "指数から対数へ、公式、瞬答、グラフまで。": "从乘方到对数，学习公式、快速计算与图像。",
+ "01｜順番に学ぶ（LEVEL 0〜4）": "01｜循序渐进（LEVEL 0–4）",
+ "累乗の値": "乘方求值",
+ "対数の値": "对数求值",
+ "公式確認": "公式练习",
+ "総合計算": "综合计算",
+ "60秒勝負": "60秒挑战",
+ "02｜調べる・発見する・挑戦する": "02｜探索、发现与挑战",
+ "公式・性質集": "公式与性质",
+ "グラフ実験": "图像实验",
+ "グラフ→式": "图像→解析式",
+ "式→グラフ": "解析式→图像",
+ "LEVEL 0｜累乗の値": "LEVEL 0｜乘方求值",
+ "正解するとカードが裏返り、同じ関係を対数で表します。": "答对后卡片翻面，用对数表示同一关系。",
+ "難易度": "难度",
+ "① 基本": "① 基础",
+ "② 負の指数・分数の底": "② 负指数与分数底数",
+ "③ 分数指数・発展": "③ 分数指数与进阶",
+ "累乗の値を答えよう！": "求幂的值！",
+ "✓ 正解！ 対数で表すと…": "✓ 正确！写成对数形式…",
+ "「底を何乗するか」を表すのが対数。": "对数表示底数要取多少次幂。",
+ "次のカード →": "下一张 →",
+ "最初から": "重新开始",
+ "LEVEL 1｜対数の値": "LEVEL 1｜对数求值",
+ "「底を何乗すると真数になる？」を即答する練習。": "快速判断底数的多少次幂等于真数。",
+ "答えは「何乗か」。": "答案就是指数。",
+ "✓ 正解！ 累乗の式に戻すと…": "✓ 正确！还原成指数形式…",
+ "指数と対数は表裏一体！": "指数与对数互为逆运算！",
+ "LEVEL 2｜公式・性質を確認": "LEVEL 2｜公式与性质",
+ "計算の前に「どのように変形できるか」を判断しよう。": "计算前，先判断怎样变形。",
+ "出題分野": "练习范围",
+ "全部": "全部",
+ "積・和の公式": "积与和",
+ "商・差の公式": "商与差",
+ "累乗の公式": "幂的对数",
+ "底の変換": "换底公式",
+ "基本性質": "基本性质",
+ "正しい式・変形を選ぼう": "选择正确的式子或变形",
+ "次の公式 →": "下一条公式 →",
+ "ヒント": "提示",
+ "LEVEL 3｜対数の総合計算": "LEVEL 3｜对数综合计算",
+ "値の計算からスタート。正解を重ねると、公式の組み合わせが必要な問題へ進みます。": "从求值开始，逐步挑战需要综合运用公式的问题。",
+ "練習する段階": "练习阶段",
+ "自動でステップアップ": "自动进阶",
+ "① 値を求める": "① 求值",
+ "② 和・差": "② 和与差",
+ "③ 累乗": "③ 幂",
+ "④ 底の変換": "④ 换底",
+ "⑤ 複合問題": "⑤ 综合题",
+ "次の問題 →": "下一题 →",
+ "LEVEL 4｜60秒タイムアタック": "LEVEL 4｜60秒挑战",
+ "LEVEL 3の問題を、段階的に難しくしながら瞬答。": "快速解答第3关的问题，难度逐步提高。",
+ "残り時間": "剩余时间",
+ "正解数": "答对题数",
+ "連続正解": "连续答对",
+ "正答率": "正确率",
+ "3連続正解目から、正解するたび＋1秒": "从连续答对第3题起，每次答对加1秒",
+ "／ 誤答 −5秒": "／ 答错减5秒",
+ "問題の段階：3・6・9・12問正解時にアップ": "答对3、6、9、12题时提升难度",
+ "⏱ 60秒スタート": "⏱ 开始60秒挑战",
+ "リセット": "重置",
+ "条件・意味・例題をまとめて確認。レベル2・3の復習に。": "一起查看条件、含义与例题。",
+ "① 対数の定義": "① 对数的定义",
+ "底を何乗すれば真数になるかを表す。": "底数的多少次幂等于真数？",
+ "② 積 → 和": "② 积 → 和",
+ "真数のかけ算は、対数の和に変わる。": "真数的积可化为对数之和。",
+ "③ 商 → 差": "③ 商 → 差",
+ "真数のわり算は、対数の差に変わる。": "真数的商可化为对数之差。",
+ "④ 累乗の公式": "④ 幂的对数",
+ "真数の指数を前に出せる。": "真数的指数可以移到对数前面。",
+ "⑤ 底の変換公式": "⑤ 换底公式",
+ "分子が真数、分母が元の底。新しい底 c は任意に選べる。": "分子是真数的对数，分母是原底数的对数。新底数 c 须为正且不等于1。",
+ "⑥ 特別な値・逆の関係": "⑥ 特殊值与逆运算",
+ "0乗すると1、1乗すると底そのもの。": "零次幂等于1，一次幂等于底数。",
+ "1 = 0　・　log": "1 = 0　・　log",
+ "⑦ 底が逆数の場合": "⑦ 底数互为倒数",
+ "底を逆数にすると、対数の符号が変わる。": "将底数换成其倒数，对数值变号。",
+ "⑧ 底の変換をつなげる": "⑧ 连续换底",
+ "間にある底がつながる。複合問題で便利。": "利用中间的底数约分，便于解综合题。",
+ "条件：": "条件：",
+ "対数の底は 0 より大きく 1 ではない数、真数は正の数。上の公式では a,c などの底は同様の条件を満たし、M,N などの真数は正です。特に、log": "对数的底数必须大于0且不等于1，真数必须为正数。以上公式中 a、c 等底数以及 M、N 等真数都须满足这些条件。特别注意，log",
+ "(M+N) は log": "(M+N) 不能写成 log",
+ "N に変形できません。": "N。",
+ "グラフ実験室": "图像实验室",
+ "底 a と指数 t を動かして、指数関数・対数関数の対応点を観察しよう。": "改变底数 a 与指数 t，观察指数函数和对数函数图像上的对应点。",
+ "指数関数": "指数函数",
+ "対数関数": "对数函数",
+ "底を変える": "改变底数",
+ "底 a": "底数 a",
+ "1を境に、増加・減少が変わる": "以1为界，函数的单调性发生变化。",
+ "指数を動かす": "改变指数",
+ "t の値": "t 的值",
+ "表示する曲線": "显示曲线",
+ "両方": "两者",
+ "指数だけ": "只看指数",
+ "対数だけ": "只看对数",
+ "対応点 P・Q": "对应点 P、Q",
+ "グラフから式を推測": "根据图像选择解析式",
+ "増加・減少、漸近線、通る点から、式を選ぼう。": "观察单调性、渐近线和经过的点。",
+ "基本（底・関数）": "基础（底数与函数）",
+ "発展（平行移動あり）": "进阶（含平移）",
+ "この曲線を表す式はどれ？": "哪个解析式对应这条曲线？",
+ "次のグラフ →": "下一幅图 →",
+ "式からグラフを推測": "根据解析式选择图像",
+ "4枚のグラフから、式に合うものを選ぼう。": "从四幅图中选出与解析式对应的图像。",
+ "この式のグラフはどれ？ すべて同じ座標範囲です。": "哪幅图与此式对应？所有图的坐标范围相同。",
+ "LOG LAB v6 · 学習用HTML・ネット接続不要・60秒の自己ベストはこの端末のブラウザに保存されます（対応時）": "LOG LAB v6 · 60秒挑战的个人最佳成绩保存在本浏览器中（若支持）。",
+ "先生モード": "教师模式",
+ "この授業の記録だけをリセットして最初から始めますか？": "只重置本次授课并重新开始吗？",
+ "授業を終了": "结束授课",
+ "授業を終了しました。このタブを閉じてください。": "授课已结束，请关闭此标签页。",
+ "秒の自己ベストはこの授業だけの記録です。再読み込みや終了で消えます。": "秒挑战最佳成绩仅限本次授课，刷新或结束后清除。",
+ "指数・対数の学習ゲーム": "指数与对数",
+ "正解": "答对",
+ "問目": "题",
+ "解き方・確認": "解题步骤",
+ "正解！": "正确！",
+ "同じ関係を反対側から表してみよう。": "换一种形式表示同一个关系。",
+ "もう一度。": "再试一次。",
+ "指数を計算しよう。": "计算幂的值。",
+ "底を何乗するとその値になる？": "底数的多少次幂等于这个值？",
+ "累乗の値を選ぼう。": "选择幂的值。",
+ "何乗すれば真数になる？": "底数的多少次幂等于真数？",
+ "真数どうしを掛けた場合は？": "真数相乘时如何变形？",
+ "真数の積は対数の和に分けられます。": "积的对数等于对数之和。",
+ "和を一つにまとめたら真数は？": "对数相加后，真数是什么？",
+ "同じ底の和は真数の積：": "同底对数相加，真数相乘：",
+ "を考える。": "。",
+ "真数の積は": "真数的积为",
+ "です。": "。",
+ "真数がわり算なら、対数は？": "真数相除时，对数如何变形？",
+ "真数の商は対数の差に分けられます。": "商的对数等于对数之差。",
+ "は？": "呢？",
+ "同じ底の差は真数の商で、": "同底对数相减，真数相除，",
+ "で割ろう。": "作除数。",
+ "真数の指数はどうできる？": "真数的指数可以移到哪里？",
+ "真数の指数を、対数の前に掛け算として出します。": "将真数的指数移到对数前作系数。",
+ "指数": "指数",
+ "を対数の前に出そう。": "移到对数前。",
+ "累乗の公式によって": "根据幂的对数公式，得到",
+ "になります。": "。",
+ "平方根は何乗？": "平方根对应几次幂？",
+ "。よって": "，所以将",
+ "を前に出します。": "移到前面。",
+ "底を": "换底为",
+ "にする": " ",
+ "分子は元の真数？それとも元の底？": "分子是原真数还是原底数的对数？",
+ "分子は真数": "分子取真数",
+ "、分母は元の底": "的对数，分母取原底数",
+ "の対数。": "的对数。",
+ "分母には元の底": "分母应取原底数",
+ "を置こう。": "。",
+ "底の変換で分母を": "换底后，分母为",
+ "にします。": "。",
+ "真ん中の「": "中间的“",
+ "」がつながる。": "”可消去。",
+ "底の変換から": "根据换底公式，",
+ "どんな底でも何乗で": "任何合法底数的多少次幂等于",
+ "になる？": "？",
+ "底の": "底数的",
+ "乗は？": "次幂是多少？",
+ "指数と対数は逆の操作。": "指数与对数互为逆运算。",
+ "乗すれば真数": "次幂可还原为真数",
+ "に戻ります。": "。",
+ "底が逆数なら符号が反転。": "底数取倒数，对数值变号。",
+ "底の変換を使えば分母": "利用换底公式，分母为",
+ "真数を掛ける。": "真数相乘。",
+ "真数を割る。": "真数相除。",
+ "真数の商は": "真数的商为",
+ "係数を真数の指数に。": "把系数移到真数的指数上。",
+ "係数": "系数",
+ "は真数の指数になる。": "成为真数的指数。",
+ "元の底は分母。": "原底数的对数在分母。",
+ "分子が真数、分母が元の底。": "分子是真数的对数，分母是原底数的对数。",
+ "乗すると": "次幂为",
+ "どの底でも": "任一合法底数的",
+ "乗は": "次幂为",
+ "乗を考えよう。": "次幂是多少？",
+ "乗は底そのもの。": "次幂是底数本身。",
+ "変形の意味を確認しよう。": "理解变形的含义。",
+ "もう一度。公式の条件や向きを見直そう。": "再试一次，注意公式的条件与变形方向。",
+ "正しい変形を選ぼう。": "选择正确的变形。",
+ "の何乗が": "的多少次幂等于",
+ "なので、答えは": "，所以答案是",
+ "負の指数を考えよう。": "考虑负指数。",
+ "、したがって": "，因此",
+ "を負の何乗？": "的多少次负幂？",
+ "なので": "，所以",
+ "より": "可得",
+ "の負の累乗を考えよう。": "的负整数次幂是多少？",
+ "平方根を考えよう。": "考虑平方根。",
+ "同じ底の和は、真数の積。": "同底对数相加，真数相乘。",
+ "同じ底の差は、真数の商。": "同底对数相减，真数相除。",
+ "真数を掛けると": "真数相乘得",
+ "商の公式を使おう。": "使用商的对数公式。",
+ "真数に": "将真数取",
+ "乗をまとめよう。": "次幂。",
+ "を前に出そう。": "移到前面。",
+ "平方根は": "平方根对应",
+ "乗。": "次幂。",
+ "前の係数を指数に。": "把系数变成指数。",
+ "にそろえよう。": "为共同底数。",
+ "にそろえる。": "为共同底数。",
+ "真ん中の": "中间的",
+ "が消える。": "可约去。",
+ "対数の積をつなげる。": "利用换底公式化简对数的乘积。",
+ "底の変換を逆に使おう。": "逆用换底公式。",
+ "商と積をまとめる。": "合并商与积。",
+ "真数を": "把真数化为",
+ "にまとめよう。": "。",
+ "底をつなげよう。": "利用换底公式连接底数。",
+ "つにまとめる。": "个对数。",
+ "真数の指数を前に出す。": "把真数的指数移到前面。",
+ "まず": "先",
+ "真数の積を求めよう。": "求真数的积。",
+ "指数の式に戻して考えよう。": "还原成指数形式。",
+ "同じ底の対数の和・差を考えよう。": "考虑同底对数的和与差。",
+ "係数と対数の値を掛ける。": "系数乘对数值。",
+ "共通の底で表してから底の変換を使う。": "先化为同底，再利用换底公式。",
+ "先に対数の値を求め、係数を掛けよう。": "先求对数值，再乘系数。",
+ "値を求める": "求值",
+ "和・差の公式": "和差公式",
+ "複合問題": "综合题",
+ "最終段階：複合問題に挑戦中": "最后阶段：综合题",
+ "あと": "再答对",
+ "問正解で、次の段階へ進みます": "题进入下一阶段",
+ "指定した段階の問題を練習中": "正在练习指定阶段",
+ "途中式を確認しよう。": "查看解题步骤。",
+ "違います。ヒントや公式集を使って、もう一度。": "不对，请参考提示或公式再试一次。",
+ "答えを選ぼう。": "请选择答案。",
+ "準備ができたらスタート！": "准备好就开始！",
+ "秒スタート": "秒开始",
+ "連続正解目から、正解のたびに＋": "连击起，每答对一题加",
+ "秒。誤答は": "秒。答错减",
+ "秒。": "秒。",
+ "問正解！": "题正确！",
+ "最大連続": "最高连击",
+ "もう一度チャレンジ": "再次挑战",
+ "記録を更新しよう！": "挑战新纪录！",
+ "自分のペースと正確さも大切。": "也要注意节奏与准确性。",
+ "答えを素早く選ぼう！": "快速选择答案！",
+ "連続正解！": "连续答对！",
+ "不正解。": "回答错误。",
+ "動かして発見！": "移动滑块，观察变化！",
+ "対応する点": "对应点",
+ "底が": "底数",
+ "より大きいので、どちらも右上がり。": "以上时两条曲线均递增。",
+ "の間なので、どちらも右下がり。": "之间时两条曲线均递减。",
+ "つのグラフは": "条曲线关于",
+ "に関して線対称！": "对称！",
+ "」を表示し、点の座標が入れ替わることを確かめよう。": "”并观察坐标交换。",
+ "。底は": "，底数为",
+ "右上がり": "递增",
+ "右下がり": "递减",
+ "水平漸近線は": "水平渐近线为",
+ "垂直漸近線は": "垂直渐近线为",
+ "右に": "向右",
+ "、上に": "，向上",
+ "だけ平行移動しています。": "平移。",
+ "候補": "选项",
+ "のグラフ": "的图像",
+ "式を選ぼう。": "请选择解析式。",
+ "グラフを選ぼう。": "请选择图像。",
+ "なぜこのグラフになるか確認しよう。": "看看图像为什么符合条件。",
+ "式：": "解析式：",
+ "違います。増加・減少、漸近線、通る点を観察しよう。": "不对。请观察单调性、渐近线与图像经过的点。",
+ "正解のたびに連続数を伸ばそう！": "继续保持连击！",
+ "学習結果": "练习结果",
+ "新しい演習を始める": "开始新练习",
+ "最終正答率": "最终正确率",
+ "自力正答率": "独立正确率",
+ "自力・ヒント・再挑戦": "独立答对・提示后答对・重试答对",
+ "正答数": "答对题数",
+ "演習問題数": "练习题数",
+ "誤答経験": "曾答错",
+ "未完了": "未完成",
+ "最高コンボ": "最高连击",
+ "学習を終える": "结束练习",
+ "秒": "秒",
+ "ライト": "浅色",
+ "ダーク": "深色",
+ "先生モード · 60秒の自己ベストはこの授業だけの記録です。再読み込みや終了で消えます。": "教师模式 · 60秒挑战的最佳成绩仅限本次授课。刷新或退出后清除。",
+ "底が1より大きいので、どちらも右上がり。": "底数大于1，两个函数均递增。",
+ "底が0と1の間なので、どちらも右下がり。": "底数在0与1之间，两个函数均递减。",
+ "2つのグラフは y=x に関して線対称！": "两条曲线关于直线 y=x 对称！",
+ "「y = x」を表示し、点の座標が入れ替わることを確かめよう。": "显示 y = x，观察对应点的横纵坐标如何交换。",
+ "3連続正解目から、正解のたびに＋1秒。誤答は−5秒。": "从连续答对第3题起，每答对一题加1秒，答错减5秒。",
+ "どんな底でも何乗で1になる？": "任何合法底数的多少次幂等于1？",
+ "底の1乗は？": "底数的一次幂是多少？",
+ "底の0乗は？": "底数的零次幂是多少？",
+ "2の何乗が8？": "2的多少次幂等于8？",
+ "1/2を負の何乗？": "1/2的多少次负幂等于8？",
+ "乗": "次幂",
+ "問": "题"
+};
+const logTerms=new RegExp(Object.keys(logZh).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+function chinese(s){
+ if(typeof s!=='string')return s;
+ return logZh[s]??s.replace(/正解 (\d+) \/ (\d+)問目/g,'答对 $1 题 · 第 $2 题').replace(logTerms,k=>logZh[k]);
+}
+const viewKey='loglab.v6.view';
+let prefs={};
+if(!logTeaching)try{prefs=JSON.parse(localStorage.getItem(viewKey))||{}}catch{}
+let dark=prefs.dark===true;
+function saveView(){
+ if(!logTeaching)try{localStorage.setItem(viewKey,JSON.stringify({locale,dark}))}catch{}
+}
+function paintTone(){
+ document.documentElement.dataset.tone=dark?'dark':'light';
+ document.querySelector('meta[name="theme-color"]').content=dark?'#101a2b':'#1d3468';
+ for(const b of $$('.logTone button'))b.setAttribute('aria-pressed',String(b.dataset.tone===(dark?'dark':'light')));
+}
 let locale='ja';
-const T=(ja,en)=>locale==='en'?en:ja;
+const T=(ja,en)=>locale==='en'?en:locale==='zh'?chinese(ja):ja;
 function updateStatic(){
-  document.documentElement.lang=locale;
-  $$("[data-ja][data-en]").forEach(e=>{e.textContent=e.getAttribute('data-'+locale)});
+  document.documentElement.lang=locale==='zh'?'zh-CN':locale;
+  $$("[data-ja][data-en]").forEach(e=>{e.textContent=T(e.dataset.ja,e.dataset.en)});
   $$('.language-switch button').forEach(b=>{const active=b.dataset.lang===locale;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false')});
-  document.title=locale==='en'?'LOG LAB v6 | Exponents & Logarithms':'LOG LAB v6｜指数・対数の学習ゲーム';
+  document.title=locale==='zh'?'LOG LAB v6｜指数与对数':locale==='en'?'LOG LAB v6 | Exponents & Logarithms':'LOG LAB v6｜指数・対数の学習ゲーム';
 }
 const scoreText=(good,seen)=>T(`正解 ${good} / ${seen}問目`,`Correct ${good} · Question ${seen}`);
 const correctText=good=>T(`正解 ${good}`,`Correct ${good}`);
@@ -671,7 +1010,7 @@ const log=(b,v)=>`log<sub>${frac(b)}</sub>${v[1]===1?frac(v):`(${frac(v)})`}`;
 const pop=(a)=>a[Math.floor(Math.random()*a.length)];
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[j],a[i]]=[a[i],a[j]]}return a}
 function message(id,str,cls=''){let e=$(id);e.innerHTML=str;e.className='message'+(cls?' '+cls:'')}
-function renderSteps(id,lines){let e=$(id);e.innerHTML='<h3>'+T('解き方・確認','Solution & explanation')+'</h3>'+lines.map(s=>'<div class="step">'+s+'</div>').join('');e.hidden=false}
+function renderSteps(id,lines){if(locale==='zh')lines=lines.map(chinese);let e=$(id);e.innerHTML='<h3>'+T('解き方・確認','Solution & explanation')+'</h3>'+lines.map(s=>'<div class="step">'+s+'</div>').join('');e.hidden=false}
 function numericChoices(right,candidates){let items=[right];for(let x of candidates){if(items.length===4)break;if(!items.some(y=>eq(y,x)))items.push(x)}for(let x of [R(0),R(1),R(-1),R(2),R(3),R(4),R(5),R(-2),R(1,2),R(3,2),R(2,3)]){if(items.length===4)break;if(!items.some(y=>eq(y,x)))items.push(x)}return shuffle(items)}
 function distractors(right,extras=[]){let n=right[0],d=right[1];return numericChoices(right,[...shuffle(extras.filter(Boolean)),...shuffle([R(n+d,d),R(n-d,d),R(n+2*d,d),R(n-2*d,d),R(-n,d),R(2*n,d),R(n,2*d)])])}
 function putNumeric(id,right,extras,onPick){const opts=distractors(right,extras);$(id).innerHTML=opts.map((v,i)=>`<button data-idx="${i}">${frac(v)}</button>`).join('');$$(id+' button').forEach((btn,i)=>btn.onclick=()=>onPick(opts[i],btn,opts))}
@@ -836,8 +1175,8 @@ for(const a of [2,3,4,5,7,10]){
 for(const f of formulaBank){f.q=stripLogInt(f.q);f.opts=f.opts.map(stripLogInt)}
 let formula={seen:0,good:0,deck:[],q:null,locked:false};
 function formulaSteps(f){const lhs=f.q.replace(/\s*=\s*\?[^]*$/,'');return [lhs+' = '+f.opts[0],locale==='en'?f.whyEn:f.why]}
-function nextFormula(){comboStart('2');formula.locked=false;$('#next2').hidden=true;$('#exp2').hidden=true;const subset=formulaBank.filter(x=>$('#filter2').value==='all'||x.cat===$('#filter2').value);if(!formula.deck.length)formula.deck=shuffle(subset);formula.q=formula.deck.pop();formula.seen++;$('#q2').innerHTML=locale==='en'?formula.q.q.replace('（底をcにする）','(using base c)').replace('（底を2に）','(using base 2)').replace('（底を10に）','(using base 10)'):formula.q.q;$('#count2').textContent=scoreText(formula.good,formula.seen);const order=shuffle([0,1,2,3]);$('#opts2').innerHTML=order.map((idx,i)=>`<button data-opt="${idx}">${formula.q.opts[idx]}</button>`).join('');$$('#opts2 button').forEach(b=>b.onclick=()=>{if(formula.locked||b.disabled)return;if(+b.dataset.opt===0){formula.locked=true;formula.good++;comboHit('2');$$('#opts2 button').forEach(el=>{el.disabled=true;if(+el.dataset.opt===0)el.classList.add('good')});$('#count2').textContent=scoreText(formula.good,formula.seen);message('#msg2',T('✓ 正解！ 変形の意味を確認しよう。','✓ Correct! Review why the transformation works.'),'good');renderSteps('#exp2',formulaSteps(formula.q));$('#next2').hidden=false}else{comboMiss('2');b.classList.add('bad');b.disabled=true;message('#msg2',T('もう一度。公式の条件や向きを見直そう。','Try again. Check the conditions and direction of the rule.'),'bad')}});message('#msg2',T('正しい変形を選ぼう。','Choose the valid transformation.'))}
-function resetFormula(){comboReset('2');formula={seen:0,good:0,deck:[],q:null,locked:false};nextFormula()}$('#next2').onclick=nextFormula;$('#reset2').onclick=resetFormula;$('#filter2').onchange=resetFormula;$('#hint2').onclick=()=>{recordPractice('2','hint');message('#msg2','💡 '+(locale==='en'?formula.q.hintEn:formula.q.hint))};resetFormula();
+function nextFormula(){comboStart('2');formula.locked=false;$('#next2').hidden=true;$('#exp2').hidden=true;const subset=formulaBank.filter(x=>$('#filter2').value==='all'||x.cat===$('#filter2').value);if(!formula.deck.length)formula.deck=shuffle(subset);formula.q=formula.deck.pop();formula.seen++;$('#q2').innerHTML=locale==='en'?formula.q.q.replace('（底をcにする）','(using base c)').replace('（底を2に）','(using base 2)').replace('（底を10に）','(using base 10)'):T(formula.q.q,formula.q.q);$('#count2').textContent=scoreText(formula.good,formula.seen);const order=shuffle([0,1,2,3]);$('#opts2').innerHTML=order.map((idx,i)=>`<button data-opt="${idx}">${formula.q.opts[idx]}</button>`).join('');$$('#opts2 button').forEach(b=>b.onclick=()=>{if(formula.locked||b.disabled)return;if(+b.dataset.opt===0){formula.locked=true;formula.good++;comboHit('2');$$('#opts2 button').forEach(el=>{el.disabled=true;if(+el.dataset.opt===0)el.classList.add('good')});$('#count2').textContent=scoreText(formula.good,formula.seen);message('#msg2',T('✓ 正解！ 変形の意味を確認しよう。','✓ Correct! Review why the transformation works.'),'good');renderSteps('#exp2',formulaSteps(formula.q));$('#next2').hidden=false}else{comboMiss('2');b.classList.add('bad');b.disabled=true;message('#msg2',T('もう一度。公式の条件や向きを見直そう。','Try again. Check the conditions and direction of the rule.'),'bad')}});message('#msg2',T('正しい変形を選ぼう。','Choose the valid transformation.'))}
+function resetFormula(){comboReset('2');formula={seen:0,good:0,deck:[],q:null,locked:false};nextFormula()}$('#next2').onclick=nextFormula;$('#reset2').onclick=resetFormula;$('#filter2').onchange=resetFormula;$('#hint2').onclick=()=>{recordPractice('2','hint');message('#msg2','💡 '+(locale==='en'?formula.q.hintEn:T(formula.q.hint,formula.q.hintEn)))};resetFormula();
 // Level 3 bank. Answers are exact rational numbers. Tier progression is based on correct answers.
 const L=(b,x)=>stripLogInt(`log<sub>${b}</sub>${x}`);
 function Q(t,html,ans,hint,steps,tag){return{tier:t,html,ans:R(...ans),hint,steps,tag:tag||['VALUE','SUM / DIFFERENCE','POWER RULE','CHANGE OF BASE','MIXED'][t]}}
@@ -924,7 +1263,7 @@ function practiceWrong(p){
 
 const tierNames=['① 値を求める','② 和・差の公式','③ 累乗の公式','④ 底の変換','⑤ 複合問題'];
 const tierNamesEn=['① Evaluate','② Sum / difference','③ Power rule','④ Change of base','⑤ Combined rules'];
-const tierName=i=>(locale==='en'?tierNamesEn:tierNames)[i];
+const tierName=i=>T(tierNames[i],tierNamesEn[i]);
 let practice={good:0,seen:0,decks:{},q:null,locked:false};
 const autoTier=good=>Math.min(4,Math.floor(good/4));
 function drawTier(t,id){$(id).innerHTML=tierNames.map((s,i)=>`<span class="${i<t?'past':i===t?'now':''}">${i+1}</span>`).join('')}
@@ -933,7 +1272,7 @@ function practiceTier(){return $('#phase3').value==='auto'?autoTier(practice.goo
 function nextPractice(){comboStart('3');practice.locked=false;$('#next3').hidden=true;$('#exp3').hidden=true;const t=practiceTier();practice.q=getProblem(t,practice.decks);practice.seen++;$('#q3').innerHTML=practice.q.html;$('#qtype3').textContent=`STEP ${t+1} · ${practice.q.tag}`;$('#count3').textContent=scoreText(practice.good,practice.seen);$('#tiername3').textContent=tierName(t);drawTier(t,'#tierdots3');$('#tierhint3').textContent=$('#phase3').value==='auto'?(t===4?T('最終段階：複合問題に挑戦中','Final stage: combined rules') : T(`あと${4-practice.good%4}問正解で、次の段階へ進みます`,`${4-practice.good%4} more correct to unlock the next stage`)):T('指定した段階の問題を練習中','Practicing the selected stage');
 putNumeric('#opts3',practice.q.ans,practiceWrong(practice.q),(choice,button)=>{if(practice.locked||button.disabled)return;if(eq(choice,practice.q.ans)){practice.locked=true;practice.good++;comboHit('3');button.classList.add('good');$$('#opts3 button').forEach(b=>b.disabled=true);message('#msg3',T('✓ 正解！ 途中式を確認しよう。','✓ Correct! Review the steps.'),'good');renderSteps('#exp3',locale==='en'?practice.q.stepsEn:practice.q.steps);$('#next3').hidden=false;$('#count3').textContent=scoreText(practice.good,practice.seen);}else{comboMiss('3');button.disabled=true;button.classList.add('bad');message('#msg3',T('違います。ヒントや公式集を使って、もう一度。','Not quite. Use the hint or formula guide and try again.'),'bad')}});
 message('#msg3',T('答えを選ぼう。','Choose the correct value.'))}
-function resetPractice(){comboReset('3');practice={good:0,seen:0,decks:{},q:null,locked:false};nextPractice()}$('#next3').onclick=nextPractice;$('#hint3').onclick=()=>{recordPractice('3','hint');message('#msg3','💡 '+(locale==='en'?practice.q.hintEn:practice.q.hint))};$('#reset3').onclick=resetPractice;$('#phase3').onchange=resetPractice;resetPractice();
+function resetPractice(){comboReset('3');practice={good:0,seen:0,decks:{},q:null,locked:false};nextPractice()}$('#next3').onclick=nextPractice;$('#hint3').onclick=()=>{recordPractice('3','hint');message('#msg3','💡 '+(locale==='en'?practice.q.hintEn:T(practice.q.hint,practice.q.hintEn)))};$('#reset3').onclick=resetPractice;$('#phase3').onchange=resetPractice;resetPractice();
 // Level 4: on each correct answer from the THIRD consecutive hit onwards, add exactly 1 sec.
 let speed={playing:false,locked:false,timeEnd:0,timer:null,delay:null,good:0,total:0,streak:0,maxStreak:0,decks:{},q:null,best:0};
 if(!logTeaching)try{speed.best=Number(localStorage.getItem('loglab_v3_best'))||0}catch(e){}
@@ -941,7 +1280,8 @@ const speedTier=good=>good>=12?4:good>=9?3:good>=6?2:good>=3?1:0;
 function clearSpeed(){if(speed.timer)clearInterval(speed.timer);if(speed.delay)clearTimeout(speed.delay);speed.timer=null;speed.delay=null}
 function updateSpeed(){let seconds=speed.playing?Math.max(0,(speed.timeEnd-performance.now())/1000):60;$('#time4').textContent=seconds.toFixed(1);$('#score4').textContent=speed.good;$('#combo4').textContent=speed.streak;$('#rate4').textContent=speed.total?Math.round(100*speed.good/speed.total)+'%':'—';$('#track4').style.width=Math.min(100,seconds/60*100)+'%';$('#best4').textContent='BEST '+(speed.best||'—');$('#phase4').textContent=tierName(speedTier(speed.good))}
 function resetSpeed(){clearSpeed();speed.playing=false;speed.locked=false;speed.good=0;speed.total=0;speed.streak=0;speed.maxStreak=0;speed.decks={};$('#qtag4').textContent='READY?';$('#q4').innerHTML='log<sub>2</sub>32 = ?';$('#caption4').textContent=T('準備ができたらスタート！','Press Start when you are ready!');$('#opts4').innerHTML='';$('#start4').hidden=false;$('#start4').textContent=T('⏱ 60秒スタート','⏱ Start 60 seconds');message('#msg4',T('3連続正解目から、正解のたびに＋1秒。誤答は−5秒。','From your 3rd consecutive correct answer: +1 second each. Wrong answer: −5 seconds.'));updateSpeed()}
-function finishSpeed(){if(!speed.playing)return;speed.playing=false;clearSpeed();speed.best=Math.max(speed.best,speed.good);if(!logTeaching)try{localStorage.setItem('loglab_v3_best',String(speed.best))}catch(e){}$('#qtag4').textContent='TIME UP!';$('#q4').innerHTML=`${speed.good}<span style="font-size:.48em"> ${T('問正解！','correct!')}</span>`;$('#caption4').textContent=`${T('正答率','Accuracy')} ${speed.total?Math.round(100*speed.good/speed.total):0}% / ${T('最大連続','Best streak')} ${speed.maxStreak}`;$('#opts4').innerHTML='';$('#start4').hidden=false;$('#start4').textContent=T('もう一度チャレンジ','Try again');message('#msg4',T('記録を更新しよう！ 自分のペースと正確さも大切。','Aim for a new record! Accuracy matters too.'),'good');$('#time4').textContent='0.0';$('#track4').style.width='0%';$('#best4').textContent='BEST '+speed.best}
+function finishSpeed(){if(!speed.playing)return;speed.playing=false;clearSpeed();speed.best=Math.max(speed.best,speed.good);if(!logTeaching)try{localStorage.setItem('loglab_v3_best',String(speed.best))}catch(e){}showSpeedResult()}
+function showSpeedResult(){$('#qtag4').textContent='TIME UP!';$('#q4').innerHTML=`${speed.good}<span style="font-size:.48em"> ${T('問正解！','correct!')}</span>`;$('#caption4').textContent=`${T('正答率','Accuracy')} ${speed.total?Math.round(100*speed.good/speed.total):0}% / ${T('最大連続','Best streak')} ${speed.maxStreak}`;$('#opts4').innerHTML='';$('#start4').hidden=false;$('#start4').textContent=T('もう一度チャレンジ','Try again');message('#msg4',T('記録を更新しよう！ 自分のペースと正確さも大切。','Aim for a new record! Accuracy matters too.'),'good');$('#time4').textContent='0.0';$('#track4').style.width='0%';$('#best4').textContent='BEST '+speed.best}
 function nextSpeed(){if(!speed.playing)return;speed.locked=false;const t=speedTier(speed.good);speed.q=getProblem(t,speed.decks);$('#qtag4').textContent=`STEP ${t+1} · QUICK ANSWER`;$('#q4').innerHTML=speed.q.html;$('#caption4').textContent=T('答えを素早く選ぼう！','Choose the answer quickly!');updateSpeed();putNumeric('#opts4',speed.q.ans,practiceWrong(speed.q),(v,b)=>{if(!speed.playing||speed.locked||b.disabled)return;if(performance.now()>=speed.timeEnd){finishSpeed();return}speed.locked=true;speed.total++;$$('#opts4 button').forEach(x=>x.disabled=true);if(eq(v,speed.q.ans)){speed.good++;speed.streak++;speed.maxStreak=Math.max(speed.maxStreak,speed.streak);b.classList.add('good');if(speed.streak>=3){speed.timeEnd+=1000;message('#msg4',`✓ ${speed.streak} ${T('連続正解！','in a row!')} +1 ${T('秒','sec')}`,'good')}else message('#msg4',T('✓ 正解！','✓ Correct!'),'good')}else{speed.streak=0;speed.timeEnd-=5000;b.classList.add('bad');message('#msg4',T('✕ 不正解。−5秒','✕ Incorrect. −5 seconds'),'bad')}updateSpeed();if(performance.now()>=speed.timeEnd){finishSpeed();return}speed.delay=setTimeout(()=>{speed.delay=null;nextSpeed()},eq(v,speed.q.ans)?170:350)})}
 function startSpeed(){resetSpeed();speed.playing=true;speed.timeEnd=performance.now()+60000;$('#start4').hidden=true;nextSpeed();speed.timer=setInterval(()=>{if(!speed.playing)return;if(performance.now()>=speed.timeEnd)finishSpeed();else updateSpeed()},80)}
 $('#start4').onclick=startSpeed;$('#reset4').onclick=resetSpeed;resetSpeed();
@@ -1033,6 +1373,7 @@ for(const kind of ['exp','log'])for(const a of [2,3,4,.5,1/3]){
 const qGraph={g2f:{score:0,turn:0,seen:[],opts:null,answer:null,locked:false},f2g:{score:0,turn:0,seen:[],opts:null,answer:null,locked:false}};
 const keySpec=s=>[s.kind,s.a,s.h,s.k].join('/');
 function explainCurve(s){const base=s.a===.5?frac([1,2]):s.a===1/3?frac([1,3]):s.a;
+ if(locale==='zh')return (s.kind==='exp'?'指数函数':'对数函数')+'，底数为 '+base+'，'+(s.a>1?'递增':'递减')+'。'+(s.kind==='exp'?'水平渐近线 y = '+s.k:'垂直渐近线 x = '+s.h)+'。'+(s.h||s.k?'平移向量为 ('+s.h+', '+s.k+')。':'');
  if(locale==='en')return `${s.kind==='exp'?'Exponential':'Logarithmic'} function; base ${base}; ${s.a>1?'increasing':'decreasing'}. ${s.kind==='exp'?`Horizontal asymptote: y = ${s.k}.`:`Vertical asymptote: x = ${s.h}.`}${s.h||s.k?` Translated ${s.h} units right and ${s.k} units up.`:''}`;
  return `${s.kind==='exp'?'指数関数':'対数関数'}。底は ${base}、${s.a>1?'右上がり':'右下がり'}。${s.kind==='exp'?`水平漸近線は y=${s.k}。`:`垂直漸近線は x=${s.h}。`}${s.h||s.k?`右に ${s.h}、上に ${s.k} だけ平行移動しています。`:''}`;
 }
@@ -1052,6 +1393,7 @@ $$('.tabs button').forEach(b=>b.onclick=()=>{let page=b.dataset.page;if(!page)re
 
 function switchLanguage(to){
   if(to===locale)return;
+  const hinted=[2,3].filter(i=>$('#msg'+i).textContent.includes('💡'));
   locale=to;
   updateStatic();
   [0,1].forEach(i=>{
@@ -1061,7 +1403,7 @@ function switchLanguage(to){
   });
   if(formula.q){
     $('#count2').textContent=scoreText(formula.good,formula.seen);
-    $('#q2').innerHTML=locale==='en'?formula.q.q.replace('（底をcにする）','(using base c)').replace('（底を2に）','(using base 2)').replace('（底を10に）','(using base 10)'):formula.q.q;
+    $('#q2').innerHTML=locale==='en'?formula.q.q.replace('（底をcにする）','(using base c)').replace('（底を2に）','(using base 2)').replace('（底を10に）','(using base 10)'):T(formula.q.q,formula.q.q);
     message('#msg2',formula.locked?T('✓ 正解！ 変形の意味を確認しよう。','✓ Correct! Review why the transformation works.'):T('正しい変形を選ぼう。','Choose the valid transformation.'),formula.locked?'good':'');
     if(formula.locked)renderSteps('#exp2',formulaSteps(formula.q));
   }
@@ -1073,11 +1415,12 @@ function switchLanguage(to){
     message('#msg3',practice.locked?T('✓ 正解！ 途中式を確認しよう。','✓ Correct! Review the steps.'):T('答えを選ぼう。','Choose the correct value.'),practice.locked?'good':'');
     if(practice.locked)renderSteps('#exp3',locale==='en'?practice.q.stepsEn:practice.q.steps);
   }
+  for(const i of hinted){const obj=i===2?formula:practice;if(!obj.locked)message('#msg'+i,'💡 '+T(obj.q.hint,obj.q.hintEn))}
   updateSpeed();
   if(speed.playing){
     $('#caption4').textContent=T('答えを素早く選ぼう！','Choose the answer quickly!');
     message('#msg4',T('正解のたびに連続数を伸ばそう！','Keep your streak going!'));
-  }else{
+  }else if($('#qtag4').textContent==='TIME UP!'){showSpeedResult()}else{
     $('#caption4').textContent=T('準備ができたらスタート！','Press Start when you are ready!');
     $('#start4').textContent=T('⏱ 60秒スタート','⏱ Start 60 seconds');
     message('#msg4',T('3連続正解目から、正解のたびに＋1秒。誤答は−5秒。','From your 3rd consecutive correct answer: +1 second each. Wrong answer: −5 seconds.'));
@@ -1145,9 +1488,11 @@ for(const key of ['0','1','2','3']){
  button.onclick=()=>showPracticeResult(key);
  $('#reset'+key).after(button);
 }
-$$('.language-switch button').forEach(b=>b.onclick=()=>switchLanguage(b.dataset.lang));
+$$('.language-switch button').forEach(b=>b.onclick=()=>{switchLanguage(b.dataset.lang);saveView()});
+$$('.logTone button').forEach(b=>b.onclick=()=>{dark=b.dataset.tone==='dark';paintTone();saveView()});
 setupLogLesson();
-updateStatic();
+paintTone();
+if(['en','zh'].includes(prefs.locale))switchLanguage(prefs.locale);else updateStatic();
 
 })();
 </script>

@@ -1,3 +1,4 @@
+async function clickPage(page,selector){if(!await page.locator(selector).isVisible())await page.locator('#focusMenu').click();await page.locator(selector).click()}
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');
@@ -42,7 +43,7 @@ window.logQA={powers,formulaBank,problems,R,curveValue,practiceRuns,speed,practi
   assert.equal(valid.exact,valid.rows);
   assert.deepEqual(valid.negative,[-3,1]);
   assert.ok(valid.baseChange>0&&valid.domain&&valid.decreasing);
-  await page.locator('[data-page=p3]').click();
+  await clickPage(page,'[data-page=p3]');
   const state=()=>page.evaluate(()=>window.logQA.practiceRuns['3'].session.snapshot());
   const answer=async correct=>{
    const options=await page.locator('#opts3 button').evaluateAll(els=>els.map(el=>{
@@ -63,8 +64,8 @@ window.logQA={powers,formulaBank,problems,R,curveValue,practiceRuns,speed,practi
   await answer(false);assert.equal((await state()).combo,0);
   await answer(true);assert.equal((await state()).retryCorrect,1);
   await page.locator('#next3').click();
-  await page.locator('[data-page=library]').click();
-  await page.locator('[data-page=p3]').click();
+  await clickPage(page,'[data-page=library]');
+  await clickPage(page,'[data-page=p3]');
   await answer(true);assert.equal((await state()).hintCorrect,2);
   assert.equal((await state()).selfCorrect,1);
   assert.equal((await state()).problems,4);
@@ -78,10 +79,10 @@ window.logQA={powers,formulaBank,problems,R,curveValue,practiceRuns,speed,practi
   await page.locator('[data-lang=en]').click();
   await page.locator('#logSettingsLabel').click();
   assert.equal(await page.locator('[data-practice-end="3"]').textContent(),'Finish practice');
-  await page.locator('[data-page=graph]').click();
+  await clickPage(page,'[data-page=graph]');
   assert.ok(await page.locator('#graph svg').count()>0);
   await page.clock.install();
-  await page.locator('[data-page=p4]').click();
+  await clickPage(page,'[data-page=p4]');
   await page.locator('#start4').click();
   const originalEnd=await page.evaluate(()=>window.logQA.speed.timeEnd);
   const speedAnswer=async ok=>{

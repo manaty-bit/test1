@@ -1,3 +1,4 @@
+async function tapPage(page,selector){if(!await page.locator(selector).isVisible())await page.locator('#focusMenu').click();await page.tap(selector)}
 async function setting(p,fn){await p.locator('#logSettingsLabel').click();try{return await fn()}finally{await p.locator('#logSettingsLabel').click()}}
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
@@ -44,19 +45,19 @@ async function test(engine){
   for(const width of [320,1366]){
    await p.setViewportSize({width,height:768});
    for(const id of ['p0','p1','p2','p3','p4','library','graph','g2f','f2g']){
-    await p.tap('[data-page='+id+']');
+    await tapPage(p,'[data-page='+id+']');
     const issues=await p.evaluate(()=>[document.documentElement.scrollWidth>innerWidth+1,document.body.innerText.split('\\n').filter(x=>/[ぁ-んァ-ヶ]/.test(x)).slice(0,5)]);
     assert.deepEqual(issues,[false,[]],JSON.stringify([width,id,issues]));
     if(engine===chromium)await p.screenshot({path:'log-zh-'+width+'-'+id+'.png',fullPage:true});
    }
   }
-  await p.tap('[data-page=p4]');await p.tap('#start4');
+  await tapPage(p,'[data-page=p4]');await p.tap('#start4');
   await p.evaluate(()=>{window.endTime=speed.timeEnd;window.item=speed.q});
   await setting(p,()=>p.tap('[data-lang=en]'));await setting(p,()=>p.tap('button[data-tone=light]'));
   assert.ok(await p.evaluate(()=>speed.playing&&item===speed.q&&speed.timeEnd===endTime));
   await p.evaluate(()=>finishSpeed());await setting(p,()=>p.tap('[data-lang=zh]'));
   assert.equal(await p.textContent('#qtag4'),'TIME UP!');
-  await p.tap('[data-page=p3]');
+  await tapPage(p,'[data-page=p3]');
   await p.evaluate(()=>{window.original=practice.q;document.querySelector('#hint3').click()});
   await setting(p,()=>p.tap('[data-lang=en]'));await setting(p,()=>p.tap('button[data-tone=dark]'));
   assert.ok((await p.textContent('#msg3')).includes('💡'));
@@ -80,7 +81,7 @@ async function test(engine){
     if(width===320||width===1366)await t.screenshot({path:'log-'+engine.name()+width+lang+'.png'});
    }
   }
-  await t.tap('[data-page=p3]');
+  await tapPage(t,'[data-page=p3]');
   assert.deepEqual(await t.evaluate(()=>{
    resetPractice();
    const tmp=document.createElement('div');tmp.innerHTML=frac(practice.q.ans);
@@ -90,7 +91,7 @@ async function test(engine){
    const s=practiceRuns['3'].session.snapshot();
    return [s.problems,s.retryCorrect,s.combo]
   }),[1,1,0]);
-  await t.tap('[data-page=p4]');
+  await tapPage(t,'[data-page=p4]');
   const play=page=>page.evaluate(()=>{
    startSpeed();
    const tmp=document.createElement('div');tmp.innerHTML=frac(speed.q.ans);
@@ -105,11 +106,11 @@ async function test(engine){
   await Promise.all([t.waitForEvent('close'),t.tap('#logEnd').catch(e=>{if(!t.isClosed()||!e.message.includes('closed'))throw e})]);
   assert.deepEqual(await snapshot(),before);
   await p.evaluate(()=>localStorage.removeItem('loglab_v3_best'));await p.reload();
-  await p.tap('[data-page=p4]');assert.deepEqual(await play(p),[1,1]);await p.reload();
+  await tapPage(p,'[data-page=p4]');assert.deepEqual(await play(p),[1,1]);await p.reload();
   assert.equal(await p.evaluate(()=>speed.best),1);assert.deepEqual(errors,[]);
   const rows=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('manaty.log.awards.v1')||'[]'));
   const close=async()=>{await p.keyboard.press('Escape');await p.waitForSelector('#awardDialog',{state:'hidden'})};
-  await p.tap('[data-page=p3]');await p.tap('#awardStart');await p.tap('.graphCheck');await p.tap('[data-right=true]');await close();
+  await tapPage(p,'[data-page=p3]');await p.tap('#awardStart');await p.tap('.graphCheck');await p.tap('[data-right=true]');await close();
   await p.tap('#awardStart');await p.tap('.plan.values');await p.tap('[data-right=true]');await close();
   assert.deepEqual(await rows(),[]);
   for(const [id,n,lang,tier] of [['values',6,'ja','GOLD'],['rules',8,'en','SILVER'],['final',12,'ja','GOLD'],['values',6,'zh','SILVER'],['final',12,'zh','GOLD'],['values',6,'en','GOLD'],['final',12,'ja','SILVER'],['final',12,'en','SILVER']]){
@@ -148,7 +149,7 @@ async function test(engine){
    assert.deepEqual((await rows())[0],r);
    await close();
   }
-  const saved=await rows();await p.reload();await p.tap('[data-page=p3]');await p.tap('#awardStart');await p.tap('.history');
+  const saved=await rows();await p.reload();await tapPage(p,'[data-page=p3]');await p.tap('#awardStart');await p.tap('.history');
   await p.locator('.award-list button').first().click();assert.equal(await p.inputValue('#awardName'),'');
   await p.fill('#awardName','New Name');await p.waitForSelector('#awardDialog img:not([hidden])');
   assert.deepEqual(await rows(),saved);await p.tap('.awardChoose');await p.waitForSelector('.plan.final');await close();

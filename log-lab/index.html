@@ -1771,4 +1771,46 @@ header.head.compact-log-head h1.brand{font-size:clamp(20px,5vw,32px);margin:0;li
 .compact-log-head #logLesson{grid-column:1/-1}
 .compact-log-head #logLesson[hidden]{display:none}
 html[data-tone=dark] #logSettings summary,html[data-tone=dark] #logSettingsPanel{background:#29384e;color:#f1f5ff;border-color:#7589a9}
-</style><script>(()=>{const settings=document.getElementById('logSettings');document.addEventListener('click',e=>{if(settings.open&&!e.composedPath().includes(settings))settings.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&settings.open){settings.open=false;document.getElementById('logSettingsLabel').focus();e.preventDefault()}})})();</script></body></html>
+</style><script>(()=>{const settings=document.getElementById('logSettings');document.addEventListener('click',e=>{if(settings.open&&!e.composedPath().includes(settings))settings.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&settings.open){settings.open=false;document.getElementById('logSettingsLabel').focus();e.preventDefault()}})})();</script><script>(() => {
+'use strict';
+const q=s=>document.querySelector(s), id=s=>document.getElementById(s);
+const header=q("header.compact-log-head");
+if(!header)return;
+const words=()=>document.documentElement.lang.startsWith('ja')?['学習メニュー','閉じる','ヘッダーを表示','ヘッダーを隠す','難易度'] : document.documentElement.lang.startsWith('zh')?['学习菜单','关闭','显示标题栏','隐藏标题栏','难度']:['Learning menu','Close','Show header','Hide header','Difficulty'];
+const icon=p=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
+const button=(i)=>{const b=document.createElement('button');b.type='button';b.id=i;return b};
+const bar=document.createElement('div');bar.id='focusBar';header.after(bar);
+const toggle=button('focusHeader');header.id=header.id||'focusAppHeader';toggle.setAttribute('aria-controls',header.id);bar.append(toggle);
+const st=document.createElement('style');st.textContent=`
+#focusAppHeader[hidden]{display:none!important}
+#focusBar{display:flex;align-items:center;gap:6px;min-width:0;margin:4px 0 8px}
+#focusBar button,#focusClose,#focusLevel{min-width:44px;min-height:44px;border-radius:9px;box-shadow:none}
+#focusMenu{display:flex;align-items:center;gap:8px;text-align:left;flex:1;min-width:0;padding:6px 10px;font-size:.82rem}
+#focusMenu span{min-width:0;overflow-wrap:anywhere}
+#focusMenu svg,#focusHeader svg,#focusClose svg{flex:none}
+#focusHeader,#focusClose{display:grid;place-items:center;margin-left:auto;padding:8px}
+#focusDrawer{box-sizing:border-box;position:fixed;inset:0 auto 0 0;margin:0;width:min(350px,90vw);max-width:none;height:100dvh;max-height:100dvh;padding:12px;border:0;border-right:1px solid #8093a8;border-radius:0;background:#fbfaf6;color:#182e39;overflow:auto;overscroll-behavior:contain}
+#focusDrawer::backdrop{background:rgba(5,15,27,.55)}
+#focusDrawerHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+html:is([data-tone=dark],[data-appearance=dark],[data-theme=dark],[data-mode=dark]) #focusDrawer,body:is(.dark,[data-theme=dark],[data-tone=dark],[data-appearance=dark]) #focusDrawer{background:#202d3d;color:#eef4fb}
+`+"#focusNavigation[hidden]{display:none!important}#focusDrawer #focusNavigation{width:100%;margin:0;min-width:0;max-width:none}#focusDrawer #focusNavigation button{min-height:44px}#focusDrawer #focusNavigation .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#focusDrawer #focusNavigation .tabs button{min-width:0;white-space:normal}#focusDrawer #focusNavigation .tabs button small{white-space:normal}#focusDrawer #focusNavigation{background:transparent;color:inherit}#focusDrawer #focusNavigation .navtitle{white-space:normal}#focusDrawer #focusNavigation .stage{width:100%}#focusDrawer .navgroups{display:flex;flex-direction:column;gap:12px}#focusDrawer .navgroups .tabs{margin:5px 0 12px}#focusBar{margin-bottom:8px}#focusDrawer #focusNavigation .tabs button{font-size:13px}#focusDrawer #focusNavigation .tabs button small{font-size:12px}";
+document.head.append(st);
+let hidden=false;
+try{if(new URLSearchParams(location.search).get('teacher')!=='1') hidden=localStorage.getItem('ml-focus-header-v1')==='1'}catch{}
+function paintHeader(){header.hidden=hidden;toggle.setAttribute('aria-expanded',String(!hidden));toggle.title=words()[hidden?2:3];toggle.setAttribute('aria-label',toggle.title);toggle.innerHTML=icon(hidden?'M6 9l6 6 6-6':'M6 15l6-6 6 6');if(hidden)header.querySelectorAll('details[open]').forEach(d=>d.open=false)}
+toggle.onclick=()=>{hidden=!hidden;paintHeader();try{if(new URLSearchParams(location.search).get('teacher')!=='1')localStorage.setItem('ml-focus-header-v1',hidden?'1':'0')}catch{}};
+paintHeader();
+new MutationObserver(paintHeader).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const nav=q(".navgroups"), parent=nav.parentElement, anchor=document.createComment('focus-navigation');nav.before(anchor);const mq=matchMedia('(min-width:1100px)');
+const menu=button('focusMenu');menu.innerHTML=icon('M3 5h18M3 12h18M3 19h18')+'<span></span><span aria-hidden="true">▾</span>';bar.prepend(menu);
+const dialog=document.createElement('dialog');dialog.id='focusDrawer';const dh=document.createElement('div');dh.id='focusDrawerHead';const title=document.createElement('strong');const close=button('focusClose');close.innerHTML=icon('M6 6l12 12M18 6L6 18');dh.append(title,close);dialog.append(dh);document.body.append(dialog);
+let open=mq.matches;nav.id=nav.id||'focusNavigation';
+function paint(){const label=(nav.querySelector('.tabs button.active')?.textContent.trim().replace(/\s+/g,' '))||words()[0];menu.querySelector('span').textContent=label;menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',words()[0]+': '+label);menu.setAttribute('aria-controls',mq.matches?nav.id:dialog.id);title.textContent=words()[0];close.setAttribute('aria-label',words()[1]);}
+function sync(){if(mq.matches){if(dialog.open)dialog.close();anchor.after(nav);nav.hidden=!open;parent.classList.toggle('focus-nav-closed',!open)}else{parent.classList.remove('focus-nav-closed');dialog.append(nav);nav.hidden=false;if(open&&!dialog.open)dialog.showModal();if(!open&&dialog.open)dialog.close()}paint()}
+function shut(){open=false;sync();menu.focus({preventScroll:true})}
+menu.onclick=()=>{open=!open;sync()};close.onclick=shut;dialog.addEventListener('cancel',e=>{e.preventDefault();shut()});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX>r.right||e.clientX<r.left||e.clientY>r.bottom||e.clientY<r.top)shut()}});mq.addEventListener('change',()=>{open=false;sync()});
+new MutationObserver(paint).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['class','aria-pressed'],characterData:true});new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const lesson=id('logLesson');if(lesson)bar.after(lesson);
+nav.addEventListener('click',e=>{if(!mq.matches && e.target.closest('button[data-page]'))shut()});
+sync();
+})();</script></body></html>

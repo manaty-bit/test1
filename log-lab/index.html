@@ -623,16 +623,19 @@ html[data-tone="dark"] #loglab header.head .ml-portal-link{background:transparen
 html[data-tone="dark"] #loglab header.head .ml-brand-symbol{content:url("../assets/brand/v0.9/manaty-symbol-dark.svg");background:transparent}
 html[data-tone="dark"] #loglab header.head h1.brand,html[data-tone="dark"] #loglab header.head h1.brand span,html[data-tone="dark"] #loglab header.head h1.brand small{color:#f2f7ff!important}
 </style>
+<link rel="stylesheet" href="./workspace.css">
 </head><body>
 <main class="app" id="loglab">
-<header class="head compact-log-head"><a class="ml-portal-link" href="https://manaty-bit.github.io/math-app-portal/" target="_blank" rel="noopener noreferrer" aria-label="MANATY LAB ポータルサイトを別タブで開く / Open MANATY LAB portal in a new tab" title="MANATY LAB ポータルサイト（別タブ）"><img class="ml-brand-symbol ml-brand-inline" src="../assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"></a><h1 class="brand" role="button" tabindex="0" data-ml-app-home aria-label="アプリのホーム画面へ / App home" title="アプリのホーム画面へ">LOG <span>LAB</span><small style="font-size:.39em;vertical-align:middle;letter-spacing:0">v6</small></h1><details id="logSettings"><summary id="logSettingsLabel" data-ja="設定" data-en="Settings">設定</summary><div id="logSettingsPanel"><div class="logView"><div class="head-setting-caption" data-ja="言語" data-en="Language">言語</div><div aria-label="Language / 言語 / 语言" class="language-switch" role="group"><button aria-pressed="true" class="active" data-lang="ja" type="button">JPN</button><button aria-pressed="false" class="" data-lang="en" type="button">ENG</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div><div class="head-setting-caption" data-ja="外観" data-en="Appearance">外観</div><div class="logTone" role="group" aria-label="表示 / Theme / 主题"><button type="button" data-tone="light" data-ja="ライト" data-en="Light">ライト</button><button type="button" data-tone="dark" data-ja="ダーク" data-en="Dark">ダーク</button></div></div></div></details><div id="logLesson"></div></header>
-<div class="navgroups"><div><div class="navtitle" data-en="01 | LEARN STEP BY STEP (LEVELS 0–4)" data-ja="01｜順番に学ぶ（LEVEL 0〜4）">01｜順番に学ぶ（LEVEL 0〜4）</div>
+<div id="focusBar"><header class="head compact-log-head" id="focusAppHeader"><a class="ml-portal-link" href="https://manaty-bit.github.io/math-app-portal/" target="_blank" rel="noopener noreferrer" aria-label="MANATY LAB ポータルサイトを別タブで開く / Open MANATY LAB portal in a new tab" title="MANATY LAB ポータルサイト（別タブ）"><img class="ml-brand-symbol ml-brand-inline" src="../assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"></a><h1 class="brand" role="button" tabindex="0" data-ml-app-home aria-label="アプリのホーム画面へ / App home" title="アプリのホーム画面へ">LOG <span>LAB</span></h1><details id="logSettings"><summary id="logSettingsLabel" data-ja="設定" data-en="Settings">設定</summary><div id="logSettingsPanel"><div class="logView"><div class="head-setting-caption" data-ja="言語" data-en="Language">言語</div><div aria-label="Language / 言語 / 语言" class="language-switch" role="group"><button aria-pressed="true" class="active" data-lang="ja" type="button">JPN</button><button aria-pressed="false" class="" data-lang="en" type="button">ENG</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div><div class="head-setting-caption" data-ja="外観" data-en="Appearance">外観</div><div class="logTone" role="group" aria-label="表示 / Theme / 主题"><button type="button" data-tone="light" data-ja="ライト" data-en="Light">ライト</button><button type="button" data-tone="dark" data-ja="ダーク" data-en="Dark">ダーク</button></div></div></div></details></header></div><div id="logLesson"></div>
+<div class="ll-body">
+<div class="navgroups" id="focusNavigation"><div><div class="navtitle" data-en="01 | LEARN STEP BY STEP (LEVELS 0–4)" data-ja="01｜順番に学ぶ（LEVEL 0〜4）">01｜順番に学ぶ（LEVEL 0〜4）</div>
 <nav aria-label="学習レベル" class="tabs levels"><button class="active" data-page="p0"><b>0</b><small data-en="Powers" data-ja="累乗の値">累乗の値</small></button><button data-page="p1"><b>1</b><small data-en="Log values" data-ja="対数の値">対数の値</small></button><button data-page="p2"><b>2</b><small data-en="Rules" data-ja="公式確認">公式確認</small></button><button data-page="p3"><b>3</b><small data-en="Mixed practice" data-ja="総合計算">総合計算</small></button><button data-page="p4"><b>4</b><small data-en="60-sec sprint" data-ja="60秒勝負">60秒勝負</small></button></nav></div><div><div class="navtitle" data-en="02 | EXPLORE · DISCOVER · CHALLENGE" data-ja="02｜調べる・発見する・挑戦する">02｜調べる・発見する・挑戦する</div>
 <nav aria-label="探究メニュー" class="tabs extras"><button data-page="library">📖<small data-en="Formula guide" data-ja="公式・性質集">公式・性質集</small></button><button data-page="graph">📈<small data-en="Graph lab" data-ja="グラフ実験">グラフ実験</small></button><button data-page="g2f">🔍<small data-en="Graph → formula" data-ja="グラフ→式">グラフ→式</small></button><button data-page="f2g">🧩<small data-en="Formula → graph" data-ja="式→グラフ">式→グラフ</small></button></nav></div></div>
+<div class="ll-pages">
 <section class="page active" id="p0"><div class="panel"><div class="ptop"><div><h2 data-en="LEVEL 0 | EVALUATE POWERS" data-ja="LEVEL 0｜累乗の値">LEVEL 0｜累乗の値</h2><p data-en="Answer correctly to flip the card and see the same relationship as a logarithm." data-ja="正解するとカードが裏返り、同じ関係を対数で表します。">正解するとカードが裏返り、同じ関係を対数で表します。</p></div><div class="pill">EXP → LOG</div></div><div class="content"><div class="barline"><label class="selectlabel"><span data-en="Difficulty" data-ja="難易度">難易度</span><select id="diff0"><option data-en="① Basics" data-ja="① 基本" value="basic">① 基本</option><option data-en="② Negative powers / fractional bases" data-ja="② 負の指数・分数の底" value="negative">② 負の指数・分数の底</option><option data-en="③ Fractional exponents / advanced" data-ja="③ 分数指数・発展" value="fraction">③ 分数指数・発展</option></select></label><strong id="count0">正解 0</strong></div><div class="workspace"><div class="workleft"><div class="flip" id="flip0"><div class="flipside"><div class="face front"><small>EXPONENTS → ANSWER</small><div class="math" id="q0">2<sup>5</sup> = ?</div><p data-en="Find the value of the power!" data-ja="累乗の値を答えよう！">累乗の値を答えよう！</p></div><div class="face back"><small data-en="✓ Correct! In logarithmic form…" data-ja="✓ 正解！ 対数で表すと…">✓ 正解！ 対数で表すと…</small><div class="backline" id="back0"></div><p data-en="A logarithm tells you what power of the base gives the number." data-ja="「底を何乗するか」を表すのが対数。">「底を何乗するか」を表すのが対数。</p></div></div></div></div><div class="workright"><div class="options" id="opts0"></div><div aria-live="polite" class="message" id="msg0">累乗の値を選ぼう。</div><div class="actions"><button class="primary" data-en="Next card →" data-ja="次のカード →" hidden="" id="next0">次のカード →</button><button data-en="Start over" data-ja="最初から" id="reset0">最初から</button></div></div></div></div></div></section>
 <section class="page" id="p1"><div class="panel"><div class="ptop"><div><h2 data-en="LEVEL 1 | FIND THE LOG VALUE" data-ja="LEVEL 1｜対数の値">LEVEL 1｜対数の値</h2><p data-en="Quickly answer: To what power must you raise the base?" data-ja="「底を何乗すると真数になる？」を即答する練習。">「底を何乗すると真数になる？」を即答する練習。</p></div><div class="pill">LOG → EXP</div></div><div class="content"><div class="barline"><label class="selectlabel"><span data-en="Difficulty" data-ja="難易度">難易度</span><select id="diff1"><option data-en="① Basics" data-ja="① 基本" value="basic">① 基本</option><option data-en="② Negative powers / fractional bases" data-ja="② 負の指数・分数の底" value="negative">② 負の指数・分数の底</option><option data-en="③ Fractional exponents / advanced" data-ja="③ 分数指数・発展" value="fraction">③ 分数指数・発展</option></select></label><strong id="count1">正解 0</strong></div><div class="workspace"><div class="workleft"><div class="flip" id="flip1"><div class="flipside"><div class="face front"><small>FIND THE EXPONENT</small><div class="math" id="q1">log<sub>2</sub>32 = ?</div><p data-en="The answer is an exponent." data-ja="答えは「何乗か」。">答えは「何乗か」。</p></div><div class="face back"><small data-en="✓ Correct! Back to exponential form…" data-ja="✓ 正解！ 累乗の式に戻すと…">✓ 正解！ 累乗の式に戻すと…</small><div class="backline" id="back1"></div><p data-en="Exponents and logs express the same relationship!" data-ja="指数と対数は表裏一体！">指数と対数は表裏一体！</p></div></div></div></div><div class="workright"><div class="options" id="opts1"></div><div aria-live="polite" class="message" id="msg1">「何乗すればよいか」を考えよう。</div><div class="actions"><button class="primary" data-en="Next card →" data-ja="次のカード →" hidden="" id="next1">次のカード →</button><button data-en="Start over" data-ja="最初から" id="reset1">最初から</button></div></div></div></div></div></section>
 <section class="page" id="p2"><div class="panel"><div class="ptop"><div><h2 data-en="LEVEL 2 | CHECK THE LOG RULES" data-ja="LEVEL 2｜公式・性質を確認">LEVEL 2｜公式・性質を確認</h2><p data-en="Identify the valid transformation before you calculate." data-ja="計算の前に「どのように変形できるか」を判断しよう。">計算の前に「どのように変形できるか」を判断しよう。</p></div><div class="pill">RULE MATCH</div></div><div class="content"><div class="barline"><label class="selectlabel"><span data-en="Topic" data-ja="出題分野">出題分野</span><select id="filter2"><option data-en="All topics" data-ja="全部" value="all">全部</option><option data-en="Product / sum rule" data-ja="積・和の公式" value="sum">積・和の公式</option><option data-en="Quotient / difference rule" data-ja="商・差の公式" value="diff">商・差の公式</option><option data-en="Power rule" data-ja="累乗の公式" value="power">累乗の公式</option><option data-en="Change of base" data-ja="底の変換" value="change">底の変換</option><option data-en="Basic identities" data-ja="基本性質" value="other">基本性質</option></select></label><strong id="count2">正解 0</strong></div><div class="workspace"><div class="workleft"><div class="questionbox formulaquestion"><small data-en="Choose the valid equation or transformation" data-ja="正しい式・変形を選ぼう">正しい式・変形を選ぼう</small><div class="math" id="q2"></div></div><div class="explain more" hidden="" id="exp2"></div></div><div class="workright"><div class="optionFormula" id="opts2"></div><div aria-live="polite" class="message" id="msg2">公式を見抜こう。</div><div class="actions"><button class="primary" data-en="Next rule →" data-ja="次の公式 →" hidden="" id="next2">次の公式 →</button><button data-en="Hint" data-ja="ヒント" id="hint2">ヒント</button><button data-en="Start over" data-ja="最初から" id="reset2">最初から</button></div></div></div></div></div></section>
-<section class="page" id="p3"><div class="panel"><div class="ptop"><div><h2 data-en="LEVEL 3 | LOG CALCULATIONS" data-ja="LEVEL 3｜対数の総合計算">LEVEL 3｜対数の総合計算</h2><p data-en="Start with basic values and progress toward calculations that combine several rules." data-ja="値の計算からスタート。正解を重ねると、公式の組み合わせが必要な問題へ進みます。">値の計算からスタート。正解を重ねると、公式の組み合わせが必要な問題へ進みます。</p></div><div class="pill" id="awardSlot">STEP UP</div></div><div class="content"><div class="barline"><label class="selectlabel"><span data-en="Practice stage" data-ja="練習する段階">練習する段階</span><select id="phase3"><option data-en="Advance automatically" data-ja="自動でステップアップ" value="auto">自動でステップアップ</option><option data-en="① Find the value" data-ja="① 値を求める" value="0">① 値を求める</option><option data-en="② Sum / difference" data-ja="② 和・差" value="1">② 和・差</option><option data-en="③ Power rule" data-ja="③ 累乗" value="2">③ 累乗</option><option data-en="④ Change of base" data-ja="④ 底の変換" value="3">④ 底の変換</option><option data-en="⑤ Combined rules" data-ja="⑤ 複合問題" value="4">⑤ 複合問題</option></select></label><strong id="count3">正解 0</strong></div><div class="tierline"><span id="tiername3">① 値を求める</span><div class="tierdots" id="tierdots3"></div></div><div class="tierhint" id="tierhint3">4問正解するごとに次の段階へ。</div><div class="workspace"><div class="workleft"><div class="questionbox"><small id="qtype3">STAGE 1 · VALUE</small><div class="math" id="q3"></div></div><div class="explain more" hidden="" id="exp3"></div></div><div class="workright"><div class="options" id="opts3"></div><div aria-live="polite" class="message" id="msg3">まずは対数の値から！</div><div class="actions"><button class="primary" data-en="Next question →" data-ja="次の問題 →" hidden="" id="next3">次の問題 →</button><button data-en="Hint" data-ja="ヒント" id="hint3">ヒント</button><button data-en="Start over" data-ja="最初から" id="reset3">最初から</button></div></div></div></div></div></section>
+<section class="page" id="p3"><div class="panel"><div class="ptop"><div><h2 data-en="LEVEL 3 | LOG CALCULATIONS" data-ja="LEVEL 3｜対数の総合計算">LEVEL 3｜対数の総合計算</h2><p data-en="Start with basic values and progress toward calculations that combine several rules." data-ja="値の計算からスタート。正解を重ねると、公式の組み合わせが必要な問題へ進みます。">値の計算からスタート。正解を重ねると、公式の組み合わせが必要な問題へ進みます。</p></div><div class="pill" id="awardSlot">STEP UP</div></div><div class="content"><div class="barline"><label class="selectlabel"><span data-en="Practice stage" data-ja="練習する段階">練習する段階</span><select id="phase3"><option data-en="Advance automatically" data-ja="自動で進む" value="auto">自動で進む</option><option data-en="① Find the value" data-ja="① 値を求める" value="0">① 値を求める</option><option data-en="② Sum / difference" data-ja="② 和・差" value="1">② 和・差</option><option data-en="③ Power rule" data-ja="③ 累乗" value="2">③ 累乗</option><option data-en="④ Change of base" data-ja="④ 底の変換" value="3">④ 底の変換</option><option data-en="⑤ Combined rules" data-ja="⑤ 複合問題" value="4">⑤ 複合問題</option></select></label><strong id="count3">正解 0</strong></div><div class="tierline"><span id="tiername3">① 値を求める</span><div class="tierdots" id="tierdots3"></div></div><div class="tierhint" id="tierhint3">4問正解するごとに次の段階へ。</div><div class="workspace"><div class="workleft"><div class="questionbox"><small id="qtype3">STAGE 1 · VALUE</small><div class="math" id="q3"></div></div><div class="explain more" hidden="" id="exp3"></div></div><div class="workright"><div class="options" id="opts3"></div><div aria-live="polite" class="message" id="msg3">まずは対数の値から！</div><div class="actions"><button class="primary" data-en="Next question →" data-ja="次の問題 →" hidden="" id="next3">次の問題 →</button><button data-en="Hint" data-ja="ヒント" id="hint3">ヒント</button><button data-en="Start over" data-ja="最初から" id="reset3">最初から</button></div></div></div></div></div></section>
 <section class="page" id="p4"><div class="panel"><div class="ptop"><div><h2 data-en="LEVEL 4 | 60-SECOND CHALLENGE" data-ja="LEVEL 4｜60秒タイムアタック">LEVEL 4｜60秒タイムアタック</h2><p data-en="Answer Level 3 questions quickly as the difficulty increases." data-ja="LEVEL 3の問題を、段階的に難しくしながら瞬答。">LEVEL 3の問題を、段階的に難しくしながら瞬答。</p></div><div class="pill">SPEED RUN</div></div><div class="content"><div class="stats"><div class="stat"><small data-en="Time left" data-ja="残り時間">残り時間</small><b id="time4">60.0</b></div><div class="stat"><small data-en="Correct" data-ja="正解数">正解数</small><b id="score4">0</b></div><div class="stat"><small data-en="Streak" data-ja="連続正解">連続正解</small><b id="combo4">0</b></div><div class="stat"><small data-en="Accuracy" data-ja="正答率">正答率</small><b id="rate4">—</b></div></div><div class="track"><i id="track4"></i></div><div class="tierline"><span id="phase4">① 値を求める</span><span id="best4">BEST —</span></div><div class="workspace"><div class="workleft"><div class="questionbox"><small id="qtag4">READY?</small><div class="math" id="q4">log<sub>2</sub>32 = ?</div><p id="caption4">準備ができたらスタート！</p></div><div class="rulebox"><strong data-en="Starting with your 3rd consecutive correct answer, +1 sec per correct answer" data-ja="3連続正解目から、正解するたび＋1秒">3連続正解目から、正解するたび＋1秒</strong><span data-en="/ Wrong answer −5 sec" data-ja="／ 誤答 −5秒">／ 誤答 −5秒</span><br/><span data-en="Difficulty increases after 3, 6, 9 and 12 correct answers." data-ja="問題の段階：3・6・9・12問正解時にアップ">問題の段階：3・6・9・12問正解時にアップ</span></div></div><div class="workright"><div class="options optionTwo" id="opts4"></div><div aria-live="polite" class="message" id="msg4">60秒で何問正解できる？</div><div class="actions"><button class="primary" data-en="⏱ Start 60 seconds" data-ja="⏱ 60秒スタート" id="start4">⏱ 60秒スタート</button><button data-en="Reset" data-ja="リセット" id="reset4">リセット</button></div></div></div></div></div></section>
 <section class="page" id="library"><div class="panel"><div class="ptop"><div><h2 data-en="Formula guide" data-ja="公式・性質集">公式・性質集</h2><p data-en="Review definitions, conditions, formulas, and examples for Levels 2 and 3." data-ja="条件・意味・例題をまとめて確認。レベル2・3の復習に。">条件・意味・例題をまとめて確認。レベル2・3の復習に。</p></div><div class="pill">REFERENCE</div></div><div class="library"><div class="librarygrid">
 <div class="theory"><h3 data-en="① Definition of a logarithm" data-ja="① 対数の定義">① 対数の定義</h3><div class="fml">a<sup>p</sup> = M ⇔ log<sub>a</sub>M = p</div><p data-en="It tells you the exponent needed to obtain the argument from the base." data-ja="底を何乗すれば真数になるかを表す。">底を何乗すれば真数になるかを表す。</p><div class="example">2<sup>5</sup> = 32 ⇔ log<sub>2</sub>32 = 5</div></div>
@@ -647,6 +650,7 @@ html[data-tone="dark"] #loglab header.head h1.brand,html[data-tone="dark"] #logl
 <section class="page" id="graph"><div class="panel"><div class="ptop"><div><h2 data-en="GRAPH EXPLORER" data-ja="グラフ実験室">グラフ実験室</h2><p data-en="Change base a and exponent t to explore paired points on exponential and logarithmic curves." data-ja="底 a と指数 t を動かして、指数関数・対数関数の対応点を観察しよう。">底 a と指数 t を動かして、指数関数・対数関数の対応点を観察しよう。</p></div><div class="pill">EXPLORER</div></div><div class="graphgrid"><div><div class="graphsurface"><svg aria-label="指数関数と対数関数のグラフ" id="explorerSvg" role="img" viewbox="0 0 520 520"></svg></div><div class="legend"><span><i style="background:#416fe4"></i><span data-en="Exponential" data-ja="指数関数">指数関数</span></span><span><i style="background:#ed765e"></i><span data-en="Logarithmic" data-ja="対数関数">対数関数</span></span><span><i style="background:#7e91b3"></i>y = x</span></div></div><div class="graphctrl"><div class="ctrlbox"><h3 data-en="Change the base" data-ja="底を変える">底を変える</h3><div class="ctrlrow"><span id="graphbase-label" data-en="Base a" data-ja="底 a">底 a</span><select id="graphbase" hidden aria-hidden="true" tabindex="-1"><option value="0.3333333333333333">3⁻¹</option><option value="0.5">2⁻¹</option><option selected value="2">2</option><option value="3">3</option><option value="4">4</option></select></div><div class="base-picks" role="group" aria-labelledby="graphbase-label"><button type="button" data-base="0.3333333333333333" aria-pressed="false"><span class="frac"><span>1</span><span>3</span></span></button><button type="button" data-base="0.5" aria-pressed="false"><span class="frac"><span>1</span><span>2</span></span></button><button type="button" data-base="2" aria-pressed="true">2</button><button type="button" data-base="3" aria-pressed="false">3</button><button type="button" data-base="4" aria-pressed="false">4</button></div><div data-en="The behavior changes when the base crosses 1." data-ja="1を境に、増加・減少が変わる" style="font-size:11px;color:#7b8dab;margin-top:7px">1を境に、増加・減少が変わる</div></div><div class="ctrlbox"><h3 data-en="Change the exponent" data-ja="指数を動かす">指数を動かす</h3><div class="ctrlrow"><label data-en="Value of t" data-ja="t の値" for="grapht">t の値</label><span id="tread" style="color:#315ccc">1</span></div><input id="grapht" max="1.5" min="-1.5" step="0.5" type="range" value="1"/></div><div class="ctrlbox wide"><h3 data-en="Show curves" data-ja="表示する曲線">表示する曲線</h3><div class="seg" id="graphviews"><button class="on" data-en="Both" data-ja="両方" data-view="both">両方</button><button data-en="Exponential only" data-ja="指数だけ" data-view="exp">指数だけ</button><button data-en="Logarithmic only" data-ja="対数だけ" data-view="log">対数だけ</button></div><div class="checkrow"><label><input id="mirror" type="checkbox"/> y = x</label><label><input checked="" id="pointson" type="checkbox"/><span data-en="Matching points P / Q" data-ja="対応点 P・Q">対応点 P・Q</span></label></div></div><div class="graphdesc wide" id="graphdesc"></div></div></div></div></section>
 <section class="page" id="g2f"><div class="panel"><div class="ptop"><div><h2 data-en="GUESS THE FORMULA FROM THE GRAPH" data-ja="グラフから式を推測">グラフから式を推測</h2><p data-en="Use increasing/decreasing behavior, asymptotes, and points to choose an equation." data-ja="増加・減少、漸近線、通る点から、式を選ぼう。">増加・減少、漸近線、通る点から、式を選ぼう。</p></div><div class="pill">GRAPH → EQ</div></div><div class="graphquiz"><div class="barline"><label class="selectlabel"><span data-en="Difficulty" data-ja="難易度">難易度</span><select id="g2fdiff"><option data-en="Basics (bases / functions)" data-ja="基本（底・関数）" value="basic">基本（底・関数）</option><option data-en="Advanced (translations)" data-ja="発展（平行移動あり）" value="shift">発展（平行移動あり）</option></select></label><strong id="g2fscore">正解 0</strong></div><div class="workspace"><div class="workleft"><div class="graphsurface quizgraph"><svg aria-label="式を当てるグラフ" id="g2fsvg" viewbox="0 0 520 380"></svg></div><div class="point-caption" id="g2fpoint"></div><div class="explain more" hidden="" id="g2fexp"></div></div><div class="workright"><p class="graphquestionlabel" data-en="Which equation matches the curve?" data-ja="この曲線を表す式はどれ？">この曲線を表す式はどれ？</p><div class="optionFormula" id="g2fopts"></div><div class="message" id="g2fmsg">グラフの特徴をよく見よう。</div><div class="actions"><button class="primary" data-en="Next graph →" data-ja="次のグラフ →" hidden="" id="g2fnext">次のグラフ →</button><button data-en="Start over" data-ja="最初から" id="g2freset">最初から</button></div></div></div></div></div></section>
 <section class="page" id="f2g"><div class="panel"><div class="ptop"><div><h2 data-en="GUESS THE GRAPH FROM THE FORMULA" data-ja="式からグラフを推測">式からグラフを推測</h2><p data-en="Choose the matching graph from four options." data-ja="4枚のグラフから、式に合うものを選ぼう。">4枚のグラフから、式に合うものを選ぼう。</p></div><div class="pill">EQ → GRAPH</div></div><div class="graphquiz"><div class="barline"><label class="selectlabel"><span data-en="Difficulty" data-ja="難易度">難易度</span><select id="f2gdiff"><option data-en="Basics (bases / functions)" data-ja="基本（底・関数）" value="basic">基本（底・関数）</option><option data-en="Advanced (translations)" data-ja="発展（平行移動あり）" value="shift">発展（平行移動あり）</option></select></label><strong id="f2gscore">正解 0</strong></div><div class="workspace"><div class="workleft"><div class="quizformula" id="f2geq"></div><p class="graphquestionlabel" data-en="Which graph matches this equation? All graphs use the same axes." data-ja="この式のグラフはどれ？ すべて同じ座標範囲です。">この式のグラフはどれ？ すべて同じ座標範囲です。</p><div class="explain more" hidden="" id="f2gexp"></div><div class="message" id="f2gmsg">4つから選ぼう。</div><div class="actions"><button class="primary" data-en="Next question →" data-ja="次の問題 →" hidden="" id="f2gnext">次の問題 →</button><button data-en="Start over" data-ja="最初から" id="f2greset">最初から</button></div></div><div class="workright"><div class="plotoptions" id="f2gopts"></div></div></div></div></div></section>
+</div></div>
 <footer class="appfooter" data-en="LOG LAB v6 · Standalone learning app · Works offline · Your 60-second record is stored on this device (when supported)." data-ja="LOG LAB v6 · 学習用HTML・ネット接続不要・60秒の自己ベストはこの端末のブラウザに保存されます（対応時）">LOG LAB v6 · 学習用HTML・ネット接続不要・60秒の自己ベストはこの端末のブラウザに保存されます（対応時）</footer>
 <dialog id="practiceResult" aria-labelledby="practiceResultHeading"><h2 id="practiceResultHeading"></h2><dl id="practiceResultValues"></dl><form method="dialog"><button id="practiceResultStart"></button></form></dialog></main>
 <script src="practice-session-v1.js"></script><script src="achievement-v1.js"></script><script src="awards.js"></script>
@@ -746,7 +750,7 @@ const logZh={
  "LEVEL 3｜対数の総合計算": "LEVEL 3｜对数综合计算",
  "値の計算からスタート。正解を重ねると、公式の組み合わせが必要な問題へ進みます。": "从求值开始，逐步挑战需要综合运用公式的问题。",
  "練習する段階": "练习阶段",
- "自動でステップアップ": "自动进阶",
+ "自動で進む": "自动进阶",
  "① 値を求める": "① 求值",
  "② 和・差": "② 和与差",
  "③ 累乗": "③ 幂",
@@ -1408,10 +1412,72 @@ for(let s=0;s<specs.length;s++){
   }
  }
 }
-if(config.pair){const{a,t}=config.pair,v=a**t;const pos=[{x:t,y:v,c:'#416fe4',name:'P'},{x:v,y:t,c:'#ed765e',name:'Q'}];for(let i=0;i<2;i++){if(config.view==='log'&&i===0||config.view==='exp'&&i===1)continue;let p=pos[i];if(p.x<low||p.x>high||p.y<low||p.y>high)continue;shape(svg,'circle',{cx:X(p.x),cy:Y(p.y),r:10,fill:p.c,opacity:.18});shape(svg,'circle',{cx:X(p.x),cy:Y(p.y),r:6,fill:'white',stroke:p.c,'stroke-width':2.6});shape(svg,'text',{x:Math.min(ox+P-17,X(p.x)+10),y:Math.max(oy+14,Y(p.y)-10),'font-size':14,'font-weight':900,fill:p.c},p.name)}}
+if(config.pair) drawPair(svg,config,X,Y,specs,low,high,W,H);
 return{X,Y}
 }
-let graphView='both';function drawExplorer(){const a=Number($('#graphbase').value),t=Number($('#grapht').value),v=a**t;$('#tread').textContent=String(t);const specs=[];if(graphView!=='log')specs.push({kind:'exp',a,h:0,k:0,color:'#416fe4'});if(graphView!=='exp')specs.push({kind:'log',a,h:0,k:0,color:'#ed765e'});drawAxes($('#explorerSvg'),specs,{mirror:$('#mirror').checked,pair:$('#pointson').checked?{a,t}:null,view:graphView});const aText=a===1/3?frac([1,3]):a===.5?frac([1,2]):a.toFixed(0),fmtNum=x=>Number(x.toFixed(3));$('#graphdesc').innerHTML=`<strong>${T('動かして発見！','Explore by moving the controls!')}</strong><div>${T('指数関数','Exponential')}: <span class="inline-equation">y = ${a<1?'('+aText+')':aText}<sup>x</sup></span></div><div>${T('対数関数','Logarithmic')}: <span class="inline-equation">y = log<sub>${aText}</sub>x</span></div><div>${T('対応する点','Paired points')}: P(${t}, ${fmtNum(v)}) ⇔ Q(${fmtNum(v)}, ${t})</div><div>${a>1?T('底が1より大きいので、どちらも右上がり。','Base > 1: both curves are increasing.'):T('底が0と1の間なので、どちらも右下がり。','Base between 0 and 1: both curves are decreasing.')} ${$('#mirror').checked?T('2つのグラフは y=x に関して線対称！','The two curves are reflections across y = x!'):T('「y = x」を表示し、点の座標が入れ替わることを確かめよう。','Show y = x and watch the coordinates swap.')}</div>`}
+// Choose a label position in SVG units where the actual text clears both
+// curves, both axes, tick labels and the other point. Recalculate on each drag.
+function drawPair(svg,config,X,Y,specs,lo,hi,W,H){
+ const {a,t}=config.pair,v=a**t;
+ const points=[{x:X(t),y:Y(v),name:'P',color:'#265ec9'},{x:X(v),y:Y(t),name:'Q',color:'#bf4429'}]
+   .filter((_,i)=>config.view!==(i?'exp':'log'));
+ const curves=specs.flatMap(s=>visibleCurve(s,lo,hi,450).map(([x,y])=>[X(x),Y(y)]));
+ const boxes=[...svg.querySelectorAll('text')].map(el=>el.getBBox());
+ const distance=(x,y,r)=>Math.hypot(Math.max(r.x-x,0,x-r.x-r.width),Math.max(r.y-y,0,y-r.y-r.height));
+ for(const p of points){
+  shape(svg,'circle',{cx:p.x,cy:p.y,r:10,fill:p.color,opacity:.16});
+  shape(svg,'circle',{cx:p.x,cy:p.y,r:6,fill:'white',stroke:p.color,'stroke-width':3});
+ }
+ for(const p of points){
+  const label=shape(svg,'text',{x:p.x,y:p.y,'font-size':18,'font-weight':800,fill:p.color,stroke:'#fbfcff','stroke-width':3,'paint-order':'stroke'},p.name);
+  const b=label.getBBox(),h=b.height;
+  if(!h)continue;
+  const centerX=b.x+b.width/2,centerY=b.y+h/2;
+  let best=null;
+  for(const mult of [1.45,1.8,2.2,2.65,3.25]){
+   for(let j=0;j<24;j++){
+    const ang=Math.PI*(j-3)/12;
+    const x=p.x+h*mult*Math.cos(ang),y=p.y+h*mult*Math.sin(ang);
+    const r={x:x-b.width/2,y:y-h/2,height:h,width:b.width};
+    if(r.x<3||r.y<3||r.x+b.width>W-3||r.y+h>H-3)continue;
+    if(points.some(u=>distance(u.x,u.y,r)<8+.5*h||Math.hypot(x-u.x,y-u.y)+.1<mult*h))continue;
+    if(boxes.some(q=>distance(q.x+q.width/2,q.y+q.height/2,r)<Math.hypot(q.width,q.height)/2+.3*h))continue;
+    if(distance(X(0),y,r)<.35*h||distance(x,Y(0),r)<.35*h)continue;
+    if(config.mirror&&Math.abs(x+y-W)<(b.width+h)/2+h*.5)continue;
+    if(curves.some(([cx,cy])=>distance(cx,cy,r)<.35*h+1.5))continue;
+    best={x,y,r};break;
+   }
+   if(best)break;
+  }
+  if(!best){label.remove();continue}
+  boxes.push(best.r);
+  label.setAttribute('x',p.x+best.x-centerX);
+  label.setAttribute('y',p.y+best.y-centerY);
+ }
+}
+// Bases are 1/3, 1/2, 2, 3 and 4. The exponent slider moves in half-steps.
+// Express the coordinates exactly, including negative half-integer powers.
+function explorerValue(a,t){
+ const b=a<1?Math.round(1/a):a;
+ const n=2*t*(a<1?-1:1);
+ if(b===4)return frac(powRat([2,1],n));
+ if(n%2===0)return frac(powRat([b,1],n/2));
+ const [num,den]=powRat([b,1],(n-1)/2);
+ const radical=(num===1?'':num)+'√'+b;
+ return den===1?radical:F(radical,den);
+}
+
+let graphView='both';function drawExplorer(){const a=Number($('#graphbase').value),t=Number($('#grapht').value),v=a**t;$('#tread').textContent=String(t);const specs=[];if(graphView!=='log')specs.push({kind:'exp',a,h:0,k:0,color:'#416fe4'});if(graphView!=='exp')specs.push({kind:'log',a,h:0,k:0,color:'#ed765e'});drawAxes($('#explorerSvg'),specs,{mirror:$('#mirror').checked,pair:$('#pointson').checked?{a,t}:null,view:graphView});const aText=a===1/3?frac([1,3]):a===.5?frac([1,2]):a.toFixed(0),xText=frac(R(t*2,2)),yText=explorerValue(a,t);
+ const titleBlue=T('指数関数','Exponential'),titleRed=T('対数関数','Logarithmic');
+ const coord=(x,y)=>'('+x+', '+y+')';
+ const paired=$('#pointson').checked;
+ const growth=a>1?T('底が1より大きいので、どちらも右上がり。','Base > 1: both curves are increasing.'):T('底が0と1の間なので、どちらも右下がり。','Base between 0 and 1: both curves are decreasing.');
+ const reflection=$('#mirror').checked?T('2つのグラフは y=x に関して線対称！','The two curves are reflections across y = x!'):T('「y = x」を表示し、点の座標が入れ替わることを確かめよう。','Show y = x and watch the coordinates swap.');
+ $('#graphdesc').innerHTML=`<div class="ll-curve exp" ${graphView==='log'?'hidden':''}><strong>${titleBlue}</strong><span class="inline-equation">y = ${a<1?'('+aText+')':aText}<sup>x</sup></span>${paired?'<b class="inline-equation">P'+coord(xText,yText)+'</b>':''}</div>
+ <div class="ll-curve log" ${graphView==='exp'?'hidden':''}><strong>${titleRed}</strong><span class="inline-equation">y = log<sub>${aText}</sub>x</span>${paired?'<b class="inline-equation">Q'+coord(yText,xText)+'</b>':''}</div>
+ <div class="ll-find">${growth} ${graphView==='both'&&paired?reflection:''}</div>`;
+ $$('#graph .legend>span').forEach((el,i)=>el.hidden=[graphView==='log',graphView==='exp',!$('#mirror').checked][i]);
+}
 $('#graphbase').onchange=drawExplorer;$$('.base-picks button').forEach(b=>b.onclick=()=>{$('#graphbase').value=b.dataset.base;$$('.base-picks button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawExplorer()});$('#grapht').oninput=drawExplorer;$('#mirror').onchange=drawExplorer;$('#pointson').onchange=drawExplorer;$$('#graphviews button').forEach(b=>b.onclick=()=>{graphView=b.dataset.view;$$('#graphviews button').forEach(x=>x.classList.toggle('on',x===b));drawExplorer()});drawExplorer();
 // Graph quizzes: curves are deterministic and distinct. Option plots use identical axes and range.
 const curveBank={basic:[{kind:'exp',a:2,h:0,k:0},{kind:'exp',a:3,h:0,k:0},{kind:'exp',a:.5,h:0,k:0},{kind:'exp',a:1/3,h:0,k:0},{kind:'log',a:2,h:0,k:0},{kind:'log',a:3,h:0,k:0},{kind:'log',a:.5,h:0,k:0},{kind:'log',a:1/3,h:0,k:0}],shift:[{kind:'exp',a:2,h:1,k:0},{kind:'exp',a:2,h:0,k:1},{kind:'exp',a:2,h:-1,k:0},{kind:'exp',a:.5,h:0,k:-1},{kind:'exp',a:.5,h:1,k:0},{kind:'log',a:2,h:1,k:0},{kind:'log',a:2,h:0,k:1},{kind:'log',a:2,h:-1,k:0},{kind:'log',a:.5,h:0,k:1},{kind:'log',a:.5,h:1,k:0}]};
@@ -1441,7 +1507,10 @@ message('#'+key+'msg',key==='g2f'?T('式を選ぼう。','Choose the formula.'):
 function chooseGraph(key,i,b){let ob=qGraph[key];if(ob.locked||b.disabled)return;const correct=keySpec(ob.opts[i])===keySpec(ob.answer);if(correct){ob.locked=true;ob.score++;comboHit(key);$$('#'+key+'opts button').forEach((x,j)=>{x.disabled=true;if(keySpec(ob.opts[j])===keySpec(ob.answer))x.classList.add('good')});$('#'+key+'score').textContent=scoreText(ob.score,ob.turn);message('#'+key+'msg',T('✓ 正解！ なぜこのグラフになるか確認しよう。','✓ Correct! Check why this graph matches.'),'good');renderSteps('#'+key+'exp',[`${T("式：","Equation: ")}<span class="inline-equation">${curveLabel(ob.answer)}</span>`,explainCurve(ob.answer)]);$('#'+key+'next').hidden=false}else{comboMiss(key);b.classList.add('bad');b.disabled=true;message('#'+key+'msg',T('違います。増加・減少、漸近線、通る点を観察しよう。','Not quite. Check the slope direction, asymptote, and points.'),'bad')}}
 ['g2f','f2g'].forEach(key=>{$('#'+key+'next').onclick=()=>makeGraphQuestion(key);$('#'+key+'reset').onclick=()=>prepGraph(key);$('#'+key+'diff').onchange=()=>prepGraph(key);prepGraph(key)});
 // Tabs: stop a running timed challenge when leaving it.
-$$('.tabs button').forEach(b=>b.onclick=()=>{let page=b.dataset.page;if(!page)return;if(page!=='p4'&&speed.playing)resetSpeed();$$('.tabs button').forEach(btn=>btn.classList.toggle('active',btn===b));$$('.page').forEach(p=>p.classList.toggle('active',p.id===page));if(page==='graph')drawExplorer();window.scrollTo?.({top:0,behavior:'auto'})});
+function showPage(b){let page=b.dataset.page;if(!page)return;if(page!=='p4'&&speed.playing)resetSpeed();$$('.tabs button').forEach(btn=>btn.classList.toggle('active',btn===b));$$('.page').forEach(p=>p.classList.toggle('active',p.id===page));if(page==='graph')drawExplorer();window.scrollTo?.({top:0,behavior:'auto'})}
+$$('.tabs button').forEach(b=>b.onclick=()=>showPage(b));
+const linkPage=new Map([['powers','p0'],['values','p1'],['rules','p2'],['practice','p3'],['speed','p4'],['guide','library'],['graph','graph'],['graph-to-formula','g2f'],['formula-to-graph','f2g']]).get(new URLSearchParams(location.search).get('unit'));
+if(linkPage){showPage($('.tabs [data-page="'+linkPage+'"]'));syncPracticeClocks()}
 
 function switchLanguage(to){
   if(to===locale)return;
@@ -1771,47 +1840,170 @@ header.head.compact-log-head h1.brand{font-size:clamp(20px,5vw,32px);margin:0;li
 .compact-log-head #logLesson{grid-column:1/-1}
 .compact-log-head #logLesson[hidden]{display:none}
 html[data-tone=dark] #logSettings summary,html[data-tone=dark] #logSettingsPanel{background:#29384e;color:#f1f5ff;border-color:#7589a9}
-</style><script>(()=>{const settings=document.getElementById('logSettings');document.addEventListener('click',e=>{if(settings.open&&!e.composedPath().includes(settings))settings.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&settings.open){settings.open=false;document.getElementById('logSettingsLabel').focus();e.preventDefault()}})})();</script><script>(() => {
-'use strict';
-const q=s=>document.querySelector(s), id=s=>document.getElementById(s);
-const header=q("header.compact-log-head");
-if(!header)return;
-const words=()=>document.documentElement.lang.startsWith('ja')?['学習メニュー','閉じる','ヘッダーを表示','ヘッダーを隠す','難易度'] : document.documentElement.lang.startsWith('zh')?['学习菜单','关闭','显示标题栏','隐藏标题栏','难度']:['Learning menu','Close','Show header','Hide header','Difficulty'];
-const icon=p=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
-const button=(i)=>{const b=document.createElement('button');b.type='button';b.id=i;return b};
-const bar=document.createElement('div');bar.id='focusBar';header.after(bar);
-const toggle=button('focusHeader');header.id=header.id||'focusAppHeader';toggle.setAttribute('aria-controls',header.id);bar.append(toggle);
-const st=document.createElement('style');st.textContent=`
-#focusAppHeader[hidden]{display:none!important}
-#focusBar{display:flex;align-items:center;gap:6px;min-width:0;margin:4px 0 8px}
-#focusBar button,#focusClose,#focusLevel{min-width:44px;min-height:44px;border-radius:9px;box-shadow:none}
-#focusMenu{display:flex;align-items:center;gap:8px;text-align:left;flex:1;min-width:0;padding:6px 10px;font-size:.82rem}
-#focusMenu span{min-width:0;overflow-wrap:anywhere}
-#focusMenu svg,#focusHeader svg,#focusClose svg{flex:none}
-#focusHeader,#focusClose{display:grid;place-items:center;margin-left:auto;padding:8px}
-#focusDrawer{box-sizing:border-box;position:fixed;inset:0 auto 0 0;margin:0;width:min(350px,90vw);max-width:none;height:100dvh;max-height:100dvh;padding:12px;border:0;border-right:1px solid #8093a8;border-radius:0;background:#fbfaf6;color:#182e39;overflow:auto;overscroll-behavior:contain}
-#focusDrawer::backdrop{background:rgba(5,15,27,.55)}
-#focusDrawerHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-html:is([data-tone=dark],[data-appearance=dark],[data-theme=dark],[data-mode=dark]) #focusDrawer,body:is(.dark,[data-theme=dark],[data-tone=dark],[data-appearance=dark]) #focusDrawer{background:#202d3d;color:#eef4fb}
-`+"#focusNavigation[hidden]{display:none!important}#focusDrawer #focusNavigation{width:100%;margin:0;min-width:0;max-width:none}#focusDrawer #focusNavigation button{min-height:44px}#focusDrawer #focusNavigation .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#focusDrawer #focusNavigation .tabs button{min-width:0;white-space:normal}#focusDrawer #focusNavigation .tabs button small{white-space:normal}#focusDrawer #focusNavigation{background:transparent;color:inherit}#focusDrawer #focusNavigation .navtitle{white-space:normal}#focusDrawer #focusNavigation .stage{width:100%}#focusDrawer .navgroups{display:flex;flex-direction:column;gap:12px}#focusDrawer .navgroups .tabs{margin:5px 0 12px}#focusBar{margin-bottom:8px}#focusDrawer #focusNavigation .tabs button{font-size:13px}#focusDrawer #focusNavigation .tabs button small{font-size:12px}";
-document.head.append(st);
-let hidden=false;
-try{if(new URLSearchParams(location.search).get('teacher')!=='1') hidden=localStorage.getItem('ml-focus-header-v1')==='1'}catch{}
-function paintHeader(){header.hidden=hidden;toggle.setAttribute('aria-expanded',String(!hidden));toggle.title=words()[hidden?2:3];toggle.setAttribute('aria-label',toggle.title);toggle.innerHTML=icon(hidden?'M6 9l6 6 6-6':'M6 15l6-6 6 6');if(hidden)header.querySelectorAll('details[open]').forEach(d=>d.open=false)}
-toggle.onclick=()=>{hidden=!hidden;paintHeader();try{if(new URLSearchParams(location.search).get('teacher')!=='1')localStorage.setItem('ml-focus-header-v1',hidden?'1':'0')}catch{}};
-paintHeader();
-new MutationObserver(paintHeader).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-const nav=q(".navgroups"), parent=nav.parentElement, anchor=document.createComment('focus-navigation');nav.before(anchor);const mq=matchMedia('(min-width:1100px)');
-const menu=button('focusMenu');menu.innerHTML=icon('M3 5h18M3 12h18M3 19h18')+'<span></span><span aria-hidden="true">▾</span>';bar.prepend(menu);
-const dialog=document.createElement('dialog');dialog.id='focusDrawer';const dh=document.createElement('div');dh.id='focusDrawerHead';const title=document.createElement('strong');const close=button('focusClose');close.innerHTML=icon('M6 6l12 12M18 6L6 18');dh.append(title,close);dialog.append(dh);header.parentElement.append(dialog);
-let open=mq.matches;nav.id=nav.id||'focusNavigation';
-function paint(){const label=(nav.querySelector('.tabs button.active')?.textContent.trim().replace(/\s+/g,' '))||words()[0];menu.querySelector('span').textContent=label;menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',words()[0]+': '+label);menu.setAttribute('aria-controls',mq.matches?nav.id:dialog.id);title.textContent=words()[0];close.setAttribute('aria-label',words()[1]);}
-function sync(){if(mq.matches){if(dialog.open)dialog.close();anchor.after(nav);nav.hidden=!open;parent.classList.toggle('focus-nav-closed',!open)}else{parent.classList.remove('focus-nav-closed');dialog.append(nav);nav.hidden=false;if(open&&!dialog.open)dialog.showModal();if(!open&&dialog.open)dialog.close()}paint()}
-function shut(){open=false;sync();menu.focus({preventScroll:true})}
-menu.onclick=()=>{open=!open;sync()};close.onclick=shut;dialog.addEventListener('cancel',e=>{e.preventDefault();shut()});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX>r.right||e.clientX<r.left||e.clientY>r.bottom||e.clientY<r.top)shut()}});mq.addEventListener('change',()=>{open=false;sync()});
-new MutationObserver(paint).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['class','aria-pressed'],characterData:true});new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-const lesson=id('logLesson');if(lesson)bar.after(lesson);
-nav.addEventListener('click',e=>{if(!mq.matches && e.target.closest('button[data-page]'))shut()});
-sync();
-})();</script><script src="./lesson-tools-v1.js" data-app="log-lab"></script>
+</style><script>(()=>{const settings=document.getElementById('logSettings');document.addEventListener('click',e=>{if(settings.open&&!e.composedPath().includes(settings))settings.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&settings.open){settings.open=false;document.getElementById('logSettingsLabel').focus();e.preventDefault()}})})();</script><script id="log-workspace">
+(() => {
+ 'use strict';
+ const id=s=>document.getElementById(s);
+ const app=id('loglab'),nav=id('focusNavigation'),bar=id('focusBar'),header=id('focusAppHeader');
+ const body=app.querySelector('.ll-body'), desktop=matchMedia('(min-width:1100px)');
+ const tabs=[...nav.querySelectorAll('button[data-page]')];
+ const teacher=new URLSearchParams(location.search).get('teacher')==='1';
+ const pref='ml-focus-header-v1';
+ let focused=false,open=desktop.matches;
+ if(!teacher)try{focused=localStorage.getItem(pref)==='1'}catch{}
+ function make(tag,name){
+  const el=document.createElement(tag);
+  if(name)el.id=name;
+  if(tag==='button')el.type='button';
+  return el;
+ }
+ const tr=(ja,en,zh)=>document.documentElement.lang.startsWith('zh')?zh:document.documentElement.lang.startsWith('en')?en:ja;
+ const icon=d=>'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="'+d+'"/></svg>';
+ const menu=make('button','focusMenu'),focus=make('button','focusHeader');
+ const drawer=make('dialog','focusDrawer'),head=make('div','focusDrawerHead'),title=make('strong','focusTitle'),close=make('button','focusClose');
+ bar.prepend(menu);bar.append(focus);
+ focus.setAttribute('aria-controls',header.id);
+ close.innerHTML=icon('M6 6l12 12M6 18 18 6');
+ head.append(title,close);drawer.append(head);drawer.setAttribute('aria-labelledby',title.id);
+ app.append(drawer);
+ const pictograms=['M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14','M4 3v17h17M7 16c9 0 10-9 11-13','M4 3v17h17M8 16c0-7 3-9 12-10','M3 7h8M3 17h8M15 12h6M18 9l3 3-3 3M5 4l4 6M5 10l4-6'];
+ for(const [i,tab] of tabs.slice(5).entries()){
+  const face=make('b');face.innerHTML=icon(pictograms[i]);tab.firstChild.replaceWith(face);
+ }
+ const pages=[...app.querySelectorAll('.page')];
+ const current=()=>app.querySelector('.page.active');
+ const switches=new Map();
+ for(const page of pages){
+  if(['library','p4'].includes(page.id))continue;
+  const quiz=page.querySelector('.options,.optionFormula,.plotoptions');
+  const btn=make('button','llToggle-'+page.id);
+  btn.className='ll-toggle';
+  btn.setAttribute('aria-controls',quiz?.id||'llControls');
+  const row=page.querySelector('.ptop');
+  row.append(btn);
+  switches.set(page,btn);
+  btn.onclick=()=>{
+   page.classList.toggle('ll-hide');
+   refreshToggle(page);
+   fit();
+  };
+ }
+ id('graph').querySelector('.graphctrl').id='llControls';
+ function refreshToggle(page){
+  const btn=switches.get(page);
+  if(!btn)return;
+  const hidden=page.classList.contains('ll-hide'),isGraph=page.id==='graph';
+  const done=page.querySelector('.options .good,.optionFormula .good,.plotoptions .good');
+  btn.hidden=!!done;
+  const caption=isGraph
+    ?hidden?tr('操作を表示','Controls','显示操作'):tr('操作を隠す','Hide controls','隐藏操作')
+    :hidden?tr('選択肢を表示','Show choices','显示选项'):tr('選択肢を隠す','Hide choices','隐藏选项');
+  btn.setAttribute('aria-expanded',String(!hidden));
+  if(btn.textContent!==caption)btn.textContent=caption;
+ }
+ function labels(){
+  const active=tabs.find(b=>b.classList.contains('active'));
+  const name=tr('学習メニュー','Study menu','学习菜单'),unit=active.querySelector('small').textContent;
+  const text=focused?unit:name;
+  menu.innerHTML=icon('M3 5h18M3 12h18M3 19h18')+'<span></span>';
+  menu.lastElementChild.textContent=text;
+  menu.setAttribute('aria-expanded',String(open));
+  menu.setAttribute('aria-controls',desktop.matches?nav.id:drawer.id);
+  menu.setAttribute('aria-label',name+' · '+unit);
+  menu.title=name;
+  title.textContent=name;
+  close.setAttribute('aria-label',tr('閉じる','Close','关闭'));
+  focus.setAttribute('aria-expanded',String(!focused));
+  focus.title=focused?tr('ヘッダーを表示','Show header','显示标题栏'):tr('集中モード','Focus mode','专注模式');
+  focus.setAttribute('aria-label',focus.title);
+  focus.innerHTML=icon(focused?'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6':'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6')+'<span>'+(focused?tr('戻す','Exit','退出'):tr('集中','Focus','专注'))+'</span>';
+  for(const tab of tabs){
+   const t=tab.querySelector('small').textContent;
+   tab.title=t;
+   tab.setAttribute('aria-label',(tab.dataset.page.startsWith('p')?tab.dataset.page[1]+' · ':'')+t);
+   if(tab===active)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');
+  }
+  for(const page of pages)refreshToggle(page);
+ }
+ function arrange(){
+  app.classList.toggle('ll-focus',focused);
+  header.hidden=focused;
+  if(focused)id('logSettings').open=false;
+  body.classList.toggle('ll-split',desktop.matches&&open&&!focused);
+  if(desktop.matches){
+   if(drawer.open)drawer.close();
+   if(focused)focus.before(nav);else body.prepend(nav);
+   nav.hidden=!open;
+  }else{
+   nav.hidden=false;
+   if(nav.parentNode!==drawer)drawer.append(nav);
+   if(open&&!drawer.open)drawer.showModal();
+   if(!open&&drawer.open)drawer.close();
+  }
+  labels();fit();
+ }
+ function shut(){
+  open=false;arrange();menu.focus({preventScroll:true});
+ }
+ menu.onclick=()=>{open=!open;arrange()};
+ close.onclick=shut;
+ drawer.oncancel=e=>{e.preventDefault();shut()};
+ drawer.onclick=e=>{
+  if(e.target!==drawer)return;
+  const r=drawer.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)shut();
+ };
+ desktop.addEventListener('change',()=>{open=false;arrange()});
+ focus.onclick=()=>{
+  focused=!focused;arrange();
+  if(!teacher)try{localStorage.setItem(pref,focused?'1':'0')}catch{}
+ };
+ nav.addEventListener('click',e=>{
+  if(!e.target.closest('button[data-page]'))return;
+  if(!desktop.matches)shut();else {labels();fit()}
+ });
+ // Measure the rendered KaTeX box or the built-in fallback after the column width is known.
+ const targets='.math,.optionFormula button,.options button,.quizformula,.theory .fml,.theory .example';
+ let task=0;
+ function fit(){
+  const page=current();
+  if(!page)return;
+  refreshToggle(page);
+  const grid=page.querySelector('.optionFormula');
+  if(grid)grid.classList.remove('ll-stack');
+  const els=[...page.querySelectorAll(targets)];
+  for(const el of els)el.style.removeProperty('font-size');
+  const available=el=>{
+   const cs=getComputedStyle(el);
+   return el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  };
+  const required=el=>Math.max(...[...el.querySelectorAll('.loglab-tex .katex-html')].map(k=>k.scrollWidth),
+    el.scrollWidth>el.clientWidth+2?el.scrollWidth:0);
+  if(grid && grid.clientWidth && [...grid.children].some(el=>required(el)>1.22*available(el)))grid.classList.add('ll-stack');
+  for(const el of els){
+   if(!el.clientWidth)continue;
+   let size=parseFloat(getComputedStyle(el).fontSize);
+   const min=el.matches('button,.theory *')?15:17;
+   for(let i=0;i<4&&size>min;i++){
+    const width=required(el),space=available(el);
+    if(width<=space+1)break;
+    size=Math.max(min,Math.floor(size*(space-2)/width));
+    el.style.fontSize=size+'px';
+   }
+  }
+ }
+ function schedule(){if(!task)task=requestAnimationFrame(()=>{task=0;fit()})}
+ new MutationObserver(()=>{labels();schedule()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ const redraw=new MutationObserver(schedule);
+ for(const el of app.querySelectorAll('.math,.options,.optionFormula,.plotoptions,.quizformula,.theory,.backline,.explain')){
+  redraw.observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+ }
+ const ro=new ResizeObserver(schedule);
+ for(const el of app.querySelectorAll('.workspace,.theory'))ro.observe(el);
+ window.addEventListener('resize',schedule);
+ window.addEventListener('load',schedule);
+ document.fonts.addEventListener('loadingdone',schedule);
+ arrange();
+})();
+</script><script src="./lesson-tools-v1.js" data-app="log-lab"></script>
 </body></html>

@@ -1,0 +1,474 @@
+/* LOG LAB / Paper & Ink. Keep the graph canvas pale on both themes. */
+:root {
+ --ll-bg:#f3f4f6;--ll-panel:#fff;--ll-sub:#edf2f7;--ll-fg:#25303c;--ll-dim:#4e6071;
+ --ll-border:#ccd6e1;--ll-blue:#24578e;--ll-sky:#eaf2fc;--ll-primary:#285a91;
+ --ll-hot:#84500d;--ll-warm:#fff2d9;--ll-red:#a04128;--ll-peach:#fff0e9;
+ --ll-ok:#19634e;--ll-yes:#e6f3eb;--ll-err:#963b33;--ll-no:#fceeea;
+ --ll-dot:#d9e4ef;--ll-base:#f7faff;
+}
+:root[data-tone=dark] {
+ --ll-bg:#181d24;--ll-panel:#252d38;--ll-sub:#2d3948;--ll-fg:#e8edf5;--ll-dim:#bcc9d8;
+ --ll-border:#506379;--ll-blue:#a8d1ff;--ll-sky:#293d52;--ll-primary:#315f96;
+ --ll-hot:#ffd18d;--ll-warm:#493b26;--ll-red:#ffbba8;--ll-peach:#473433;
+ --ll-ok:#8de0b5;--ll-yes:#203e33;--ll-err:#ffb4a9;--ll-no:#4b2c2b;
+ --ll-dot:#374960;--ll-base:#1d2734;
+}
+html body,html[data-tone] body #loglab {color:var(--ll-fg);background:var(--ll-bg)}
+#loglab.app {
+ display:block;max-width:1500px;margin:0 auto;min-height:0;height:auto;width:100%;
+ padding:10px clamp(12px,2vw,32px);box-shadow:none;border-radius:0;
+ --ll-gap:clamp(10px,1.1vw,18px);--ll-pad:clamp(12px,1.25vw,20px)
+}
+#loglab [hidden],#loglab #focusNavigation[hidden],#loglab #focusAppHeader[hidden] {display:none!important}
+#loglab :is(button,summary,select):focus-visible {outline:3px solid var(--ll-blue);outline-offset:2px}
+#loglab .ll-body {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--ll-gap)}
+#loglab .ll-split {grid-template-columns:clamp(194px,16vw,234px) minmax(0,1fr)}
+#loglab .ll-pages,#loglab .page.active {min-width:0;display:block}
+#loglab .appfooter {color:var(--ll-dim);font-size:11px;margin:10px auto 2px}
+#loglab.ll-focus {max-width:1720px;padding-block:7px}
+#loglab.ll-focus .appfooter {display:none}
+#loglab #focusBar {display:flex;align-items:center;gap:10px;margin:0 0 10px}
+#loglab #focusBar #focusAppHeader {
+ display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;
+ min-width:0;flex:1;gap:9px;padding:0;margin:0;border:0
+}
+#loglab #focusAppHeader .brand {font-size:clamp(20px,2vw,26px);color:var(--ll-fg);letter-spacing:-.04em}
+#loglab #focusAppHeader .brand span {color:var(--ll-blue)}
+#loglab #focusAppHeader .ml-portal-link {min-width:0}
+#loglab #focusAppHeader .ml-brand-symbol {width:46px}
+#focusBar #logSettings {z-index:30}
+#focusBar #logSettingsPanel {max-height:calc(100dvh - 75px);overflow:auto}
+#loglab :is(#focusMenu,#focusHeader,#focusClose,#logSettingsLabel) {
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;
+ padding:6px 13px;margin:0;line-height:1.3;font-size:14px;font-weight:750;border-radius:11px;
+ border:1px solid var(--ll-border);color:var(--ll-fg);background:var(--ll-panel);box-shadow:none;cursor:pointer
+}
+#loglab #focusHeader {background:var(--ll-sky);color:var(--ll-blue);margin-left:auto}
+#focusBar #focusMenu {min-width:0}
+#loglab #focusMenu svg,#loglab #focusHeader svg {flex:none}
+#loglab #focusNavigation {
+ display:flex;flex-direction:column;gap:16px;align-self:start;min-width:0;margin:0;
+ background:var(--ll-panel);border:1px solid var(--ll-border);border-radius:17px;padding:12px
+}
+#focusNavigation .navtitle {font-size:11px;letter-spacing:.01em;color:var(--ll-dim);margin:4px 1px 9px;font-weight:750}
+#focusNavigation .tabs {display:grid;gap:5px;grid-template-columns:1fr;margin:0}
+#loglab #focusNavigation button {
+ display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:46px;
+ padding:6px 8px;border:1px solid transparent;background:transparent;color:var(--ll-fg);border-radius:10px
+}
+#loglab #focusNavigation button b {
+ flex:none;display:grid;place-items:center;border-radius:8px;width:29px;height:29px;
+ background:var(--ll-sub);color:var(--ll-blue);font:800 15px/1.2 system-ui;margin:0
+}
+#loglab #focusNavigation .extras button b {background:var(--ll-warm);color:var(--ll-hot)}
+#loglab #focusNavigation button small {white-space:normal;display:block;font:700 14px/1.35 system-ui;color:inherit;margin:0;text-align:left}
+#loglab #focusNavigation button:hover {background:var(--ll-sub)}
+#loglab #focusNavigation button.active {background:var(--ll-sky);color:var(--ll-blue);border-color:var(--ll-border)}
+#loglab #focusNavigation button.active b {background:var(--ll-primary);color:white}
+#loglab #focusBar #focusNavigation {background:none;border:0;flex-direction:row;gap:12px;padding:0;margin:auto}
+#loglab #focusBar #focusNavigation :is(.navtitle,small) {display:none}
+#loglab #focusBar #focusNavigation .tabs {display:flex}
+#loglab #focusBar #focusNavigation button {min-height:44px;min-width:44px;justify-content:center;padding:3px}
+#loglab #focusDrawer {
+ position:fixed;inset:0 auto 0 0;background:var(--ll-panel);color:var(--ll-fg);border:0;border-radius:0;
+ max-width:none;max-height:none;width:min(380px,95vw);margin:0;height:100dvh;overflow:auto;
+ padding:0 14px max(18px,env(safe-area-inset-bottom));overscroll-behavior:contain
+}
+#focusDrawer::backdrop {background:#09182990}
+body:has(#focusDrawer[open]) {overflow:hidden}
+#loglab #focusDrawer #focusNavigation {padding:0;border:0}
+#focusDrawerHead {position:sticky;top:0;z-index:1;background:var(--ll-panel);display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+#focusTitle {font-size:18px}
+#loglab #logLesson.active {margin:0 0 9px}
+#loglab #logLesson.active button {min-height:44px}
+#loglab .ll-pages .panel {
+ display:block;min-width:0;overflow:visible;color:var(--ll-fg);padding:var(--ll-pad);
+ background:var(--ll-panel);border:1px solid var(--ll-border);border-radius:18px;box-shadow:0 3px 8px #13274704
+}
+#loglab .ll-pages .ptop {display:flex;align-items:center;gap:8px;padding:0;margin:0 0 12px;background:none}
+#loglab .ll-pages .ptop>div:first-child {min-width:0;flex:1}
+#loglab .ptop .pill {display:none}
+#loglab .ll-pages .ptop h2 {font-size:clamp(18px,1.65vw,23px);margin:0;line-height:1.3;color:var(--ll-fg)}
+#loglab .ll-pages .ptop p {font-size:14px;margin:3px 0 0;line-height:1.5;color:var(--ll-dim)}
+#loglab .ptop .ll-toggle,#loglab #awardStart {
+ font-size:13px;font-weight:750;min-height:44px;border:1px solid var(--ll-border);line-height:1.35;
+ background:var(--ll-sky);color:var(--ll-blue);padding:6px 11px;box-shadow:none;border-radius:11px;cursor:pointer
+}
+#loglab #awardStart {color:var(--ll-hot);background:var(--ll-warm);border-color:transparent}
+#loglab .ll-hide .ll-toggle {color:white;background:var(--ll-primary)}
+#loglab .ll-pages :is(.content,.graphquiz) {display:block;padding:0;min-width:0;margin:0}
+#loglab .ll-pages .barline {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;min-width:0}
+#loglab .ll-pages .selectlabel {min-width:0;flex:1;display:flex;gap:8px;font-size:14px;color:var(--ll-dim)}
+#loglab .ll-pages .selectlabel span {flex:none}
+#loglab .ll-pages select {color:var(--ll-fg);background:var(--ll-panel);border:1px solid var(--ll-border);min-height:44px;min-width:0;width:auto;max-width:100%;font-size:14px;padding:6px 8px}
+#loglab .ll-pages .combo-meter {
+ display:inline-flex;gap:9px;min-height:40px;align-items:center;padding:6px 11px;
+ color:var(--ll-hot);background:var(--ll-warm);border-radius:11px;border:0
+}
+#loglab .combo-meter :is(.combo-main,.combo-best) {color:inherit}
+#loglab .combo-meter .combo-main {font-size:16px}
+#loglab .combo-meter .combo-best {font-size:12px}
+#loglab .barline>strong {color:var(--ll-dim);font-size:14px}
+#loglab .ll-pages .workspace {
+ display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:var(--ll-gap);
+ margin:0;min-height:clamp(355px,calc(100dvh - 282px),670px);align-items:stretch
+}
+#loglab .ll-pages #p3 .workspace,#loglab .ll-pages #p4 .workspace {min-height:clamp(300px,calc(100dvh - 340px),640px)}
+#loglab .workspace :is(.workleft,.workright) {
+ display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:10px;
+ min-width:0;padding:0;border:0;margin:0;width:100%;background:none
+}
+#loglab .ll-pages .workspace :is(.flip,.questionbox,.quizformula) {
+ min-height:220px;margin:0;max-width:none;flex:1 0 auto;width:100%;height:auto;
+ display:flex;align-items:stretch;flex-direction:column;justify-content:center
+}
+#loglab .workspace :is(.face,.questionbox,.quizformula) {
+ border:1px solid #bfd2e8;border-radius:16px;padding:16px 12px;gap:14px;min-width:0;
+ text-align:center;color:var(--ll-fg);background:radial-gradient(var(--ll-dot) .85px,transparent 1px) 0 0/16px 16px,var(--ll-base)
+}
+#loglab .workspace .flipside {position:absolute;inset:0}
+#loglab .workspace .flip {position:relative}
+#loglab .workspace .back {color:var(--ll-ok);background:var(--ll-yes);border-color:var(--ll-ok)}
+#loglab .workspace .face small,#loglab .workspace .questionbox small {color:var(--ll-blue);font:800 14px/1.4 system-ui;letter-spacing:.04em;white-space:normal}
+#loglab .workspace :is(.face,.questionbox) p {font-size:16px;font-weight:650;line-height:1.5;margin:0;color:var(--ll-dim)}
+#loglab .workspace .back :is(p,small) {color:var(--ll-ok)}
+#loglab .workspace .face .backline {color:var(--ll-fg);font-size:clamp(23px,2.9vw,43px)}
+#loglab .workspace .math,#loglab #f2g .quizformula {
+ font-size:clamp(34px,3.5vw,54px);color:var(--ll-fg);max-width:100%;width:100%;min-width:0;
+ margin:0;white-space:nowrap;line-height:1.35;overflow-x:auto;overflow-y:hidden;padding-block:.12em
+}
+#loglab .workspace .face .math {font-size:clamp(40px,4.6vw,74px)}
+#loglab .ll-focus .workspace .math {font-size:clamp(38px,4.1vw,66px)}
+#loglab .ll-pages .workspace :is(.options,.optionFormula,.plotoptions) {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;
+ width:100%;max-width:none;flex:1 0 auto;min-width:0;align-self:stretch;margin:0;padding:0
+}
+#loglab .ll-pages .workspace .optionFormula.ll-stack {grid-template-columns:minmax(0,1fr)}
+#loglab .workspace :is(.options,.optionFormula,.plotoptions) button {
+ display:flex;align-items:center;justify-content:center;background:var(--ll-panel);color:var(--ll-fg);
+ border:1px solid var(--ll-border);font-size:clamp(28px,2.85vw,44px);min-width:0;
+ min-height:clamp(76px,12vh,156px);line-height:1.3;padding:9px 7px;border-radius:14px;white-space:nowrap;box-shadow:none
+}
+#loglab .workspace .optionFormula button {font-size:clamp(20px,1.95vw,32px)}
+#loglab .workspace :is(.options,.optionFormula) button:enabled:hover {background:var(--ll-sky);border-color:var(--ll-blue)}
+#loglab .workspace :is(.options,.optionFormula) button.good,#loglab .workspace .message.good {
+ color:var(--ll-ok)!important;background:var(--ll-yes)!important;border-color:var(--ll-ok)!important;opacity:1
+}
+#loglab .workspace :is(.options,.optionFormula) button.bad,#loglab .workspace .message.bad {
+ color:var(--ll-err)!important;background:var(--ll-no)!important;border-color:var(--ll-err)!important;opacity:1
+}
+#loglab .workspace .message {order:3;background:var(--ll-sub);color:var(--ll-dim);min-height:40px;font-size:15px;line-height:1.45;margin:0;width:100%;max-width:none;text-align:center;padding:10px}
+#loglab .workspace .actions {display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px;order:4;margin:0;padding:0}
+#loglab .workspace .actions button {
+ min-width:0;min-height:44px;font-size:14px;line-height:1.35;font-weight:700;
+ flex:0 1 auto;background:var(--ll-panel);color:var(--ll-dim);border:1px solid var(--ll-border);padding:7px 11px;border-radius:11px
+}
+#loglab .workspace .actions button[id^=hint] {margin-right:auto;background:var(--ll-sky);color:var(--ll-blue)}
+#loglab .workspace .actions button.primary:not([hidden]) {flex:1;color:#fff;font-size:16px;background:var(--ll-primary);border-color:transparent}
+#loglab .workspace .actions:has(.primary:not([hidden])) button[id^=hint] {display:none}
+#loglab .workspace .explain {min-width:0;max-height:none;overflow:visible;order:5;margin:0;padding:11px;font-size:15px;line-height:1.5}
+#loglab .workspace .step {max-width:100%;overflow:auto}
+#loglab .ll-pages .tierhint {font-size:13px;color:var(--ll-dim);line-height:1.4;margin:1px 0 10px}
+#loglab .ll-pages .tierline {margin:4px 0}
+#loglab .ll-pages .stats {margin:0 0 6px}
+#loglab .ll-pages .rulebox {font-size:14px;margin:0;padding:10px}
+#loglab #p4 .workspace .options:empty {display:none}
+#loglab #p4:has(#start4[hidden]) .rulebox {display:none}
+#loglab .ll-pages .ll-hide :is(.workspace,.graphgrid) {grid-template-columns:minmax(0,1fr)}
+#loglab .ll-hide .workspace .workright,#loglab #graph.ll-hide .graphctrl {display:none}
+#loglab .ll-hide .workspace :is(.math,.quizformula) {font-size:clamp(46px,6vw,90px)}
+#loglab .ll-pages .ll-hide .workspace .workleft {grid-column:1/-1}
+/* Exploration, inverse functions and the two graph exercises. */
+#loglab #graph .graphgrid {
+ display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:var(--ll-gap);
+ padding:0;margin:0;align-items:center
+}
+#loglab #graph.ll-hide .graphgrid {grid-template-columns:minmax(0,1fr)}
+#loglab #graph .graphgrid>div:first-child {display:flex;flex-direction:column;gap:6px;min-width:0}
+#loglab :is(#graph,#g2f) .graphsurface {
+ display:grid;place-items:center;max-width:none;width:100%;min-height:0;margin:0;
+ flex:auto;overflow:hidden;background:#fbfcff;border:1px solid var(--ll-border);border-radius:14px
+}
+#loglab #graph .graphsurface svg {width:100%;height:clamp(375px,calc(100dvh - 245px),840px);max-height:none}
+#loglab #graph .legend {margin:0;font-size:13px;color:var(--ll-dim)}
+#loglab #graph .graphctrl {
+ display:grid;align-content:center;grid-template-columns:repeat(2,minmax(0,1fr));
+ background:none;min-width:0;gap:9px;padding:0
+}
+#loglab #graph .ctrlbox {border:1px solid var(--ll-border);border-radius:13px;background:var(--ll-panel);margin:0;min-width:0;padding:12px}
+#loglab #graph .ctrlbox h3 {font-size:14px;line-height:1.4;margin:0 0 7px;color:var(--ll-dim)}
+#loglab #graph .ctrlrow {font-size:15px;color:var(--ll-fg)}
+#loglab #graph .ctrlbox:first-child>div:last-child {font-size:12px!important;color:var(--ll-dim)!important}
+#loglab #graph #tread {font-size:18px;color:var(--ll-blue)!important}
+#loglab #graph #grapht {width:100%;height:44px;margin:7px 0 0;accent-color:var(--ll-primary)}
+#loglab #graph .seg,#loglab #graph .base-picks {gap:4px}
+#loglab #graph .ctrlbox button {
+ min-width:0;min-height:46px;white-space:normal;color:var(--ll-fg);background:var(--ll-panel);
+ padding:5px 3px;line-height:1.3;font-size:14px;border:1px solid var(--ll-border)
+}
+#loglab #graph .base-picks button {font-size:19px}
+#loglab #graph .ctrlbox button:is(.on,[aria-pressed=true]) {background:var(--ll-primary);color:white;border-color:var(--ll-primary)}
+#loglab #graph .checkrow {display:flex;align-items:center;justify-content:space-evenly;gap:5px;margin:4px 0 -7px}
+#loglab #graph .checkrow label {min-height:40px;display:flex;align-items:center;gap:6px;color:var(--ll-fg);font-size:14px}
+#loglab #graph .checkrow input {width:18px;height:18px;margin:0;accent-color:var(--ll-primary)}
+#loglab #graph #graphdesc {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;background:none;padding:0;margin:0}
+#graphdesc .ll-curve {display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:10px 4px;border-radius:12px;font-size:15px}
+#graphdesc .ll-curve:only-child,#graphdesc .ll-curve:has(+[hidden]),#graphdesc [hidden]+.ll-curve {grid-column:1/-1}
+#graphdesc .exp {color:var(--ll-blue);background:var(--ll-sky)}
+#graphdesc .log {color:var(--ll-red);background:var(--ll-peach)}
+#loglab #graphdesc .ll-curve strong,#loglab #graphdesc .ll-curve b {color:inherit;font-weight:750}
+#graphdesc .ll-curve b {font-variant-numeric:tabular-nums}
+#loglab #graphdesc .inline-equation {font-size:clamp(20px,1.8vw,28px);color:inherit}
+#graphdesc .ll-find {grid-column:1/-1;color:var(--ll-dim);line-height:1.5;font-size:14px}
+#loglab #g2f .quizgraph svg {width:100%;height:clamp(300px,calc(100dvh - 320px),680px);max-height:none}
+#loglab #g2f .point-caption {color:var(--ll-fg);margin:0;order:1;font-size:18px}
+#loglab .workspace .graphquestionlabel {font-size:16px;margin:0;color:var(--ll-dim);line-height:1.4;text-align:center}
+#loglab #f2g .workspace {grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr)}
+#loglab #f2g.ll-hide .workspace {grid-template-columns:minmax(0,1fr)}
+#loglab #f2g .workspace .plotoptions {grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
+#loglab #f2g .workspace .graphchoice {background:#fbfcff;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);padding:3px}
+#loglab #f2g .workspace .graphchoice svg {width:100%;max-width:none;height:clamp(170px,calc((100dvh - 306px)/2),420px);max-height:none}
+#loglab #f2g .graphchoice:disabled {opacity:.78}
+#loglab #f2g .graphchoice.good,#loglab #f2g .graphchoice.bad {opacity:1;border-width:2px}
+#loglab #f2g .graphchoice.good>span:first-child {background:#19634e;color:white}
+#loglab #f2g .graphchoice.bad>span:first-child {background:#963b33;color:white}
+#loglab .ll-pages .theory {min-width:0}
+#loglab .ll-pages .theory :is(.fml,.example) {max-width:100%;overflow-x:auto;overflow-y:hidden}
+@media(max-width:899px) and (min-height:521px),(max-width:639px) {
+ #loglab.app {--ll-pad:12px;--ll-gap:9px;padding:8px 10px}
+ #loglab #focusBar {margin-bottom:8px;gap:6px}
+ #loglab #focusBar #focusAppHeader {gap:6px}
+ #loglab #focusAppHeader .ml-brand-symbol {width:36px}
+ #loglab :is(#focusMenu,#focusHeader,#logSettingsLabel) {padding:5px 9px;font-size:13px}
+ #loglab:not(.ll-focus) #focusMenu span {display:none}
+ #focusBar #logSettingsPanel {right:-49px;max-width:calc(100vw - 30px)}
+ #loglab #focusDrawer {inset:auto 0 0 0;width:100%;max-height:87dvh;height:auto;border-radius:20px 20px 0 0}
+ #loglab #focusDrawer .tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #loglab #focusDrawer .tabs button {background:var(--ll-sub);min-height:51px;padding:6px 8px;gap:6px}
+ #loglab #focusDrawer .tabs button b {background:var(--ll-panel);color:var(--ll-blue)}
+ #loglab #focusDrawer .tabs button.active {background:var(--ll-primary);color:#fff}
+ #loglab #focusDrawer .tabs button small {font-size:13px}
+ #loglab .ll-pages .ptop {margin-bottom:7px;gap:5px}
+ #loglab .ll-pages .ptop h2 {font-size:clamp(16px,4.4vw,20px);letter-spacing:-.035em}
+ #loglab .ll-pages .ptop p {display:none}
+ #loglab .ll-pages #library .ptop p {display:block}
+ #loglab .ptop .ll-toggle,#loglab #awardStart {flex:none;font-size:12px;min-height:40px;padding:6px 8px}
+ #loglab .ll-pages .barline {gap:5px;margin:0 0 9px;flex-wrap:nowrap}
+ #loglab .barline select {width:100%;min-width:0;max-width:240px;font-size:13px;padding:5px}
+ #loglab .ll-pages .selectlabel {gap:0}
+ #loglab .ll-pages .selectlabel span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #loglab .barline>strong {font-size:12px;line-height:1.3;text-align:center}
+ #loglab .ll-pages .combo-meter {flex-direction:column;gap:1px;padding:4px 7px;line-height:1.2;white-space:nowrap}
+ #loglab .combo-meter .combo-main {font-size:13px}
+ #loglab .combo-meter .combo-best {font-size:10px}
+ #loglab .ll-pages .tierhint {font-size:12px;margin-bottom:6px}
+ #loglab .ll-pages .tierline {font-size:13px}
+ #loglab .ll-pages .page .workspace {
+  display:flex;flex-direction:column;align-items:stretch;gap:9px;min-height:0
+ }
+ #loglab .ll-pages .page .workspace :is(.workleft,.workright) {display:contents}
+ #loglab .ll-pages .page.ll-hide .workspace .workright {display:none}
+ #loglab .ll-pages .workspace :is(.flip,.questionbox,.quizformula) {
+  flex:none;min-height:clamp(132px,23dvh,250px);padding:9px;gap:7px;order:0
+ }
+ #loglab .workspace .face {padding:9px;gap:8px}
+ #loglab .ll-pages .workspace .flip {height:clamp(165px,27dvh,300px);padding:0}
+ #loglab .workspace .face small,#loglab .workspace .questionbox small {font-size:12px}
+ #loglab .workspace :is(.face,.questionbox) p {font-size:14px}
+ #loglab .workspace .math {font-size:clamp(29px,7.4vw,44px)}
+ #loglab .workspace .face .math {font-size:clamp(36px,10.5vw,55px)}
+ #loglab .workspace .face .backline {font-size:clamp(23px,6.8vw,34px)}
+ #loglab .ll-pages .workspace :is(.options,.optionFormula,.plotoptions) {gap:7px;flex:none;margin:0;order:2}
+ #loglab .workspace :is(.options,.optionFormula) button {
+  min-height:clamp(62px,9.5dvh,108px);padding:6px;font-size:clamp(24px,6.9vw,36px);border-radius:11px
+ }
+ #loglab .workspace .optionFormula button {font-size:clamp(19px,5vw,26px)}
+ #loglab .workspace .optionFormula.ll-stack button {min-height:clamp(44px,6.8dvh,66px)}
+ #loglab .ll-pages .workspace .actions {gap:6px;order:4;flex-wrap:wrap}
+ #loglab .ll-pages .workspace .actions button {font-size:13px;min-height:44px;padding:6px 9px}
+ #loglab .ll-pages .workspace .actions .primary:not([hidden]) {flex:1;font-size:14px}
+ #loglab .ll-pages .workspace .message {font-size:14px;min-height:0;padding:7px 8px;margin:0;order:3}
+ #loglab .ll-pages .workspace .explain {order:5}
+ #loglab .ll-pages .workspace .rulebox {order:6;font-size:13px}
+ #loglab .ll-pages .ll-hide .workspace :is(.flip,.questionbox,.quizformula) {min-height:43dvh}
+ #loglab .ll-pages .ll-hide .workspace :is(.math,.quizformula) {font-size:clamp(36px,12vw,58px)}
+ #loglab .workspace .graphquestionlabel {font-size:14px;order:1}
+ #loglab #g2f .quizgraph {order:0}
+ #loglab #g2f .quizgraph svg {height:min(100vw - 48px, 41dvh,485px)}
+ #loglab #g2f .workspace .point-caption {order:1;font-size:15px}
+ #loglab #g2f .graphquestionlabel {display:none}
+ #loglab #f2g .workspace .quizformula {font-size:clamp(24px,6.9vw,34px);min-height:65px;padding:6px}
+ #loglab #f2g .workspace .graphchoice svg {height:min(43vw,22dvh)}
+ #loglab #f2g .graphchoice>span:first-child {top:3px;left:3px;width:18px;height:18px;font-size:11px}
+ #loglab #graph .graphgrid {grid-template-columns:minmax(0,1fr);gap:8px}
+ #loglab #graph .graphsurface svg {height:min(100vw - 48px,42dvh,495px)}
+ #loglab #graph.ll-hide .graphsurface svg,#loglab #g2f.ll-hide .quizgraph svg {height:min(100vw - 48px,70dvh)}
+ #loglab #graph .graphctrl {gap:7px}
+ #loglab #graph .ctrlbox {padding:6px 7px}
+ #loglab #graph .ctrlbox h3,#loglab #graph .ctrlbox:first-child>div:last-child {display:none}
+ #loglab #graph .ctrlrow {font-size:13px}
+ #loglab #graph .legend {font-size:12px}
+ #loglab #graph .checkrow {margin:4px 0 -4px}
+ #loglab #graph .ctrlbox button {min-height:44px;padding:3px;font-size:13px}
+ #loglab #graph .base-picks {gap:3px;margin-top:4px}
+ #loglab #graph .base-picks button {padding:2px;font-size:16px}
+ #loglab #graph .graphctrl {grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}
+ #loglab #graph .ll-curve {font-size:13px;padding:6px 2px;gap:1px}
+ #loglab #graphdesc .ll-find {font-size:13px}
+ #loglab #graph .seg {margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #loglab #graph #grapht {margin:3px 0 0;height:39px}
+ #loglab #p4 .stat {padding:5px}
+ #loglab #p4 .stat b {font-size:20px}
+ #loglab #p4 .stat small {font-size:11px}
+}
+@media(max-width:550px) {
+ #focusBar #focusHeader span {display:none}
+ #loglab .ll-pages .ptop h2 {font-size:16px}
+ #loglab .ll-pages .ptop #awardStart {font-size:12px}
+ #loglab #p3 .ptop {flex-wrap:wrap}
+ #loglab #p3 .ptop h2 {line-height:1.35}
+ #loglab .ll-pages .barline>strong {max-width:28vw}
+ #loglab .ll-pages #p3 .ptop>div:first-child {flex-basis:100%}
+ #loglab #p3 .ptop .ll-toggle {margin-left:auto}
+ #loglab #p3 .ptop button {min-height:36px}
+}
+@media(max-width:359px) {
+ #loglab #focusAppHeader .ml-brand-symbol {width:28px}
+ #loglab #focusBar #focusAppHeader {gap:3px}
+ #loglab #focusAppHeader .brand {font-size:16px}
+ #loglab #logSettingsLabel {font-size:12px;white-space:normal;max-width:71px}
+ #loglab #focusDrawer .tabs button {padding:5px;gap:3px}
+}
+@media(max-width:639px) and (max-height:739px) {
+ #loglab.app {--ll-pad:8px;padding:5px 7px}
+ #loglab #focusBar {margin-bottom:5px}
+ #loglab .ll-pages .page .workspace {gap:5px}
+ #loglab .ll-pages .ptop,#loglab .ll-pages .barline {margin-bottom:5px}
+ #loglab .ll-pages .workspace .questionbox {min-height:95px;gap:4px}
+ #loglab .ll-pages .workspace .flip {height:clamp(141px,24dvh,180px);min-height:140px}
+ #loglab .workspace :is(.options,.optionFormula) button {min-height:clamp(51px,9.3dvh,67px);font-size:22px;padding:4px}
+ #loglab .workspace .optionFormula button {font-size:17px}
+ #loglab #g2f .quizgraph svg {height:min(100vw - 38px,36dvh)}
+ #loglab #f2g .workspace .graphchoice svg {height:min(42vw,20dvh)}
+ #loglab #graph .graphsurface svg {height:min(100vw - 38px,38dvh)}
+ #loglab .ll-pages .workspace .message {padding:5px;font-size:13px}
+}
+#loglab #graph .graphctrl .wide {grid-column:1/-1}
+#loglab .ll-pages #graph.ll-hide .ptop p {display:none}
+#loglab #focusMenu {min-width:44px}
+#loglab.ll-focus .workspace .math {font-size:clamp(38px,4.2vw,68px)}
+#loglab.ll-focus .workspace .face .math {font-size:clamp(44px,5.8vw,80px)}
+#loglab.ll-focus .ll-hide .workspace .math {font-size:clamp(46px,6.5vw,104px)}
+@media(min-width:900px) and (min-height:521px) {
+ #loglab #graph.ll-hide .graphsurface svg {height:calc(100dvh - 194px)}
+ #loglab #graph.ll-hide .legend {display:flex}
+ #loglab .ll-pages #g2f.ll-hide .quizgraph svg {height:calc(100dvh - 276px)}
+}
+@media(max-width:899px) and (min-height:521px),(max-width:639px) {
+ #loglab .ll-pages #p3 .workspace,#loglab .ll-pages #p4 .workspace {min-height:0}
+ #loglab .ll-pages .barline>strong {flex:none}
+ #loglab #g2f .workspace .optionFormula button {min-height:clamp(52px,7.8dvh,84px)}
+ #loglab .ll-pages .workspace:has(.good) .actions {order:3}
+ #loglab .ll-pages .workspace:has(.good) .message {order:4}
+ #loglab #g2f .workspace:has(.good) .message,#loglab #f2g .workspace:has(.good) .message {display:none}
+ #loglab #f2g .graphquestionlabel {display:none}
+ #loglab .ll-pages .workspace .actions .primary:not([hidden]) {white-space:normal}
+ #loglab #graph .ll-curve .inline-equation {font-size:19px}
+}
+@media(max-width:359px) {
+ #loglab .ll-pages .ptop h2 {font-size:14px}
+ #loglab .ll-pages .barline select {font-size:12px;padding-inline:3px}
+ #loglab .ll-pages .barline>strong {font-size:11px}
+ #loglab .ll-pages .combo-meter {padding-inline:5px}
+ #loglab .ll-pages .combo-main {font-size:12px}
+ #loglab #g2f .quizgraph svg {height:34dvh}
+ #loglab .workspace .face {gap:4px}
+ #loglab .workspace .face .backline {padding:4px 3px}
+ #loglab #focusBar #focusMenu {padding:3px}
+}
+/* Landscape phones keep the question, all four responses and the graph controls in view. */
+@media(min-width:640px) and (max-height:520px) {
+ #loglab.app {padding:4px 8px;--ll-pad:7px;--ll-gap:7px}
+ #loglab #focusBar {gap:6px;margin-bottom:4px}
+ #loglab #focusBar :is(#focusMenu,#focusHeader,#logSettingsLabel) {font-size:13px;padding:4px 8px}
+ #loglab #focusAppHeader .brand {font-size:19px}
+ #loglab #focusAppHeader .ml-brand-symbol {width:36px}
+ #loglab .ll-pages .page:not(#library,#graph,#p4) .panel {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:6px}
+ #loglab .ll-pages .page:not(#p4) :is(.content,.graphquiz) {display:contents}
+ #loglab .ll-pages .ptop {gap:4px;margin:0}
+ #loglab .ll-pages .ptop h2 {font-size:15px;line-height:1.3}
+ #loglab .ll-pages .ptop p,#loglab .ll-pages .selectlabel span,#loglab .combo-meter .combo-best {display:none}
+ #loglab .ptop .ll-toggle,#loglab #awardStart {padding:4px 7px;font-size:12px;min-height:40px}
+ #loglab .ll-pages .barline {margin:0;flex-wrap:nowrap;gap:4px}
+ #loglab .ll-pages .barline select {min-height:40px;width:100%;font-size:12px;padding-inline:4px}
+ #loglab .barline .combo-meter {padding:5px 6px}
+ #loglab .barline .combo-main,#loglab .barline>strong {font-size:12px;white-space:nowrap}
+ #loglab .ll-pages .page .workspace {grid-column:1/-1;min-height:0;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ #loglab .ll-pages .page .workspace :is(.workleft,.workright) {min-height:0;gap:5px}
+ #loglab .ll-pages .workspace :is(.flip,.questionbox,.quizformula) {min-height:148px;padding:6px;gap:5px}
+ #loglab .ll-pages .workspace .face {padding:6px;gap:5px}
+ #loglab .ll-pages .workspace .math {font-size:32px}
+ #loglab .ll-pages .workspace .face .math {font-size:39px}
+ #loglab .ll-pages .workspace .face p,#loglab .ll-pages .workspace .questionbox p {font-size:13px}
+ #loglab .ll-pages .workspace :is(.options,.optionFormula) {gap:5px}
+ #loglab .ll-pages .workspace :is(.options,.optionFormula) button {min-height:clamp(49px,16dvh,78px);font-size:23px;padding:5px}
+ #loglab .ll-pages .workspace .optionFormula button {font-size:18px}
+ #loglab .ll-pages .workspace .optionFormula.ll-stack button {min-height:39px;padding:2px}
+ #loglab .ll-pages .workspace .actions {gap:4px}
+ #loglab .ll-pages .workspace .actions button,#loglab .ll-pages .workspace .actions .primary:not([hidden]) {min-height:42px;padding:4px 7px;font-size:13px}
+ #loglab .ll-pages .workspace .message {font-size:13px;line-height:1.35;min-height:0;padding:5px}
+ #loglab .ll-pages .workspace .graphquestionlabel {display:none}
+ #loglab #p3 .tierline,#loglab #p3 .tierhint {margin:0;font-size:12px}
+ #loglab #p3 .tierdots span {height:18px;width:18px}
+ #loglab .ll-pages #p3 .workspace,#loglab .ll-pages #p4 .workspace {min-height:0}
+ #loglab .ll-pages .workspace:has(.explain:not([hidden])) .workright {align-self:start}
+ #loglab #p4 .panel {position:relative}
+ #loglab #p4 .ptop {position:absolute;top:14px;left:14px;width:28%}
+ #loglab #p4 .stats {margin:0 0 3px auto;width:69%;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+ #loglab #p4 .stat {padding:2px 5px}
+ #loglab #p4 .stat b {font-size:18px}
+ #loglab #p4 .stat small {font-size:10px}
+ #loglab #p4 .track {margin:0}
+ #loglab #p4 .tierline {margin:1px 0;font-size:12px}
+ #loglab #p4 .rulebox {padding:5px;font-size:12px}
+ #loglab #g2f .quizgraph svg {height:calc(100dvh - 164px)}
+ #loglab #g2f .workspace .point-caption {font-size:14px}
+ #loglab #f2g .workspace {grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+ #loglab #f2g .workspace .graphchoice svg {height:calc((100dvh - 145px) / 2)}
+ #loglab .ll-pages #f2g.ll-hide .workspace,#loglab #graph.ll-hide .graphgrid {grid-template-columns:minmax(0,1fr)}
+ #loglab #graph .panel {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5px 10px}
+ #loglab #graph .ptop {grid-column:2;grid-row:1}
+ #loglab #graph .graphgrid {display:contents}
+ #loglab #graph .graphgrid>div:first-child {grid-column:1;grid-row:1 / span 2}
+ #loglab #graph .graphsurface svg {height:calc(100dvh - 101px)}
+ #loglab #graph .graphctrl {display:grid;grid-column:2;grid-row:2;gap:5px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+ #loglab #graph .ctrlbox h3,#loglab #graph .ctrlbox:first-child>div:last-child,#loglab #graph .ll-find {display:none}
+ #loglab #graph .ctrlbox {padding:4px}
+ #loglab #graph .ctrlrow {font-size:12px}
+ #loglab #graph .ctrlbox button {font-size:12px;min-height:39px;padding:2px}
+ #loglab #graph .base-picks {margin-top:3px}
+ #loglab #graph .base-picks button {font-size:16px}
+ #loglab #graph .checkrow {margin:0}
+ #loglab #graph .checkrow label {min-height:32px}
+ #loglab #graph #grapht {margin:0}
+ #loglab #graph .ll-curve {padding:2px;font-size:12px;gap:0}
+ #loglab #graph .ll-curve strong {display:none}
+ #loglab #graph .ll-curve .inline-equation {font-size:17px}
+ #loglab #graph.ll-hide .panel {display:block;position:relative}
+ #loglab #graph.ll-hide .ptop {position:absolute;top:8px;right:8px}
+ #loglab #graph.ll-hide h2 {display:none}
+}
+#loglab #graphdesc .ll-curve b.inline-equation {font-size:clamp(16px,1.35vw,22px)}
+#loglab #graph .graphctrl .ll-curve {justify-content:space-between}
+#loglab #p4 .stat small {color:var(--ll-dim)}
+#loglab #p4 #time4 {color:var(--ll-hot)}
+#loglab #graphdesc .ll-curve .loglab-tex {padding-block:0}
+@media(max-width:359px) {
+ #loglab #g2f #g2fmsg:not(.bad,.good) {display:none}
+ #loglab .ll-pages .workspace .actions button {padding-inline:6px}
+}
+@media(min-width:640px) and (max-height:520px) {
+ #loglab #p3 .tierdots span {display:grid;place-items:center;line-height:1;padding:0}
+ #loglab #graphdesc .ll-curve b.inline-equation {font-size:14px}
+ #loglab #graph .ctrlbox {align-self:stretch}
+}
